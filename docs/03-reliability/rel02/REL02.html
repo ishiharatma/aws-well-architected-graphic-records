@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードが1か所だけで動くことはまれで、パブリック・プライベートの複数のクラウド環境や既存のデータセンターにまたがります。ネットワークはユーザー・サービス・環境間のすべてのリクエストを運ぶため、脆弱な単一経路しかないトポロジーは、その先にあるすべての可用性を制限します。">
+    <title>REL02 ネットワークトポロジーを計画する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL02 ネットワークトポロジーを計画する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-network-wired header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL02</span></div>
+        <h1>ネットワークトポロジーを計画する</h1>
+        <p class="title-en">Plan your network topology</p>
+        <div class="header-description"><p>ワークロードが1か所だけで動くことはまれで、パブリック・プライベートの複数のクラウド環境や既存のデータセンターにまたがります。ネットワークはユーザー・サービス・環境間のすべてのリクエストを運ぶため、脆弱な単一経路しかないトポロジーは、その先にあるすべての可用性を制限します。</p><p>単一のコンポーネント・経路・拠点の喪失によって、ユーザーとワークロード、またはワークロードと依存先システムの接続が断たれないようにトポロジーを計画します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">2</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>単一のネットワークコンポーネント・経路・拠点に障害が起きても、パブリックエンドポイントが名前解決され応答する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>名前解決でヘルスチェックを行い正常なエンドポイントだけを返すため、運用者の操作なしに障害経路からトラフィックが移る。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>キャッシュ可能なコンテンツはエッジロケーションからユーザーの近くで配信され、オリジンの負荷が下がり到達性が向上する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クラウドとプライベートネットワーク間の接続は、物理的に異なる経路を持つ2つ以上の独立した経路で行われる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>動的ルーティングが自動的に正常な経路へトラフィックを切り替え、バックアップ経路は運ぶべきトラフィックに合わせてサイジングされている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パブリックエンドポイントは、大量トラフィック型とアプリケーション層のサービス拒否攻撃から保護されている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アプリケーションは高可用に設計しても、DNSとネットワーク接続が単一障害点のまま残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ドメイン名ではなくIPアドレスでサービスに接続しており、DNSフェイルオーバーが機能しない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>地理的に広い利用者にCDNなしでコンテンツを配信し、レイテンシーとオリジン負荷が上がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>DDoS攻撃への備えがなく、不要なトラフィックが正当なユーザーを締め出す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>プライベートネットワークへの接続が単一の回線、1本のVPNトンネル、単一のISPに依存し、それぞれが単一障害点になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>動的ルーティングがなく、運用者が手動でルートを変更する間、正常なバックアップ経路が遊んでいる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>フェイルオーバー経路をテストしておらず、実際の障害まで挙動と復旧時間が分からない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-globe lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL02-BP01</div><h3>ワークロードのパブリックエンドポイントに高可用なネットワーク接続を使用する</h3></div>
+                </div>
+                <p class="lc-en">Use highly available network connectivity for your workload public endpoints</p>
+                <p class="lc-desc">ユーザーはパブリックエンドポイントを通じてワークロードにアクセスします。ネットワーク経路に障害が起きると、ワークロード自体が正常でもユーザーは到達できません。高可用な接続では、名前解決・コンテンツ配信・負荷分散・トラフィックルーティングの経路を冗長なコンポーネントに分散し、1つが故障してもユーザーが到達できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-split-up-and-left lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL02-BP02</div><h3>クラウドとオンプレミス環境のプライベートネットワーク間に冗長な接続をプロビジョニングする</h3></div>
+                </div>
+                <p class="lc-en">Provision redundant connectivity between private networks in the cloud and on-premises environments</p>
+                <p class="lc-desc">クラウド上のワークロードは、企業のデータセンターやプライベートネットワークに残るシステムに依存することがよくあります。2つの環境間の単一の接続は単一障害点であり、切断されると依存するサービス同士が通信できなくなります。2つ以上の独立した回線と経路を使い、1本の障害で環境間の接続が断たれないようにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

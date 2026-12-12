@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="手動のプロビジョニングは環境を乖離させ、再現できない形で失敗させます。リソースをコードとして定義し、プロビジョニングとスケーリングを自動化すれば、すべての環境が同じ方法で構築され、すべての変更をレビューできます。これにより容量がアーキテクチャの特性になります。">
+    <title>REL07-BP01 リソースの取得やスケーリングに自動化を使用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL07.html">REL07 需要の変化に適応するようにワークロードを設計する</a></li><li aria-current="page">REL07-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-gears header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL07-BP01</span></div>
+        <h1>リソースの取得やスケーリングに自動化を使用する</h1>
+        <p class="title-en">Use automation when obtaining or scaling resources</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 手動のプロビジョニングは環境を乖離させ、再現できない形で失敗させます。リソースをコードとして定義し、プロビジョニングとスケーリングを自動化すれば、すべての環境が同じ方法で構築され、すべての変更をレビューできます。これにより容量がアーキテクチャの特性になります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL07-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インフラストラクチャがコードとして定義されバージョン管理システムに保存されており、すべての変更をレビュー・監査・再現できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動パイプラインがインフラの変更を適用し、コードのコミットから手動のコンソール作業なしにプロビジョニングと更新が始まる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>定義した範囲内で、需要のシグナルに応じてリソースが自動的にスケールアウト・スケールインする。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>宣言した状態に対する設定のドリフトを検知し、乖離を見逃さない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コンソールやコマンドラインから手動でリソースをプロビジョニングする（いわゆるクリックオプス）。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コンポーネントを密結合にし、1つの層だけを独立してスケールできない硬直したアーキテクチャを作る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>スケーリングポリシーを固定したままにし、トラフィックパターン・ビジネスイベント・新しいリソースタイプの変化に適応させない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>容量を手動で見積もり、想定ピークをカバーするよう静的にプロビジョニングする。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>インフラの変更がアプリケーションコードと同じレビュー・テスト・リリースのプロセスを通り、エラーを起こしやすい手作業が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>環境が一貫して再現可能になり、ある環境の障害を別の環境で再現して診断できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>容量が需要に自動で追従し、トラフィック増加時の可用性が向上し、需要減少時のコストが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リソースの再構築が記憶からの再現ではなく定義の再適用で済むため、復旧が速くなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>インフラの定義をバージョン管理に保存する</li><li>Infrastructure as Codeのツールを選ぶ</li><li>パイプラインでインフラをデプロイする</li><li>需要を追跡するスケーリングメトリクスを選ぶ</li><li>定義した範囲内で自動スケーリングを設定する</li><li>デプロイを監視しロールバックを可能にする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon EC2 Auto Scaling</span><span class="keyword-tag">AWS Auto Scaling</span><span class="keyword-tag">AWS CloudFormation</span><span class="keyword-tag">AWS CodePipeline</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/plans/userguide/migrate-scaling-plan.html" target="_blank" rel="noopener">Migrate your scaling plan</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/plans/userguide/how-it-works.html" target="_blank" rel="noopener">How scaling plans work</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html" target="_blank" rel="noopener">What is Amazon EC2 Auto Scaling?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/AutoScaling.html" target="_blank" rel="noopener">Managing throughput capacity automatically with DynamoDB auto scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-load-balancer.html" target="_blank" rel="noopener">Use Elastic Load Balancing to distribute incoming application traffic in your Auto Scaling group</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html" target="_blank" rel="noopener">What is Elastic Load Balancing?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html" target="_blank" rel="noopener">What is an Application Load Balancer?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html" target="_blank" rel="noopener">What is a Network Load Balancer?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-four-stage-pipeline.html" target="_blank" rel="noopener">Tutorial: Create a four-stage pipeline</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=lUaDO9dqISc" target="_blank" rel="noopener">Enable Cross-Account Observability in Amazon CloudWatch \| Amazon Web Services</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="REL07.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL07 一覧へ</span></a>
+            <a class="next" href="REL07-BP02.html"><span><small>次へ</small>REL07-BP02 ワークロードの不調を検知したときにリソースを取得する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

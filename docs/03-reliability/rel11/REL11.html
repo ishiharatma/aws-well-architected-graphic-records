@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ハードウェアの故障、ソフトウェアの欠陥、ネットワークの分断、アベイラビリティーゾーンの喪失は、通常運用の中でも起こりえます。コンポーネントが健全なままだと想定せず、これらの障害を前提に、障害が起きても顧客にサービスを提供し続けるよう各ワークロードを設計します。">
+    <title>REL11 コンポーネントの障害に耐えるようにワークロードを設計する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL11 コンポーネントの障害に耐えるようにワークロードを設計する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-shield header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL11</span></div>
+        <h1>コンポーネントの障害に耐えるようにワークロードを設計する</h1>
+        <p class="title-en">Design your workload to withstand component failures</p>
+        <div class="header-description"><p>ハードウェアの故障、ソフトウェアの欠陥、ネットワークの分断、アベイラビリティーゾーンの喪失は、通常運用の中でも起こりえます。コンポーネントが健全なままだと想定せず、これらの障害を前提に、障害が起きても顧客にサービスを提供し続けるよう各ワークロードを設計します。</p><p>この能力は、すべての層での障害検知、正常なリソースへのフェイルオーバー、人を待たない自動復旧、最も可用性の高い経路を使った復旧、静的安定性のための事前の容量確保、自動化が解決したイベントでもチームに通知すること、ビジネスが定めた可用性目標に合わせた設計を扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL11)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのすべての層が監視され、ワークロードが満たすべき復旧時間内に障害が検知される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>負荷が独立したリソース・AZ・リージョンに分散され、サービスが許す範囲で不調箇所から自動的にトラフィックが移る。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>復旧は手動のランブックではなく自動化で行われ、大規模イベント中も利用可能なデータプレーンの操作に依拠する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>障害を吸収する容量は障害の前にプロビジョニングされ、コンポーネントが不調でもそうでなくてもワークロードは同じように振る舞う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動修復が静かに解決した障害も含め、可用性に影響があるときは適切なチームに通知が届く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各ワークロードには設計時に設定した明示的な可用性目標があり、それがアーキテクチャと依存関係の選択を決める。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>顧客向けインターフェースだけを監視し、下層のグレー障害が遅い・誤った結果を返してもヘルスチェックは正常と報告する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>フェイルオーバーを設計しても一度もリハーサルせず、実際のイベントで復旧先のクォータ・古い設定・容量不足に阻まれる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>リソースの作成やDNSレコードの編集など、大規模な障害時に最も劣化しやすいコントロールプレーンの操作に復旧が依存する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>容量を事前に確保せず障害の瞬間に取得しようとし、予備容量とコントロールプレーンが最も不確かなときに復旧が失敗する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>自動修復が繰り返す障害を静かに解決し、誰も根本原因を修正しないまま障害が起き続ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>可用性目標なしにワークロードを構築し、目標を満たせるかを左右するアーキテクチャ上のトレードオフの根拠がない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL11-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-binoculars lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP01</div><h3>ワークロードのすべてのコンポーネントを監視して障害を検知する</h3></div>
+                </div>
+                <p class="lc-en">Monitor all components of the workload to detect failures</p>
+                <p class="lc-desc">コンポーネントが故障したと分かるまで、修復もフェイルオーバーもスケールもできません。ワークロードのすべての層を継続的に監視し、技術的な健全性とビジネス成果の両方を測定します。検知が速く漏れがなければ、自動と人の対応が顧客への影響を抑える時間を確保できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL11-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-right-left lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP02</div><h3>正常なリソースにフェイルオーバーする</h3></div>
+                </div>
+                <p class="lc-en">Fail over to healthy resources</p>
+                <p class="lc-desc">1つのリソースが故障しても、正常なリソースがリクエストを処理し続けます。独立したリソース・AZ・リージョンに負荷を分散し、1つの不調で失われるのが容量の一部だけになるようにします。そのうえで不調を検知してトラフィックを移す仕組みを追加し、局所的な障害がワークロード全体に広がらないようにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL11-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-wand-magic-sparkles lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP03</div><h3>すべての層で修復を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate healing on all layers</p>
+                <p class="lc-desc">コンポーネントが故障したら、自動化されたアクションで修復すべきです。サービス自身の内部メカニズムで回復する劣化もあれば、リソースの再起動・置き換え・削除が必要なものもあります。すべての層で修復を自動化し、復旧時間を短縮し手動介入を減らします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL11-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-layer-group lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP04</div><h3>復旧中はコントロールプレーンではなくデータプレーンに依存する</h3></div>
+                </div>
+                <p class="lc-en">Rely on the data plane and not the control plane during recovery</p>
+                <p class="lc-desc">コントロールプレーンはリソースを作成・変更・記述し、データプレーンはそのリソースが処理する日々のトラフィックを運びます。復旧が最も必要な大規模障害の最中には、コントロールプレーンは劣化しやすく応答も遅くなりがちです。復旧はデータプレーンのアクションに依拠し、コントロールプレーンの操作をできるだけ少なくするよう設計します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL11-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-scale-balanced lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP05</div><h3>静的安定性を使用してバイモーダル動作を防止する</h3></div>
+                </div>
+                <p class="lc-en">Use static stability to prevent bimodal behavior</p>
+                <p class="lc-desc">静的に安定したワークロードは、障害が起きていてもいなくても同じように振る舞います。バイモーダル動作はその逆で、通常運用と障害時で異なる振る舞いをし、多くの場合は不調の瞬間に新しいリソースを取得しようとすることが原因です。単一のモードで動作するようワークロードを設計し、コンポーネントが故障しても挙動を予測可能に保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL11-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-envelope-open-text lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP06</div><h3>可用性に影響するイベントが発生したときに通知を送信する</h3></div>
+                </div>
+                <p class="lc-en">Send notifications when events impact availability</p>
+                <p class="lc-desc">自動化がすでに根本のイベントを解決した場合でも、しきい値を超えたら通知を送ります。自動修復はワークロードの信頼性を保ちますが、本当の修正が必要な繰り返す問題を覆い隠すこともあります。自動修復が吸収した障害も含めて適切なチームに通知し、パターンに気付いて、障害が大きくなる前に根本原因に対処できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL11-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-signature lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11-BP07</div><h3>可用性目標と稼働時間のサービスレベルアグリーメント（SLA）を満たすように製品を設計する</h3></div>
+                </div>
+                <p class="lc-en">Architect your product to meet availability targets and uptime service level agreements (SLAs)</p>
+                <p class="lc-desc">可用性目標や稼働時間のSLAを公開している、または非公開でも約束しているなら、最初からそれを支えるアーキテクチャと運用を構築します。目標を設計時に定義し、技術の選択とトレードオフの判断を目標に基づいて行います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

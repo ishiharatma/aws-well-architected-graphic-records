@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ランブックは、定型的な運用で特定の予測可能な結果を生む文書化された手順です。デプロイ・パッチ適用・DNS変更などの標準作業を、人やチームが変わっても再現できるようにします。手順が書き留められ検証されていれば、結果は実行者や手順を覚えているかどうかに左右されなくなります。">
+    <title>REL08-BP01 デプロイなどの標準作業にランブックを使用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL08.html">REL08 変更を実装する</a></li><li aria-current="page">REL08-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-book header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL08-BP01</span></div>
+        <h1>デプロイなどの標準作業にランブックを使用する</h1>
+        <p class="title-en">Use runbooks for standard activities such as deployment</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ランブックは、定型的な運用で特定の予測可能な結果を生む文書化された手順です。デプロイ・パッチ適用・DNS変更などの標準作業を、人やチームが変わっても再現できるようにします。手順が書き留められ検証されていれば、結果は実行者や手順を覚えているかどうかに左右されなくなります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL08-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>標準的な運用作業に、成功基準と検証チェックポイントが定義された文書化済みのランブックがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>デプロイのランブックには、文書化だけでなくテスト済みのロールバック手順が含まれる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ランブックはバージョン管理下にあり、変更が追跡され以前のバージョンを復元できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>価値の高い手順は自動化で実行し、検証済みの手動ランブックはゲームデイと監査証跡のために維持している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>本番環境に手動または計画外の設定変更を直接加える。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>速くデプロイするために文書化された手順を飛ばし、デプロイが失敗したり中途半端になったりする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>変更の切り戻しを一度もテストせずに変更を適用する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ランブックとプレイブックを同じものとして扱い、定型手順とインシデント対応の区別が曖昧になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>実行者がどのシステムがどの順序で影響を受けるかを把握しているため、変更の成功率が上がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>検証済みの手順が即興の作業に置き換わり、ヒューマンエラーが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ロールバックが即興の反応ではなくリハーサル済みのステップになるため、復旧が速くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>手動の手順が自動化と監査証跡に変わるにつれ、運用の成熟度が上がる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>基本となる手順を文書化する</li><li>各ランブックに検証とロールバックを追加する</li><li>ランブックをバージョン管理する</li><li>検証済みの手順を段階的に自動化する</li><li>アクセス制御付きでセルフサービス化する</li><li>測定して改善する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Config</span><span class="keyword-tag">AWS Systems Manager Automation</span><span class="keyword-tag">AWS CloudFormation</span><span class="keyword-tag">AWS Identity and Access Management</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments" target="_blank" rel="noopener">Ensuring rollback safety during deployments</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/change-enablement-in-the-cloud/change-enablement-in-the-cloud.html" target="_blank" rel="noopener">Change Enablement in the Cloud - Change Enablement in the Cloud</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-cloud-operating-model/introduction.html" target="_blank" rel="noopener">Building your Cloud Operating Model</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/introduction-devops-aws/infrastructure-as-code.html" target="_blank" rel="noopener">Infrastructure as code - Introduction to DevOps on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/control-access-with-iam.html" target="_blank" rel="noopener">Control CloudFormation access with AWS Identity and Access Management</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html" target="_blank" rel="noopener">Creating your own runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html" target="_blank" rel="noopener">What Is AWS Config?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-actions-and-change.html" target="_blank" rel="noopener">AWS Systems Manager change management tools</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html" target="_blank" rel="noopener">What is CloudFormation?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/config/" target="_blank" rel="noopener">AWS Config</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="REL08.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL08 一覧へ</span></a>
+            <a class="next" href="REL08-BP02.html"><span><small>次へ</small>REL08-BP02 デプロイの一部として機能テストを統合する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

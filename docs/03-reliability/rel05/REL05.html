@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="分散システムはネットワークでコンポーネントをつなぎ、ネットワークは単一のマシンでは起きない形でパケットを失い、遅延し、故障します。すべての呼び出しが成功すると想定したコンポーネントは自身の障害を依存先すべてに伝え、小さな不具合が外へ広がってワークロード全体に影響します。各インタラクションを障害を前提に設計することで、1つの依存先の不調がシステム全体を巻き込むのを防ぎます。">
+    <title>REL05 障害を緩和し耐えるために分散システムのインタラクションを設計する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL05 障害を緩和し耐えるために分散システムのインタラクションを設計する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-shield-heart header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL05</span></div>
+        <h1>障害を緩和し耐えるために分散システムのインタラクションを設計する</h1>
+        <p class="title-en">Design interactions in a distributed system to mitigate or withstand failures</p>
+        <div class="header-description"><p>分散システムはネットワークでコンポーネントをつなぎ、ネットワークは単一のマシンでは起きない形でパケットを失い、遅延し、故障します。すべての呼び出しが成功すると想定したコンポーネントは自身の障害を依存先すべてに伝え、小さな不具合が外へ広がってワークロード全体に影響します。各インタラクションを障害を前提に設計することで、1つの依存先の不調がシステム全体を巻き込むのを防ぎます。</p><p>この能力は、依存先が不調なときのグレースフルデグラデーション、容量を守るスロットリング、障害を悪化させない再試行とタイムアウトの制御、フェイルファストとキューの滞留管理、ローカル状態の排除、インシデント中に重要でない負荷を切り離す緊急レバーの準備を扱います。結果として平均復旧時間が短くなり、平均故障間隔が長くなります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">5</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>依存先が不調でも、各コンポーネントはエラーではなく縮退した予測可能な応答を返し、中核機能を提供し続ける。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>テスト済み容量を超えるリクエストはスロットリングされ、クライアント単位のレート制限で騒がしい利用者を封じ込め、急増で共有リソースが枯渇しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>再試行はジッター付きの指数バックオフと試行回数の上限を使い、プロセス境界を越える呼び出しには明示的な接続・リクエストタイムアウトがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスは競合時にフェイルファストし、キューの滞留を管理して、古いリクエストではなく意味のある作業を処理する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンピューティングノードはローカルにセッション状態を持たず、どのノードでもどのリクエストでも処理でき、可用性に影響なくスケール・置き換えできる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>事前にテストした緊急レバーで、重要な機能を動かしたまま重要でない機能を切り離したり需要の急増を吸収したりできる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>部分的な結果でも顧客の役に立つのに、依存先の障害時に常にエラーを返し、1つの付加機能の喪失で応答全体が失敗する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>バックオフ・ジッター・試行回数の上限なしで、しかも複数のレイヤーで同時に再試行し、短い不具合が自己増殖するリトライストームになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>プロセス境界を越える呼び出しにタイムアウトがない、またはフレームワークのデフォルトのままで、遅い依存先がスレッドと接続を占有し呼び出し元まで枯渇させる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>キューにデッドレターキューもメッセージ経過時間のアラームも滞留対策もなく、利用側が遅れて、クライアントがすでに諦めたリクエストに容量を費やす。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>セッションデータが最初のリクエストを処理したノードにあり、スティッキーセッションが必要になって水平スケーリングとノードの置き換えが妨げられる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>緊急レバーを設計しても一度も実行しておらず、実際のインシデントで対応者が信頼できない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL05-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-stairs lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP01</div><h3>グレースフルデグラデーションを実装して、該当するハード依存関係をソフト依存関係に変える</h3></div>
+                </div>
+                <p class="lc-en">Implement graceful degradation to transform applicable hard dependencies into soft dependencies</p>
+                <p class="lc-desc">ハード依存関係を持つコンポーネントは、依存先が故障すると一緒に故障します。グレースフルデグラデーションはハード依存関係をソフト依存関係に変え、依存先が不調でもコンポーネントが中核機能を提供し続けられるようにします。古いデータ、代替データ、縮小した応答を返すことはあっても、完全には失敗しません。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL05-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-faucet-drip lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP02</div><h3>リクエストをスロットリングする</h3></div>
+                </div>
+                <p class="lc-en">Throttle requests</p>
+                <p class="lc-desc">ワークロードが処理できるリクエスト数には、リソースが尽きるまでの限界があります。スロットリングは定義したレートまでリクエストを受け付け、超過分はスロットリングされたことを示す応答で拒否して容量を守ります。これにより、トラフィックの急増、フラッディング攻撃、リトライストームの間も負荷で崩壊せずにサポート範囲の量を処理し続けられます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL05-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-rotate-right lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP03</div><h3>再試行呼び出しを制御・制限する</h3></div>
+                </div>
+                <p class="lc-en">Control and limit retry calls</p>
+                <p class="lc-desc">再試行は一時的な障害から回復しますが、制御されていない再試行は小さな不具合を大きな障害に変えます。指数バックオフで間隔を徐々に延ばし、ジッターで間隔をランダム化し、試行回数の合計に上限を設けます。制御された再試行はリソースを解放し、苦しんでいるシステムに回復の時間を与えます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL05-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bolt lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP04</div><h3>フェイルファストとキューの制限</h3></div>
+                </div>
+                <p class="lc-en">Fail fast and limit queues</p>
+                <p class="lc-desc">サービスが正常に応答できないとき、フェイルファストはリクエストに紐づくリソースを解放し、負荷のかかったサービスの回復を助けます。通常は成功するが急増時に遅れるサービスでは、キューでリクエストをバッファリングしクライアントが先に進めるようにします。どちらも信頼性を高めますが、古いリクエストを処理しないようキューの滞留を管理した場合に限ります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL05-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-stopwatch lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP05</div><h3>クライアントのタイムアウトを設定する</h3></div>
+                </div>
+                <p class="lc-en">Set client timeouts</p>
+                <p class="lc-desc">タイムアウトのない呼び出しは永遠に待ち続け、依存先が不調な間リソースを占有します。プロセス境界を越えるすべての呼び出しに接続タイムアウトとリクエストタイムアウトの両方を設定・検証し、フレームワークのデフォルトに頼らないようにします。デフォルトはワークロードを反映しておらず、無限だったりサービス目標よりはるかに長かったりします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL05-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-server lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP06</div><h3>可能な限りシステムをステートレスにする</h3></div>
+                </div>
+                <p class="lc-en">Make systems stateless where possible</p>
+                <p class="lc-desc">ステートレスなコンポーネントは、リクエスト間でクライアント固有のデータをローカルディスクやメモリに保持しません。どのノードでもどのリクエストでも処理できるため、可用性に影響なくノードを置き換え・スケールできます。セッションとユーザーデータを共有ストアに移すことで、水平スケーリングとノード単位の耐障害性が可能になります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL05-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-toggle-on lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05-BP07</div><h3>緊急レバーを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement emergency levers</p>
+                <p class="lc-desc">緊急レバーは、インシデント中の可用性への影響を減らすための、迅速で事前にテストされたプロセスです。コンポーネントや依存先を無効化・スロットリング・挙動変更し、重要でない障害を切り離したり想定外の需要急増を吸収したりします。レバーが有効な間も、ワークロードはビジネス上重要な機能を実行し続けます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

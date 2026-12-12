@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードは、コンポーネントが出力するログとメトリクスを通じて健全性のシグナルを発しています。それを収集して行動すれば、劣化を早期に検知し、顧客が気付く前に復旧できます。監視が防ぐべき障害モードはサイレント障害、つまり機能が止まっても顧客が報告するまで誰も気付かない状態です。ワークロードが停止しても動き続ける経路でそれを通知することが、監視の主な目的の1つです。">
+    <title>REL06 ワークロードリソースを監視する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL06 ワークロードリソースを監視する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-desktop header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL06</span></div>
+        <h1>ワークロードリソースを監視する</h1>
+        <p class="title-en">Monitor workload resources</p>
+        <div class="header-description"><p>ワークロードは、コンポーネントが出力するログとメトリクスを通じて健全性のシグナルを発しています。それを収集して行動すれば、劣化を早期に検知し、顧客が気付く前に復旧できます。監視が防ぐべき障害モードはサイレント障害、つまり機能が止まっても顧客が報告するまで誰も気付かない状態です。ワークロードが停止しても動き続ける経路でそれを通知することが、監視の主な目的の1つです。</p><p>この能力は、すべてのコンポーネントからのテレメトリの生成、扱いやすいメトリクスへの集約、対応者への通知と自動復旧のためのリアルタイム処理、長期分析のための保存という4つのフェーズを扱います。また、ワークロードの変化に合わせた監視戦略の見直しと、分散システムでエラーとレイテンシーの発生源を突き止めるエンドツーエンドのトレーシングも扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのすべての層が、技術メトリクスとともにビジネス成果のメトリクスも含むテレメトリを出力し、外部エンドポイントは内部コンポーネントとは独立して監視されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ログとメトリクスが一元的な場所に集約されディメンションで補強されているため、相関する障害が平均化で埋もれずに表面化する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要なシグナルにはアラームを発報するしきい値があり、各アラームは人の判断が必要かどうかに応じて自動化または人にルーティングされる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>よく理解された障害は自動応答が数秒で毎回同じ手順で修正し、それ以外は運用者が文書化された手順に従う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>過去のログは傾向や劣化を見つけられる期間保持され、ストレージコストを管理するライフサイクルポリシーが適用されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>監視範囲は定期的に、また大きな変更の後に見直され、リクエストはすべてのコンポーネントにわたりエンドツーエンドでトレースされる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>外部インターフェースだけを監視して内部コンポーネントの健全性が見えず、ワークロード内部の障害が顧客の苦情として表面化する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>技術メトリクスだけを追跡しビジネス成果を無視して、正常なCPUグラフの陰で購入完了数が落ちていることを見逃す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アラームのしきい値を低くしすぎて対応者をノイズで埋め、重要なアラートを無視する習慣を作ってしまう。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>自動化で対処できるアラームを人にルーティングし、通知過多になって対応が遅れる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ログの保持期間が短すぎてゆっくりとした劣化が見えない、またはライフサイクルポリシーなしにすべてを永久保持してストレージコストが増え続ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>一部のコンポーネントだけを計装し、トレースされていないコンポーネントのレイテンシーが隙間に隠れて別の場所で費やされた時間に見える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>リリース時に監視戦略を作ったまま見直さず、古いしきい値が通常運用中に発報し、新機能がサイレントに故障する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL06-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-eye lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP01</div><h3>ワークロードのすべてのコンポーネントを監視する（生成）</h3></div>
+                </div>
+                <p class="lc-en">Monitor all components for the workload (Generation)</p>
+                <p class="lc-desc">各層からテレメトリを収集し、劣化を早期に検知して、ワークロードが意図したビジネス成果を提供していることを確認します。幅広い計装がなければ、障害はまず顧客の苦情として表面化します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL06-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-calculator lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP02</div><h3>メトリクスを定義して計算する（集約）</h3></div>
+                </div>
+                <p class="lc-en">Define and calculate metrics (Aggregation)</p>
+                <p class="lc-desc">個々のコンポーネントの生のテレメトリが、インシデント中に重要な問いに答えてくれることはまれです。集約によって散らばったログとメトリクスを、ワークロードの挙動を一貫して把握できるビューに変えます。コンポーネントを横断するメトリクスを計算しコンテキストで補強することで、異常の検知、障害の相関、原因の特定が速くなります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL06-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bell lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP03</div><h3>リアルタイム処理とアラームで通知を送信する</h3></div>
+                </div>
+                <p class="lc-en">Send notifications with real-time processing and alarming</p>
+                <p class="lc-desc">リアルタイムの通知は、メトリクスがしきい値を超えたり重要なイベントが起きたりした瞬間に、対応者に知らせ自動化を起動します。設計上の課題は、対応者をノイズで埋もれさせずに本当の問題を捉えるしきい値を設定することです。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL06-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP04</div><h3>アラームへの対応を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate responses to alarms</p>
+                <p class="lc-desc">アラームへの手動対応には遅延とヒューマンエラーの可能性が伴います。検知したイベントへの対応を自動化すれば、システムが数秒で是正措置を取り、毎回同じ手順を適用します。自動対応は、単一の故障コンポーネントの修復から、AZやリージョンをまたいだトラフィックの切り替えまで多岐にわたります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL06-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass-chart lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP05</div><h3>ログを分析する</h3></div>
+                </div>
+                <p class="lc-en">Analyze logs</p>
+                <p class="lc-desc">蓄積したログデータを分析すると、単一のアラームでは分からない傾向、繰り返す障害のパターン、ゆっくりとした劣化が明らかになります。この分析には、有用な期間ログを保持しつつストレージコストを管理するデータ管理戦略も必要です。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL06-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-calendar-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP06</div><h3>監視範囲とメトリクスを定期的に見直す</h3></div>
+                </div>
+                <p class="lc-en">Regularly review monitoring scope and metrics</p>
+                <p class="lc-desc">ワークロードとアーキテクチャが変わると、監視は時代遅れになります。定期的に、また重要なイベントや変更の後に監視を見直し、ワークロードの挙動に追従させます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL06-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-route lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06-BP07</div><h3>システム全体でリクエストのエンドツーエンドのトレースを監視する</h3></div>
+                </div>
+                <p class="lc-en">Monitor end-to-end tracing of requests through your system</p>
+                <p class="lc-desc">分散システムでは1つのリクエストが多くのコンポーネントに触れ、そのどれか1つの障害や遅延が全体に影響します。トレーシングは各リクエストをコンポーネント横断で追跡し、エラーとレイテンシーの発生源を特定できるようにします。これにより根本原因の発見が短縮され、インシデントの平均解決時間が短くなります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

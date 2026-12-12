@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="1台のディスクから拠点全体の電源やネットワークまで、すべてはいずれ故障します。ワークロードのすべての部分に及ぶ障害は、ワークロード全体を停止させます。障害分離は、コンポーネントやシステムの障害の影響を定義した境界内に限定し、境界外のコンポーネントを動かし続けます。複数の分離境界にまたがってワークロードを実行すれば、単一障害点がほとんどのリクエストが気付かない封じ込められたイベントに変わります。">
+    <title>REL10 障害分離を使用してワークロードを保護する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL10 障害分離を使用してワークロードを保護する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-table-cells-large header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL10</span></div>
+        <h1>障害分離を使用してワークロードを保護する</h1>
+        <p class="title-en">Use fault isolation to protect your workload</p>
+        <div class="header-description"><p>1台のディスクから拠点全体の電源やネットワークまで、すべてはいずれ故障します。ワークロードのすべての部分に及ぶ障害は、ワークロード全体を停止させます。障害分離は、コンポーネントやシステムの障害の影響を定義した境界内に限定し、境界外のコンポーネントを動かし続けます。複数の分離境界にまたがってワークロードを実行すれば、単一障害点がほとんどのリクエストが気付かない封じ込められたイベントに変わります。</p><p>この能力は、コンピューティングとデータを複数の分離された拠点に展開すること、単一拠点から動かせないコンポーネントの復旧を自動化すること、ワークロードを独立したセルに分割して1つの障害がリクエストの一部にしか及ばないようにすることを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL10)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>本番ワークロードは少なくとも2つの分離された拠点で稼働し、1拠点の障害ですべての可用性が失われない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>拠点戦略は、最も複雑な選択肢を既定とするのではなく、ワークロードのレジリエンス要件に合っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>単一拠点にとどまる必要があるコンポーネントには、RTOとRPOを満たす自動化されテスト済みの再構築経路がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>拠点の境界を超えた封じ込めが必要なワークロードは、状態を共有しない独立したセルに分割されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セルのサイズには上限があり信頼性の制御として扱われ、既存のセルを大きくするのではなくセルを追加して成長する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>拠点やセルが不調になると、トラフィックが自動的に正常な拠点やセルへ切り替わる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>本番ワークロードが単一のAZで稼働し、そのAZを失うと可用性が失われる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>マルチAZ設計で要件を満たせるのにマルチリージョン構成を選び、何の利益もなくコストと複雑さを抱える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>通常運用中にあるリージョンのコンポーネントが別リージョンのコンポーネントを呼び出し、両者が結合して障害が連鎖する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>拠点間でデプロイとデータの同期がずれ、残った拠点が実際には引き継げない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>単一拠点のコンポーネントに自動再構築がなく、インシデントで露呈するまで復旧時間が分からない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>セルが上限なく大きくなったり状態を共有したりして、障害ドメインが広がりアーキテクチャが約束した分離が損なわれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL10-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-map-location-dot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL10-BP01</div><h3>ワークロードを複数の拠点にデプロイする</h3></div>
+                </div>
+                <p class="lc-en">Deploy the workload to multiple locations</p>
+                <p class="lc-desc">火災・洪水・停電・ネットワーク障害・人為的ミスは、データセンターや地域全体を停止させる可能性があります。ワークロードのコンピューティングとデータを複数の分離された拠点に分散すると、この単一障害点がなくなり、1拠点が故障してもワークロードは利用可能なままです。適切な拠点数は、ビジネスが許容できるダウンタイムとデータ損失によって決まります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL10-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-wrench lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL10-BP02</div><h3>単一の拠点に制約されるコンポーネントの復旧を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate recovery for components constrained to a single location</p>
+                <p class="lc-desc">複数の拠点で実行できないコンポーネントもあります。ライセンスの制限、単一インスタンスのデータストア、レガシーシステムなどで、1つのAZやデータセンターに縛られることがあります。拠点間に分散できない場合、レジリエンスは迅速に再構築できる能力から得る必要があります。再構築を自動化することで、ビジネスが定めた時間とデータ損失の範囲内で復旧できます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL10-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-table-cells lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL10-BP03</div><h3>バルクヘッドアーキテクチャを使用して影響範囲を限定する</h3></div>
+                </div>
+                <p class="lc-en">Use bulkhead architectures to limit scope of impact</p>
+                <p class="lc-desc">共有コンポーネントの障害は、ワークロードが処理するすべてのリクエストに広がる可能性があります。バルクヘッドアーキテクチャ（セルベースアーキテクチャ）は、ワークロードをそれぞれがリクエストの一部を処理する独立したインスタンスに分割します。インスタンスは状態を共有しないため、障害はその1つに限定され、ほとんどのリクエストは影響を受けずに処理され続けます。この封じ込めは、他の方法では分離しにくい障害にも有効です。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

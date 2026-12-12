@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="サービス契約は、APIの提供側と利用側の間で文書化された機械可読な合意です。双方が依存する操作・データ型・フィールドを定義し、互いを壊さずに実装を変更できるようにします。バージョニング戦略があれば、利用側は現行APIを使い続けて自分のペースで移行でき、提供側は準備ができ次第デプロイでき、各チームは適した技術スタックを選べます。">
+    <title>REL03-BP03 APIごとにサービス契約を提供する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL03.html">REL03 ワークロードのサービスアーキテクチャを設計する</a></li><li aria-current="page">REL03-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-file-contract header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL03-BP03</span></div>
+        <h1>APIごとにサービス契約を提供する</h1>
+        <p class="title-en">Provide service contracts per API</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> サービス契約は、APIの提供側と利用側の間で文書化された機械可読な合意です。双方が依存する操作・データ型・フィールドを定義し、互いを壊さずに実装を変更できるようにします。バージョニング戦略があれば、利用側は現行APIを使い続けて自分のペースで移行でき、提供側は準備ができ次第デプロイでき、各チームは適した技術スタックを選べます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL03-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>共通の契約を通じて実行時の依存関係を共有しつつ、サービスが独立して動作する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>双方が契約を守る限り、提供側と利用側の変更がシステム全体を中断させない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンポーネントが機能のリリース、依存関係のアップグレード、DRサイトへのフェイルオーバーを、互いにほとんど影響を与えずに行える。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>他のサービスを一緒にスケールさせることなく、各サービスが独立してスケールして需要を吸収する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>強く型付けされたスキーマなしでAPIを作り、バインディングを生成できずペイロードをプログラムで検証できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>バージョニング戦略がなく、契約が変わるたびに利用側が更新・リリースするか、失敗するかを強いられる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>エラーメッセージが統合の失敗をドメインの言葉で説明せず、内部実装の詳細を露出する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>契約からテストケースやモック実装を作らず、コンポーネントを独立してテストできない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コンポーネントが契約を介して通信する分散システムは、より信頼性が高くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リクエストとレスポンスを契約に照らして検証する型チェックにより、開発者が不整合を早期に発見できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>各APIが明確で自己文書化されたインターフェースを持つ。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>異なるシステムやプログラミング言語間の相互運用性が向上する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>まず契約を定義する</li><li>Amazon API GatewayでRESTの契約を管理する</li><li>AWS AppSyncでGraphQLの契約を定義する</li><li>Amazon EventBridgeでイベントの契約を定義する</li><li>バージョンを上げる前に契約の拡張で対応する</li><li>拡張で足りない場合はプロキシファサードでバージョニングする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon API Gateway</span><span class="keyword-tag">AWS AppSync</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Serverless Application Model</span><span class="keyword-tag">AWS Amplify</span><span class="keyword-tag">Amazon DynamoDB</span><span class="keyword-tag">Amazon EventBridge code bindings</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/what-is/api/" target="_blank" rel="noopener">What is an API? - Application Programming Interfaces Explained</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/microservices-on-aws/microservices-on-aws.html" target="_blank" rel="noopener">Implementing Microservices on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://martinfowler.com/articles/microservice-trade-offs.html" target="_blank" rel="noopener">Microservice Trade-Offs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.martinfowler.com/articles/microservices.html" target="_blank" rel="noopener">Microservices</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-swagger-extensions.html" target="_blank" rel="noopener">OpenAPI extensions for API Gateway</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/OAI/OpenAPI-Specification" target="_blank" rel="noopener">GitHub - OAI/OpenAPI-Specification: The OpenAPI Specification Repository</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://graphql.org/learn/schema/" target="_blank" rel="noopener">Schemas and Types \| GraphQL</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=SlWJCTrMLOA" target="_blank" rel="noopener">AWS re:Invent 2023 - I didn&#x27;t know Amazon API Gateway did that (SVS323)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-import-api.html" target="_blank" rel="noopener">Develop REST APIs using OpenAPI in API Gateway</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://serverlessland.com/patterns/apigw-ddb-openapi-crud" target="_blank" rel="noopener">Amazon API Gateway to Amazon DynamoDB CRUD aplication using OpenAPI</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL03-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL03-BP02 特定のビジネスドメインと機能に焦点を当てたサービスを構築する</span></a>
+            <a class="up" href="REL03.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL03 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

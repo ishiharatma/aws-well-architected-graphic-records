@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="分散システムは、パケットの喪失・遅延の追加・予告なしの分断が起きるネットワークでコンポーネントをつなぎます。ワークロードは、依存先が遅くなったり、エラーを返したり、同じメッセージを二重に届けたりしても動作し続けなければなりません。コンポーネント間の通信方法によって、問題が局所にとどまるか全体に広がるかが決まります。">
+    <title>REL04 障害を防ぐために分散システムのインタラクションを設計する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL04 障害を防ぐために分散システムのインタラクションを設計する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-diagram-project header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL04</span></div>
+        <h1>障害を防ぐために分散システムのインタラクションを設計する</h1>
+        <p class="title-en">Design interactions in a distributed system to prevent failures</p>
+        <div class="header-description"><p>分散システムは、パケットの喪失・遅延の追加・予告なしの分断が起きるネットワークでコンポーネントをつなぎます。ワークロードは、依存先が遅くなったり、エラーを返したり、同じメッセージを二重に届けたりしても動作し続けなければなりません。コンポーネント間の通信方法によって、問題が局所にとどまるか全体に広がるかが決まります。</p><p>この能力は、依存関係を通信スタイルで分類すること、公開インターフェースと永続的な仲介層でコンポーネントを疎結合にすること、制御システムが一定量の処理を行うよう設計すること、変更操作をべき等にして再試行や重複配信で状態が壊れないようにすることを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべての依存関係が同期・非同期・バッチに分類され、エラー処理・タイムアウト・再試行がそのスタイルに合っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンポーネントは公開インターフェースか永続的な仲介層を通じてやり取りし、1つのコンポーネントの障害が1つの境界内にとどまる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>同期呼び出しには明示的なタイムアウトがあり、無期限に待ったり複数の依存先の可用性を連鎖させたりせずにフェイルファストする。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要な制御システムは一定量の処理を行い、需要や障害が大きく急激に変化しても負荷が同じように急増しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>変更操作はべき等で、クライアントが再試行し、利用側が重複配信を吸収しても重複した副作用が生じない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>依存先の応答を無期限に待ち、クライアントはリクエストが受け付けられたかどうか分からないままタイムアウトする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>同期的な依存関係を連鎖させ、1つのリクエストを成功させるために経路上のすべてのシステムが稼働している必要がある。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>exactly-once配信を前提にし、重複メッセージによってレコードの重複や二重課金などの意図しない副作用が起きる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コンポーネントがデータベースを共有したり直接のポイントツーポイント呼び出しを行ったりして、密結合が復活し独立したスケーリングが妨げられる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>制御システムの処理量が障害数に比例し、多数のコンポーネントが同時に故障したときにまさに処理しきれなくなる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>スケジューラーなしでバッチジョブを実行し、同じジョブの同時実行で出力が壊れる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL04-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL04-BP01</div><h3>依存している分散システムの種類を特定する</h3></div>
+                </div>
+                <p class="lc-en">Identify the kind of distributed systems you depend on</p>
+                <p class="lc-desc">分散システムの通信スタイルは同期・非同期・バッチの3つで、それぞれ障害特性・レイテンシーの挙動・結合度が異なります。各依存関係のスタイルが分かれば、その挙動に合ったエラー処理・タイムアウト・再試行戦略を選べます。スタイルを誤認すると、脆い連鎖・無期限の待機・重複処理につながります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL04-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-link-slash lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL04-BP02</div><h3>疎結合の依存関係を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement loosely coupled dependencies</p>
+                <p class="lc-desc">疎結合は、あるコンポーネントの挙動を、それに依存するコンポーネントから切り離します。コンポーネントが変更・故障しても、影響は1つの境界内に限定されます。依存するコンポーネントは公開・バージョン管理されたインターフェースか永続的な仲介層を通じてやり取りし、それぞれが独立して変更・スケールできます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL04-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-wave-square lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL04-BP03</div><h3>一定の作業を行う</h3></div>
+                </div>
+                <p class="lc-en">Do constant work</p>
+                <p class="lc-desc">システムは、負荷が急激かつ大きく変化すると故障することがあります。一定作業（constant work）の設計では、状況に関係なく同じ量の作業を行います。障害や需要が急増しても、システムの作業量は急増しません。通常時と障害時で同じように振る舞うため、大きく急激な変化が安定性を脅かしません。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL04-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-repeat lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL04-BP04</div><h3>変更操作をべき等にする</h3></div>
+                </div>
+                <p class="lc-en">Make mutating operations idempotent</p>
+                <p class="lc-desc">べき等な操作は、1回実行しても何回実行しても同じ結果になるため、クライアントは安全にリクエストを再試行できます。分散システムでは再試行と重複配信は日常的に起こり、べき等性によってこれらの操作がより安全で一貫したものになります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

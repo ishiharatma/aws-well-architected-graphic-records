@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ゲームデイは、実際のイベントと同じ人員と手順を使い、本番に似た環境でシミュレートした障害にチームが対応する計画的な演習です。このような練習により、インシデント対応が日常的な活動になります。">
+    <title>REL12-BP05 ゲームデイを定期的に実施する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL12.html">REL12 信頼性をテストする</a></li><li aria-current="page">REL12-BP05</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-chess header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL12-BP05</span></div>
+        <h1>ゲームデイを定期的に実施する</h1>
+        <p class="title-en">Conduct game days regularly</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ゲームデイは、実際のイベントと同じ人員と手順を使い、本番に似た環境でシミュレートした障害にチームが対応する計画的な演習です。このような練習により、インシデント対応が日常的な活動になります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12-bp05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL12-BP05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レジリエンスのゲームデイを一貫した予定のサイクルで実施している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ゲームデイがワークロード運用の通常の、想定された一部として扱われている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>手順をリハーサルしているため、チームが自信を持って本番の問題に対応できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各ゲームデイの教訓を復旧プロセスとランブックに反映している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>復旧手順を文書化しても演習しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>演習から業務上の意思決定者を除き、技術スタッフだけで行う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>関係するすべての利害関係者に事前に知らせずにゲームデイを実施する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>技術的な障害だけに注目し、ビジネスへの影響を無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>学んだ教訓を復旧プロセスに取り入れない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>演習中の失敗がシステムの改善ではなくチームの非難につながる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>現実的なリハーサルにより、チームの対応力とコミュニケーション力が磨かれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>システムとサービス間の隠れた依存関係が表面化し、対処される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>部門横断の参加により、レジリエンスの共通文化が築かれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>定期的な演習により、ワークロードの変化に合わせて復旧戦略が最新に保たれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ゲームデイのプログラムを確立する</li><li>ゲームデイを準備する</li><li>シミュレーションを実行する</li><li>非難しない振り返りを行う</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Fault Injection Service</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS Systems Manager</span><span class="keyword-tag">AWS Step Functions</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/gameday/" target="_blank" rel="noopener">What is AWS GameDay?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://wa.aws.amazon.com/wellarchitected/2020-07-02T19-33-23/wat.concept.gameday.en.html" target="_blank" rel="noopener">Game day</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=r3J0fEgNCLQ" target="_blank" rel="noopener">AWS re:Invent 2023 - Practice like you play: How Amazon scales resilience to new heights (ARC316)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/architecture/build-your-own-game-day-to-support-operational-resilience/" target="_blank" rel="noopener">Build Your Own Game Day to Support Operational Resilience</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.us-east-1.prod.workshops.aws/workshops/eb89c4d5-7c9a-40e0-b0bc-1cde2df1cb97" target="_blank" rel="noopener">AWS workshop - Navigate the storm: Unleashing controlled chaos for resilient systems</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL12-BP04.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL12-BP04 カオスエンジニアリングを使用してレジリエンスをテストする</span></a>
+            <a class="up" href="REL12.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL12 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

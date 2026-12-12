@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="バックアップと冗長なコンポーネントは災害対策の出発点であって、終着点ではありません。災害対策計画では、ワークロードがどれだけ速くサービスに復帰し、どれだけのデータ損失を許容できるかを定め、その目標を達成するための戦略・テスト・自動化を整えます。計画の軸となるRTOとRPOは、技術的な都合ではなくビジネスの必要性から設定します。可用性と災害対策は、障害の監視・複数拠点へのデプロイ・自動フェイルオーバーなどの実践を共有しますが、可用性はワークロードのコンポーネントを対象とし、災害対策はワークロード全体の個別のコピーを扱い、災害後の復旧時間で成功を測ります。">
+    <title>REL13 災害対策（DR）を計画する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL13 災害対策（DR）を計画する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-house-flood-water header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL13</span></div>
+        <h1>災害対策（DR）を計画する</h1>
+        <p class="title-en">Plan for Disaster Recovery (DR)</p>
+        <div class="header-description"><p>バックアップと冗長なコンポーネントは災害対策の出発点であって、終着点ではありません。災害対策計画では、ワークロードがどれだけ速くサービスに復帰し、どれだけのデータ損失を許容できるかを定め、その目標を達成するための戦略・テスト・自動化を整えます。計画の軸となるRTOとRPOは、技術的な都合ではなくビジネスの必要性から設定します。可用性と災害対策は、障害の監視・複数拠点へのデプロイ・自動フェイルオーバーなどの実践を共有しますが、可用性はワークロードのコンポーネントを対象とし、災害対策はワークロード全体の個別のコピーを扱い、災害後の復旧時間で成功を測ります。</p><p>この能力は、ビジネスへの影響に基づく復旧目標の設定、ビジネスが受け入れられるコストで目標を満たす復旧戦略の選択、現実的な条件でのフェイルオーバーのテスト、復旧サイトとプライマリの同等性の維持、インシデント時に確実に動く復旧の自動化を扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel13.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL13)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのワークロードに、ビジネスへの影響から導かれ、規制や契約上の義務に照らして検証されたRTOとRPOがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各ワークロードに、ビジネスが受け入れられるコストで目標を満たす、定義・実装済みの復旧戦略がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>復旧サイトへのフェイルオーバーを本番環境も含めて定期的にテストし、目標のRTOとRPOに対して確認している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>復旧サイトがプライマリと同等に保たれ、設定のドリフトやレプリケーションの問題がインシデント中ではなくその前に検知される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リスクが低い場合はテスト済みの自動化で復旧し、人の判断は必要な障害に限り、中止の制御を常に用意している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ビジネスへの影響と結び付けずに復旧目標を設定し、復旧への投資がビジネスを守るには少なすぎるか、ワークロードに必要な以上になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>事前に定義した復旧戦略がなく、インシデントの最中にフェイルオーバーを即興で行う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>本番で復旧経路を一度も実行せず、容量・権限・タイミングに関する未検証の想定がプライマリの故障時に初めて表面化する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>変更がプライマリには反映されても復旧サイトには反映されず、フェイルオーバーで露呈するまでドリフトが見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>復旧がコントロールプレーンの操作や障害中のサイトのサービスに依存し、障害の原因となったイベントが復旧も無効にする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>復旧の自動化に中止の制御がなく、誤動作する手順を一度始めると止められない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL13-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bullseye lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL13-BP01</div><h3>ダウンタイムとデータ損失の復旧目標を定義する</h3></div>
+                </div>
+                <p class="lc-en">Define recovery objectives for downtime and data loss</p>
+                <p class="lc-desc">障害はサービスを中断させ、データの喪失・陳腐化・不整合を引き起こすことがあります。どれだけ速く復旧し、どれだけのデータ損失を許容できるかの目標を定めるのが、目標復旧時間（RTO）と目標復旧時点（RPO）の2つです。ビジネスへの影響に基づき、すべてのワークロードで両方を定義します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL13-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chess-knight lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL13-BP02</div><h3>定義された復旧戦略を使用して復旧目標を達成する</h3></div>
+                </div>
+                <p class="lc-en">Use defined recovery strategies to meet the recovery objectives</p>
+                <p class="lc-desc">ワークロードには、プライマリ拠点がサービスを提供できないときに復旧サイトから稼働するための計画的な方法が必要です。その計画の選択は、復旧の速さと、費用を払い運用する常設インフラの量とのトレードオフです。少数の再利用可能なパターンから、ワークロードごとに戦略を定義します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL13-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-vial lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL13-BP03</div><h3>災害対策の実装をテストして実装を検証する</h3></div>
+                </div>
+                <p class="lc-en">Test disaster recovery implementation to validate the implementation</p>
+                <p class="lc-desc">容量・権限・タイミングに関する想定は、システムの進化とともに古くなります。本番の条件で定期的にフェイルオーバーをテストし、復旧が機能すること、チームが設定した目標内で実行できることを確認します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL13-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code-compare lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL13-BP04</div><h3>DRサイトまたはリージョンの設定ドリフトを管理する</h3></div>
+                </div>
+                <p class="lc-en">Manage configuration drift at the DR site or Region</p>
+                <p class="lc-desc">変更がプライマリには反映されても復旧サイトには反映されないため、時間とともに両サイトは乖離します。このドリフトはフェイルオーバーが起きて初めて露呈します。インフラ・設定・データを同等に保ち、復旧を完全で予測可能なものにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL13-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL13-BP05</div><h3>復旧を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate recovery</p>
+                <p class="lc-desc">インシデント中の手動の手順はミスを招き、ダウンタイムを長引かせます。復旧を自動化して確実かつ再現可能に実行し、動作中はそれを観察し、問題が起きたら停止できる能力を維持します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

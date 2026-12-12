@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="分散システムの通信スタイルは同期・非同期・バッチの3つで、それぞれ障害特性・レイテンシーの挙動・結合度が異なります。各依存関係のスタイルが分かれば、その挙動に合ったエラー処理・タイムアウト・再試行戦略を選べます。スタイルを誤認すると、脆い連鎖・無期限の待機・重複処理につながります。">
+    <title>REL04-BP01 依存している分散システムの種類を特定する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL04.html">REL04 障害を防ぐために分散システムのインタラクションを設計する</a></li><li aria-current="page">REL04-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-magnifying-glass header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL04-BP01</span></div>
+        <h1>依存している分散システムの種類を特定する</h1>
+        <p class="title-en">Identify the kind of distributed systems you depend on</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 分散システムの通信スタイルは同期・非同期・バッチの3つで、それぞれ障害特性・レイテンシーの挙動・結合度が異なります。各依存関係のスタイルが分かれば、その挙動に合ったエラー処理・タイムアウト・再試行戦略を選べます。スタイルを誤認すると、脆い連鎖・無期限の待機・重複処理につながります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL04-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが呼び出す各依存関係を同期・非同期・バッチに分類している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>エラー処理が通信スタイルに合っているため、どの依存先の中断にもワークロードが耐えられる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>同期呼び出しにはタイムアウトが定義され、無期限に待たずにフェイルファストする。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>非同期の利用側は、重複した副作用を生まずに重複メッセージを処理する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>バッチジョブは管理されたスケジュールで実行され、同じジョブの同時実行を防いでいる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>依存先の応答を無期限に待ち、クライアントはリクエストが受け付けられたか分からないままタイムアウトする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>次々に呼び出す同期的な依存関係を連鎖させ、1つのリクエストの成功に経路上の全システムの稼働が必要になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>非同期で通信しているのに、再試行やネットワーク障害の後でも重複メッセージが届くことを無視してexactly-once配信を前提にする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>スケジューラーなしでバッチジョブを実行し、同じジョブの同時実行で出力が壊れる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>各インタラクションスタイルをそれぞれの性質に合わせて扱うため、ワークロードが依存先の中断を吸収できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>タイムアウトとフェイルファストで待機の連鎖を防ぎ、同期リクエストの経路が応答性を保つ。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>利用側が重複を想定して処理するため、再試行があっても非同期処理が正しく保たれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>スケジュール制御で実行の重複を防ぎ、バッチ処理が信頼できる出力を生む。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>依存関係を棚卸しして分類する</li><li>依存先のサービスレベルを検証する</li><li>同期呼び出しを堅牢にする</li><li>非同期通信を設計する</li><li>バッチの依存関係を制御する</li><li>オブザーバビリティとトレーシングを計装する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS observability services</span><span class="keyword-tag">AWS Lambda retry guidance</span><span class="keyword-tag">Amazon S3</span><span class="keyword-tag">Amazon EFS</span><span class="keyword-tag">Amazon FSx for Lustre</span><span class="keyword-tag">AWS Step Functions</span><span class="keyword-tag">AWS Batch</span><span class="keyword-tag">Amazon SQS metrics</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS X-Ray</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3F08f7GPFiZMCgXD8gny6OjxR0Z/challenges-with-distributed-systems" target="_blank" rel="noopener">The Amazon Builders&#x27; Library: Challenges with distributed systems</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html" target="_blank" rel="noopener">What is Amazon CloudWatch Logs?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html" target="_blank" rel="noopener">Understanding retry behavior in Lambda</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/invocation-async.html" target="_blank" rel="noopener">Invoking a Lambda function asynchronously</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html" target="_blank" rel="noopener">Handle duplicate records</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/sqs/faqs/#FIFO_queues" target="_blank" rel="noopener">Amazon SQS FIFO queues</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/database/tuning-aws-java-sdk-http-request-settings-for-latency-aware-amazon-dynamodb-applications/" target="_blank" rel="noopener">Tuning AWS Java SDK HTTP request settings for latency-aware Amazon DynamoDB applications</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=hgIqWCRKA2k" target="_blank" rel="noopener">AWS re:Invent 2023 - Capital One: Achieving resiliency to run mission-critical applications (FSI314)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/aws-samples/aws-stepfunction-complex-orchestrator-app" target="_blank" rel="noopener">GitHub - aws-samples/aws-stepfunction-complex-orchestrator-app</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/eventbridge/" target="_blank" rel="noopener">Amazon EventBridge</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="REL04.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL04 一覧へ</span></a>
+            <a class="next" href="REL04-BP02.html"><span><small>次へ</small>REL04-BP02 疎結合の依存関係を実装する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

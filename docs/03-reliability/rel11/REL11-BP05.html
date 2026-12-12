@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="静的に安定したワークロードは、障害が起きていてもいなくても同じように振る舞います。バイモーダル動作はその逆で、通常運用と障害時で異なる振る舞いをし、多くの場合は不調の瞬間に新しいリソースを取得しようとすることが原因です。単一のモードで動作するようワークロードを設計し、コンポーネントが故障しても挙動を予測可能に保ちます。">
+    <title>REL11-BP05 静的安定性を使用してバイモーダル動作を防止する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL11.html">REL11 コンポーネントの障害に耐えるようにワークロードを設計する</a></li><li aria-current="page">REL11-BP05</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-scale-balanced header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL11-BP05</span></div>
+        <h1>静的安定性を使用してバイモーダル動作を防止する</h1>
+        <p class="title-en">Use static stability to prevent bimodal behavior</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 静的に安定したワークロードは、障害が起きていてもいなくても同じように振る舞います。バイモーダル動作はその逆で、通常運用と障害時で異なる振る舞いをし、多くの場合は不調の瞬間に新しいリソースを取得しようとすることが原因です。単一のモードで動作するようワークロードを設計し、コンポーネントが故障しても挙動を予測可能に保ちます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL11-BP05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードは通常運用中も障害中も同じように振る舞う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>障害を吸収する容量は、障害中に要求するのではなく障害の前にプロビジョニングされている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>静的安定性をコンピューティングだけでなく、データベース・ストレージ・ルーティングについても評価している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>復旧は新しいリソースを作成するのではなく、既存のリソースに負荷を移して行う。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>障害の範囲にかかわらず、リソースは常にプロビジョニングできると思い込む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>障害中にリソースを動的に取得しようとする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>障害が起きてから、ゾーン間やリージョン間の十分な容量をプロビジョニングする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コンピューティングリソースには静的安定性を適用するが、データベース・ストレージ・ルーティングは見落とす。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>通常時も障害時も挙動が予測可能なままである。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>復旧がインシデントの最中の予備容量やコントロールプレーンの可用性に依存しない。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>小さな障害を大きな障害へと増幅する負のフィードバックループを避けられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>レジリエンスの判断がイベント中に発覚するのではなく、コストと照らして意図的に行われる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>拠点をまたいで単一モードの容量をプロビジョニングする</li><li>喪失に備えてリードレプリカをサイジングする</li><li>重要なデータには静的に安定したストレージを使う</li><li>ロードバランサーのゾーンカバレッジを確認する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon S3 Multi-Region Access Points</span><span class="keyword-tag">AWS Global Accelerator</span><span class="keyword-tag">Amazon Application Recovery Controller</span><span class="keyword-tag">Amazon S3 One Zone-IA</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones" target="_blank" rel="noopener">Static stability using Availability Zones</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/architecture/minimizing-dependencies-in-a-disaster-recovery-plan/" target="_blank" rel="noopener">Minimizing Dependencies in a Disaster Recovery Plan</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html" target="_blank" rel="noopener">AWS Fault Isolation Boundaries</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/rds/features/multi-az/" target="_blank" rel="noopener">Amazon RDS Multi-AZ</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPointRequestRouting.html" target="_blank" rel="noopener">Multi-Region Access Point request routing</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/global-accelerator/" target="_blank" rel="noopener">AWS Global Accelerator</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/r53recovery/latest/dg/what-is-route53-recovery.html" target="_blank" rel="noopener">What is ARC?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/" target="_blank" rel="noopener">Elastic Load Balancing</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=_WFrt9ABrMM" target="_blank" rel="noopener">AWS re:Invent 2025 - Global Resilient Apps: Guide to Multi-AZ/Region Architecture with ELB (NET311)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/cross-region-failover-and-graceful-failback-on-aws/" target="_blank" rel="noopener">Guidance for Cross Region Failover &amp; Graceful Failback on AWS</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL11-BP04.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL11-BP04 復旧中はコントロールプレーンではなくデータプレーンに依存する</span></a>
+            <a class="up" href="REL11.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL11 一覧へ</span></a>
+            <a class="next" href="REL11-BP06.html"><span><small>次へ</small>REL11-BP06 可用性に影響するイベントが発生したときに通知を送信する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

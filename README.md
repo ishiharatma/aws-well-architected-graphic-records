@@ -10,8 +10,9 @@ Visit our GitHub Pages site: [https://ishiharatma.github.io/aws-well-architected
 
 ## 📋 About
 
-This project provides graphic recordings that visualize the six pillars of the AWS Well-Architected Framework:
+This project provides graphic recordings (in Japanese) that visualize Cloud Foundations and the six pillars of the AWS Well-Architected Framework (November 16, 2026 revision), covering all 261 best practices:
 
+- Cloud Foundations
 - Operational Excellence
 - Security
 - Reliability
@@ -25,6 +26,22 @@ These visual materials aim to make AWS best practices more accessible and easier
 
 ![Sample Graphic Recording](docs/images/sample-preview.png)
 
+## 🗂️ Structure
+
+| Path | Contents |
+| --- | --- |
+| `docs/index.html` | Top page (current version) |
+| `docs/00-cloud-foundations/` to `docs/06-sustainability/` | Pillar, question, and best practice pages |
+| `docs/v1/` | Archive of the previous version (based on the February 2025 framework) |
+| `tools/wa_build/` | Page generator ([usage](tools/wa_build/README.md), in Japanese) |
+
+Page content is a summarized Japanese translation of the official English documentation. Follow the official documentation link on each page for the authoritative text.
+
+## 🔧 Regenerating pages
+
+```bash
+python3 tools/wa_build/generate.py
+```
 
 
 ## 📜 License

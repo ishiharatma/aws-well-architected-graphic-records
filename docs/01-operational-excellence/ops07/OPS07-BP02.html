@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="改善の明確なドライバーがあれば、ビジネス成果とデータに照らして機会を評価し、効果で順位を付け、労力に見合うリターンがある場合に作業を自動化できます。">
+    <title>OPS07-BP02 改善を特定し推進する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS07.html">OPS07 イベントから学び進化する</a></li><li aria-current="page">OPS07-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrow-trend-up header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS07-BP02</span></div>
+        <h1>改善を特定し推進する</h1>
+        <p class="title-en">Identify and drive improvements</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 改善の明確なドライバーがあれば、ビジネス成果とデータに照らして機会を評価し、効果で順位を付け、労力に見合うリターンがある場合に作業を自動化できます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS07-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>環境全体で運用データを収集し、イベントや活動をビジネス成果と相関させている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>直近のイベントに反応するのではなく、定義したドライバーに照らして改善機会を評価している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>環境やシステム間でメトリクスを比較し、一部の顧客・リクエスト・場所だけに影響する部分的な障害を含め、改善が必要な箇所を見つけている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>デプロイとその結果の履歴を維持し、変更の効果を測定している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>新機能の結果を、内部の健全性メトリクスだけでなく顧客側から見て、提供しようとした体験に照らして測定している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>環境全体でテレメトリを収集してもイベントや活動を相関させず、データが判断を導かない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>大きな監視・ログのコストをかけて詳細なデータを集めても、改善のアクションに変えない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>改善の優先順位がビジネス成果を無視し、個人の好みや直近のバイアスを反映する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>意図した結果を達成したかを測定せずに新機能を出荷する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>インシデントの後にしか改善作業を始めず、防げた問題がイベントの間に蓄積する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>一部の顧客が障害を経験しているのにダッシュボードがシステムを健全と報告し、実際の劣化が改善候補にならない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ビジネスに最大の便益をもたらす改善を優先できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>一貫した基準を適用し、感情や直近の出来事の影響を減らせる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>技術的な障害だけでなく、コンプライアンスの期限や顧客ニーズなどのビジネスドライバーに対応できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>効果を測定することで、変更が実際に何かを改善したかを確認できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>データが最大の機会を示すシステムとプロセスに労力を向けられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>集計メトリクスには現れないが実際の顧客に影響する劣化を明らかにし、人々が実際に得る体験がバックログを動かす。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>次のインシデントを待たず、運用上の証拠から改善候補を継続的に補充できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>改善のドライバーを定義する</li><li>フィードバックループを確立しデータを成果と相関させる</li><li>大規模なインシデントだけでなく部分的な障害も計装する</li><li>分析とレポートの能力を構築する</li><li>運用上の証拠から改善候補を生成する</li><li>外部のドライバーの情報源を監視する</li><li>一貫した基準で優先順位を付ける</li><li>結果を測定し効果がある場合は自動化する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS DevOps Agent</span><span class="keyword-tag">Amazon Athena</span><span class="keyword-tag">AWS Glue</span><span class="keyword-tag">AWS Quick Sight</span><span class="keyword-tag">AWS Quick</span><span class="keyword-tag">AWS Security Bulletins</span><span class="keyword-tag">AWS Trusted Advisor</span><span class="keyword-tag">AWS Compliance Programs</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3Export.html" target="_blank" rel="noopener">Export log data to Amazon S3</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/financial-services-industry-lens/fsirel06.html" target="_blank" rel="noopener">FSIREL06: Can your workload owners detect, locate, and recover from gray failures?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/production-operations-proactive-incident-prevention.html" target="_blank" rel="noopener">AWS DevOps Agent: Proactive incident prevention</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/working-with-devops-agent-production-operations-index.html" target="_blank" rel="noopener">AWS DevOps Agent: Production operations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload" target="_blank" rel="noopener">Using load shedding to avoid overload</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/security-bulletins/" target="_blank" rel="noopener">AWS Security Bulletins</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/premiumsupport/technology/trusted-advisor/" target="_blank" rel="noopener">AWS Trusted Advisor</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/compliance/" target="_blank" rel="noopener">AWS Compliance</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/compliance/programs/" target="_blank" rel="noopener">AWS Compliance Programs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/new/?nc1=f_cc&amp;whats-new-content-all.sort-by=item.additionalFields.postDateTime&amp;whats-new-content-all.sort-order=desc&amp;awsf.whats-new-categories=marketing-marchitecture%23security-identity-and-compliance" target="_blank" rel="noopener">AWS Compliance latest news</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS07-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS07-BP01 インシデント後分析を行う</span></a>
+            <a class="up" href="OPS07.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS07 一覧へ</span></a>
+            <a class="next" href="OPS07-BP03.html"><span><small>次へ</small>OPS07-BP03 ナレッジマネジメントを行う</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

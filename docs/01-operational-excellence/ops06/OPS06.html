@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="計画されたもの（セールのプロモーション、デプロイ、障害テストなど）と計画外のもの（使用量の急増、コンポーネントの障害など）の両方の運用イベントを予測します。既存のランブックとプレイブックを使い、アラートへの対応で一貫した結果を出します。定義したアラートの所有権を、対応とエスカレーションに責任を持つ役割やチームに割り当てます。システムコンポーネントのビジネスへの影響を理解し、必要なときに労力を集中させます。これらのプラクティスは、イベント後のインシデント後分析（根本原因分析、RCA）で重要になる証拠の収集を支え、障害の再発防止や回避策の文書化に役立ちます。">
+    <title>OPS06 効果的なイベント対応を構築する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li aria-current="page">OPS06 効果的なイベント対応を構築する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-bell header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS06</span></div>
+        <h1>効果的なイベント対応を構築する</h1>
+        <p class="title-en">Create an effective event response</p>
+        <div class="header-description"><p>計画されたもの（セールのプロモーション、デプロイ、障害テストなど）と計画外のもの（使用量の急増、コンポーネントの障害など）の両方の運用イベントを予測します。既存のランブックとプレイブックを使い、アラートへの対応で一貫した結果を出します。定義したアラートの所有権を、対応とエスカレーションに責任を持つ役割やチームに割り当てます。システムコンポーネントのビジネスへの影響を理解し、必要なときに労力を集中させます。これらのプラクティスは、イベント後のインシデント後分析（根本原因分析、RCA）で重要になる証拠の収集を支え、障害の再発防止や回避策の文書化に役立ちます。</p><p>AWSは、ワークロードと運用のあらゆる側面をコードとして扱うツールを提供し、イベント対応を簡素化します。運用イベントへの対応をスクリプト化し、監視データに応じて起動できます。また、障害を起こしたコンポーネントを修理するのではなく既知の良好なバージョンに置き換えることで復旧時間を短縮し、障害を起こしたリソースは別途分析できます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのアラートが、文書化され理想的には自動化された対応に対応付けられ、明確な担当者とエスカレーション経路がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>関連するシグナルをグループ化し、履歴データに照らしてしきい値を調整してアラームのノイズを抑え、運用者が受け取るアラームを信頼できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>安全な修復がある頻繁でよく理解されたイベントは自動で処理し、運用者は人の判断が必要な問題に集中できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各段階で誰が対応し、どの権限が必要で、どの影響の大きいアクションが事前承認済みかというエスカレーション経路を事前に合意している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>対応経路を訓練で練習し、インシデント後に改善しているため、実際の状況でも機能する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>定義された対応や担当者なしにアラートが発報し、シグナルは届いても誰も何をすべきか分からない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アラームのノイズが運用者にアラートを無視する習慣をつけさせ、重要なものを見逃す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>頻繁でよく理解されたイベントを毎回手作業で処理し、新しい問題に必要な運用者の注意を消費する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>エスカレーションが誰に連絡すべきかという非公式な知識に依存し、インシデント中に適切な人への連絡が遅れる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>エスカレーション経路や自動対応を一度も練習せず、初めて実際に使ったときに失敗する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="OPS06-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bell lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS06-BP01</div><h3>対処可能なアラートを作成する</h3></div>
+                </div>
+                <p class="lc-en">Create actionable alerts</p>
+                <p class="lc-desc">各アラートが定義された対応に対応付けられていれば、運用者は発報時に何をすべきか分かり、重要なシグナルが価値の低いノイズに埋もれません。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS06-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS06-BP02</div><h3>イベントへの対応を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate responses to events</p>
+                <p class="lc-desc">定型の運用イベントを手作業で処理すると、遅く、一貫性がなく、スケールしにくくなります。よく理解されたイベントへの対応を自動化して即座に行動し、毎回同じ修復を適用し、判断が必要な問題に運用者を振り向けます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS06-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-stairs lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS06-BP03</div><h3>エスカレーション経路を定義する</h3></div>
+                </div>
+                <p class="lc-en">Define escalation paths</p>
+                <p class="lc-desc">インシデントが一次対応者の解決できる範囲を超えたとき、誰がどの権限で次に対応するかを誰かが決めなければなりません。エスカレーション経路は、いつエスカレーションするか、各レベルで誰を関与させるか、どのアクションが事前承認済みかを定義し、迅速な判断と適切な人の関与を実現します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../01-operational-excellence.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>運用上の優秀性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

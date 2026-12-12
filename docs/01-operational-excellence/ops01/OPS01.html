@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードにオブザーバビリティを実装し、その状態を理解してビジネス要件に基づくデータ主導の判断ができるようにします。オブザーバビリティは単純な監視を超え、外部への出力に基づいてシステムの内部の動きを包括的に理解するものです。メトリクス・ログ・トレースに根差し、パターン・異常・傾向を見分けて潜在的な問題にプロアクティブに対処できます。">
+    <title>OPS01 複数の視点から観測する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li aria-current="page">OPS01 複数の視点から観測する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-eye header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS01</span></div>
+        <h1>複数の視点から観測する</h1>
+        <p class="title-en">Observe from multiple perspectives</p>
+        <div class="header-description"><p>ワークロードにオブザーバビリティを実装し、その状態を理解してビジネス要件に基づくデータ主導の判断ができるようにします。オブザーバビリティは単純な監視を超え、外部への出力に基づいてシステムの内部の動きを包括的に理解するものです。メトリクス・ログ・トレースに根差し、パターン・異常・傾向を見分けて潜在的な問題にプロアクティブに対処できます。</p><p>テレメトリを開発する前に、まずKPIを定義します（OPS02-BP01参照）。KPIはワークロードがユーザーのために達成するビジネス成果を測ります。Amazonの小売サイトは顧客が商品を注文するために存在するため、最も重要なKPIは「1分あたりの注文数」です。このようにビジネス成果からKPIを導くことで、収集すべきテレメトリが決まり、監視がビジネスにとって重要なことと整合し続けます。</p><p>各KPIをサービスレベル目標（SLO）として表すと、目標とエラーバジェットが与えられ、アラームと説明責任の対象になります。技術的メトリクスもKPIとSLOに含めるべきで、RED法（Rate・Errors・Duration）は各シグナルがビジネス成果と強く関係するため自然な出発点です。遅い、または失敗するチェックアウトは、完了しないかもしれない注文です。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのすべての層が、テレメトリが測定すべきビジネスKPIに結び付いたメトリクス・ログ・トレースを、一貫したオープンな形式で出力している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>実際のユーザーが受ける体験を直接測定し、重要なジャーニーを合成カナリアで継続的にテストしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが依存する内部・外部の依存先を発見し、重要度で分類し、測定可能な健全性の目標に照らして監視している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リクエストを経路上のすべてのサービスにわたって追跡でき、レイテンシーやエラーの発生源となるサービスと操作を特定できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスが変わってもテレメトリのカバレッジが完全に保たれ、顧客が報告する前に異常が表面化する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>監視がインフラのメトリクスに限られ、ワークロードの実際の挙動と顧客の体験が見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>チームごとにテレメトリの形式が一貫せず、問題が複数サービスにまたがるとシグナルを相関させられない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>実際のユーザーの体験を直接測定せずサーバー側の平均から推測し、エッジでの問題が隠れる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>依存先を監視しないため、障害を起こした下流サービスが誤ったコンポーネントのせいにされ、連鎖障害に気付かない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>計装を一度追加したきりでサービスの変化に追随せず、トレースのカバレッジが低下し、新しいコードパスが見えなくなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="OPS01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS01-BP01</div><h3>アプリケーションのテレメトリを開発する</h3></div>
+                </div>
+                <p class="lc-en">Develop application telemetry</p>
+                <p class="lc-desc">アプリケーションのテレメトリとは、ワークロードが自らの挙動について出力するメトリクス・ログ・トレースです。これがなければ、リリースが体験を改善したのか悪化させたのか分かりません。テレメトリが技術的シグナルとビジネス成果を結び付けると、システムの健全性と、ワークロードがビジネスの期待する結果を出しているかの両方が見えます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS01-BP02</div><h3>ユーザー体験のテレメトリを開発する</h3></div>
+                </div>
+                <p class="lc-en">Develop user experience telemetry</p>
+                <p class="lc-desc">ユーザー体験のテレメトリは、実際の人々がアプリケーションをどう体験しているかを測定します。リアルユーザーモニタリング（RUM）は実際のユーザーのセッションで起きていることを捉え、合成モニタリングはスクリプト化した操作をスケジュールで実行して重要な経路をテストします。両者をあわせることで、ユーザーが今体験していることと、トラフィックが少ないときも重要な機能が動いているかが分かります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-diagram-project lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS01-BP03</div><h3>依存先のテレメトリを開発する</h3></div>
+                </div>
+                <p class="lc-en">Develop dependency telemetry</p>
+                <p class="lc-desc">すべてのワークロードは、自分のコード以外のコンポーネントに依存しています。ワークロードの他のサービス、内部API、共有の社内プラットフォーム、データベース、サードパーティAPI、DNS、ネットワーク経路、マネージドクラウドサービスなどです。依存先のテレメトリはこれらの健全性と性能を測定し、問題をアーキテクチャの内外を問わず正しいコンポーネントに帰属させます。これがないと、障害を起こした依存先は最初にアラームを出したサービスの欠陥に見え、連鎖障害は不意打ちになり、変更の影響を予測できません。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS01-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-route lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS01-BP04</div><h3>分散トレーシングを開発する</h3></div>
+                </div>
+                <p class="lc-en">Develop distributed tracing</p>
+                <p class="lc-desc">分散トレーシングは、1つのリクエストが処理するサービスを通過する様子を追跡します。分散システムでは各ユーザー操作を複数のサービスが処理するため、どれか1つの遅延や障害が結果に影響します。トレーシングは各サービスの作業を1つのエンドツーエンドのタイムラインに結び付け、時間がどこで使われ、どこでリクエストが失敗するかを示します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../01-operational-excellence.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>運用上の優秀性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

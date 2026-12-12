@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="標準的なタグ付けと帰属の戦略は、クラウドにおけるコスト配分、ガバナンス、セキュリティ、運用上の可視性の基盤です。タグ付けスキーマを中央で定義し、アカウントとリージョン全体で一貫して適用し、可能な限り強制を自動化します。スキーマはビジネス目標、コスト追跡のニーズ、ガバナンスのルールに合わせます。">
+    <title>FND04-BP01 標準化された帰属ポリシーを実装する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND04.html">FND04 リソースとインベントリ管理</a></li><li aria-current="page">FND04-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-tags header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND04-BP01</span></div>
+        <h1>標準化された帰属ポリシーを実装する</h1>
+        <p class="title-en">Implement standardized attribution policies</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 標準的なタグ付けと帰属の戦略は、クラウドにおけるコスト配分、ガバナンス、セキュリティ、運用上の可視性の基盤です。タグ付けスキーマを中央で定義し、アカウントとリージョン全体で一貫して適用し、可能な限り強制を自動化します。スキーマはビジネス目標、コスト追跡のニーズ、ガバナンスのルールに合わせます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd04-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND04-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織がクラウド環境を明確に把握し、所有者・コストセンター・環境・コンプライアンスの範囲でリソースを検索できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースの追跡・報告・監査・トラブルシューティングの明確なプロセスにより、効率的に運用できている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>一貫したタグ付けと自動化された強制により、ガバナンスとセキュリティが強化されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>どのリソースが機密データを保持しているか、特定のセキュリティ統制が必要か、特定のコンプライアンス要件の対象かをすぐに把握できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>共通のアプローチなしにタグを付け、組織全体で不整合と混乱を招く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>過度に複雑なタグ付けスキーマを使い、リソース所有者の不準拠と反発を招く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>手作業のタグ付けだけに頼り自動化された強制を省き、タグの欠落や誤りが残る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>組織のニーズの変化に応じてタグ付けポリシーを見直し・更新せず、タグが古く無意味になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>タグ管理の明確な所有権とプロセスを設けず、タグのガバナンスを省く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>タグの上限を無視し、一部のリソースで重要なタグが欠落したり上書きされたりする。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>チーム・プロジェクト・アプリケーション間で正確にコストを配分できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ビジネスコンテキストでリソースを検索でき、追跡・報告・トラブルシューティングが速くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>機密データを保持する、または特定の統制が必要なリソースをすぐに特定できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>タグを使った属性ベースのアクセス制御（ABAC）により、リソースの変化に応じて権限が自動で調整される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動化されたタグの強制により、手作業なしでタグの一貫性が保たれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>適切にタグ付けされたリソースが、環境全体の監査・ライフサイクル管理・ポリシーの強制を支える。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>AWS Organizations をセットアップする</li><li>タグポリシーを定義する</li><li>IaC の検証でシフトレフトの強制を実装する</li><li>SCP で強制を実装する</li><li>AWS Config でコンプライアンスモニタリングを導入する</li><li>リソースグループでリソースを整理する</li><li>コスト配分タグを有効にする</li><li>属性ベースのアクセス制御（ABAC）を実装する</li><li>タグを大規模に管理する</li><li>見直しとガバナンスのプロセスを確立する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Config rules</span><span class="keyword-tag">AWS Cost and Usage Reports (CUR)</span><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">AWS Config</span><span class="keyword-tag">AWS Tag Editor</span><span class="keyword-tag">AWS Resource Groups Tagging API</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-use-cases.html" target="_blank" rel="noopener">Tagging use cases</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/implementing-automated-and-centralized-tagging-controls-with-aws-config-and-aws-organizations/" target="_blank" rel="noopener">Implementing automated and centralized tagging controls</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html" target="_blank" rel="noopener">Tag policies in AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/resourcegroupstagging/latest/APIReference/Welcome.html" target="_blank" rel="noopener">AWS Resource Groups Tagging API Reference</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cur/latest/userguide/" target="_blank" rel="noopener">Understanding AWS Cost and Usage Reports</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/establishing-your-cloud-foundation-on-aws/welcome.html" target="_blank" rel="noopener">Establishing Your Cloud Foundation on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/tagging-on-aws/" target="_blank" rel="noopener">Guidance for Tagging on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/visualizing-resources-with-workload-discovery-on-aws/" target="_blank" rel="noopener">Visualizing Resources with Workload Discovery on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html" target="_blank" rel="noopener">Conformance Packs in AWS Config</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/storage/enforcing-organization-wide-amazon-s3-bucket-tagging-policies/" target="_blank" rel="noopener">Enforcing organization-wide Amazon S3 bucket-tagging policies</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="FND04.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND04 一覧へ</span></a>
+            <a class="next" href="FND04-BP02.html"><span><small>次へ</small>FND04-BP02 クラウドインベントリと依存関係の組織ビューを確立する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

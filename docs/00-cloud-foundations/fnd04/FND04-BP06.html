@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="バックアップはすべてのワークロードが依存する基盤の能力ですが、中央の標準がないと各チームが独自のアプローチを作ります。その結果、カバレッジが一貫せず、保持期間がまちまちで、復元手順は未テスト、ボールトは回復すべきインシデントそのものを生き延びられないかもしれません。中央のバックアップ基盤により、ワークロードチームはバックアップをゼロから設計せずに、信頼できるバックアップと復元の基本機能を利用できます。">
+    <title>FND04-BP06 集中バックアップの標準と仕組みを確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND04.html">FND04 リソースとインベントリ管理</a></li><li aria-current="page">FND04-BP06</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-box-archive header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND04-BP06</span></div>
+        <h1>集中バックアップの標準と仕組みを確立する</h1>
+        <p class="title-en">Establish centralized backup standards and mechanisms</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> バックアップはすべてのワークロードが依存する基盤の能力ですが、中央の標準がないと各チームが独自のアプローチを作ります。その結果、カバレッジが一貫せず、保持期間がまちまちで、復元手順は未テスト、ボールトは回復すべきインシデントそのものを生き延びられないかもしれません。中央のバックアップ基盤により、ワークロードチームはバックアップをゼロから設計せずに、信頼できるバックアップと復元の基本機能を利用できます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd04-bp06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND04-BP06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基盤チームが、組織で使われるリソースタイプをカバーする中央のバックアップサービスを提供し、ワークロードチームがそれを利用している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>AWS Backup と AWS Organizations によりバックアップポリシーが組織全体に適用され、レポートでカバレッジが検証されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>バックアップが保護対象のワークロードとは別のアカウントとリージョンに保存され、保持が重要なデータにはボールトロックが設定されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>バックアッププランがデータ分類の階層に沿っており、重要なワークロードは重要でないものより保持期間が長く、バックアップ頻度が高い。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>復元手順が文書化され定期的に演習されており、ワークロードチームは必要になる前に回復方法を知っている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>各ワークロードチームが独自にバックアップを設定し、どのワークロードがカバーされどの保持期間を使っているかの中央記録がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>保護対象のワークロードと同じアカウントにバックアップを保存し、ワークロードアカウントレベルの不正アクセスが回復経路にも及ぶ。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>クロスアカウントコピーなしにサービス固有のスナップショット（EBS、RDS）に頼り、アカウントの削除でバックアップも失われる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>分類にかかわらずすべてのデータに一律の保持期間を設定し、一時的なデータの長期保持に費用を払うか、規制対象データを早く失う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>バックアップを書き込み専用として扱い、設定するだけで一度も復元せず、インシデント時の最初の本番復元がぶっつけ本番になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ボールトロックや不変性なしにバックアップポリシーを導入し、ランサムウェアの攻撃者がデータを暗号化する前にバックアップを削除できる余地を残す。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>対象のリソースがすべて同じ中央サービスでバックアップされるため、組織全体で一貫したバックアップカバレッジが得られる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>不変性の統制を備えた分離されたボールトにバックアップを保存するため、アカウントレベルの不正アクセスやランサムウェアに対する保護が強まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>バックアップ設定をワークロードごとに作らず中央のポリシーから継承するため、ワークロードチームの運用負担が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>復元手順がインシデント前に文書化・演習・理解されているため、確実に回復できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>中央のレポートで、どのリソースがカバーされ、どの頻度でバックアップされ、どれだけ保持されているかを示せるため、コンプライアンスの証跡が明確になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>AWS Backup の委任管理者を指定する</li><li>データ分類に沿ったバックアップ階層を定義する</li><li>バックアップポリシーで組織全体のバックアッププランを展開する</li><li>クロスアカウントのバックアップコピーを設定する</li><li>保持が重要なボールトで AWS Backup Vault Lock を有効にする</li><li>重要な階層にクロスリージョンのコピーを追加する</li><li>タグでリソースの割り当てを自動化する</li><li>バックアップのカバレッジとコンプライアンスを監視する</li><li>定期的に復元を演習する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Backup</span><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">AWS Backup Vault Lock</span><span class="keyword-tag">AWS Backup plans</span><span class="keyword-tag">AWS Organizations backup policies</span><span class="keyword-tag">AWS Backup resource assignment by tag</span><span class="keyword-tag">AWS Backup Audit Manager</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html" target="_blank" rel="noopener">AWS Backup Developer Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/manage-cross-account.html" target="_blank" rel="noopener">Manage AWS Backup resources across multiple AWS accounts</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html" target="_blank" rel="noopener">Backup policies in AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html" target="_blank" rel="noopener">AWS Backup Vault Lock</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/storageandbackup-pattern-list.html" target="_blank" rel="noopener">AWS Prescriptive Guidance - Backup and Recovery</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/storage/resilience-by-design-building-an-effective-ransomware-recovery-strategy/" target="_blank" rel="noopener">Resilience by design: Building an effective ransomware recovery strategy</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/use-backups-to-recover-from-security-incidents/" target="_blank" rel="noopener">Use backups to recover from security incidents</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/backup/" target="_blank" rel="noopener">AWS Backup</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/aws-backup-audit-manager.html" target="_blank" rel="noopener">AWS Backup Audit Manager</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND04-BP05.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND04-BP05 サービスクォータ管理を確立する</span></a>
+            <a class="up" href="FND04.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND04 一覧へ</span></a>
+            <a class="next" href="FND04-BP07.html"><span><small>次へ</small>FND04-BP07 クロスリージョンのレプリケーションとフェイルオーバーの能力を確立する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

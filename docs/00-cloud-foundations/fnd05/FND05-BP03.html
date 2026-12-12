@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウド環境全体で監査ロギングを有効にし、実行された操作の完全で正確な記録が生成されることを確認します。これらのログを使って、インシデントを調査し、特定の操作や振る舞いの異常にアラートし、インシデントのタイムラインと範囲を再構成します。">
+    <title>FND05-BP03 クラウド操作の監査ロギングを設定する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND05.html">FND05 セキュリティとコンプライアンス</a></li><li aria-current="page">FND05-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-clipboard-list header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND05-BP03</span></div>
+        <h1>クラウド操作の監査ロギングを設定する</h1>
+        <p class="title-en">Configure audit logging of cloud operations</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> クラウド環境全体で監査ロギングを有効にし、実行された操作の完全で正確な記録が生成されることを確認します。これらのログを使って、インシデントを調査し、特定の操作や振る舞いの異常にアラートし、インシデントのタイムラインと範囲を再構成します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND05-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クラウド環境全体で完全な監査ロギングを確立し、ユーザー・ロール・サービスが実行した操作の可視性を高めている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ログが迅速なインシデント対応を支えるだけの詳細を記録しており、操作のタイムライン、インシデントの範囲、回復への道筋を特定できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織がこれらのログを使って、コンプライアンス要件を満たし、組織のポリシーを強制し、ポリシー違反を検出している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織内のすべてのアカウントとリージョンのログを保存・クエリする中央の場所を定めている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>暗号化、アクセス統制、不変性の機能により、ログが改ざんや不正な変更から保護されている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>関係するすべてのクラウドサービスと環境でロギングを有効にせず、可視性の死角が生まれインシデントを検出できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ログの保持期間が不十分で、イベントの過去分析が制限され、遡及的なセキュリティ調査ができない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ログに過度に広いアクセスを付与し、機密情報を露出させるおそれがある。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ログを改ざんや不正な変更・削除から保護しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リソースと同じアカウントやリージョンだけにログを保存し、単一障害点を生む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>記録されたイベントを分析・アラート・対応するプロセスを確立せずにロギングだけを有効にする。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>完全な監査ロギングにより、セキュリティイベントのタイムライン・範囲・影響を可視化でき、迅速なインシデント対応を支える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ログ分析とアラートにより、異常な振る舞いや潜在的なセキュリティ脅威をより速く検出できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>規制要件と社内ポリシーを支える詳細で監査可能な記録により、コンプライアンス態勢が強まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>集中ロギングにより、問題調査の単一の信頼できる情報源ができ、運用効率が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>保護され改ざんできないログにより、フォレンジックの完全性が高まり、セキュリティ調査や法的手続きを支える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>長期保持により、過去分析、傾向の把握、遡及的なセキュリティ評価ができる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ロギングアーキテクチャを設計する</li><li>CloudTrail のログをセットアップする</li><li>VPC フローログと DNS クエリロギングを有効にする</li><li>コンピューティングとワークロードのログを収集する</li><li>統合分析のためにログを集約する</li><li>アカウントとリージョン全体で AWS Config を有効にする</li><li>ログの保護とアクセス統制を実装する</li><li>ロギングの健全性を監視する</li><li>ログのライフサイクルと保持ポリシーを定義する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS CloudTrail</span><span class="keyword-tag">AWS Config</span><span class="keyword-tag">Amazon Route 53 Resolver query logs</span><span class="keyword-tag">Amazon EC2</span><span class="keyword-tag">Amazon ECS</span><span class="keyword-tag">Amazon EKS</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">Amazon S3</span><span class="keyword-tag">Amazon Athena</span><span class="keyword-tag">Amazon CloudWatch Unified Data Store</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/logging-strategies-for-security-incident-response/" target="_blank" rel="noopener">Logging strategies for security incident response</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/security-ir/latest/userguide/" target="_blank" rel="noopener">AWS Security Incident Response Technical Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/log-archive.html" target="_blank" rel="noopener">AWS SRA Logging Architecture</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html" target="_blank" rel="noopener">Querying AWS CloudTrail logs with Amazon Athena</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/monitor-cloudtrail-log-files-with-cloudwatch-logs.html" target="_blank" rel="noopener">Monitoring CloudTrail log files with Amazon CloudWatch Logs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-receive-logs-from-multiple-accounts.html" target="_blank" rel="noopener">Receiving CloudTrail log files from multiple accounts</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/cloudwatch/features/unified-data-and-telemetry/" target="_blank" rel="noopener">Amazon CloudWatch Unified Data Store</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs_Centralization.html" target="_blank" rel="noopener">Cross-account cross-Region log centralization</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/controltower/latest/userguide/config.html" target="_blank" rel="noopener">Govern Resource Configurations with AWS Config</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND05-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND05-BP02 緊急アクセスの仕組みを確立する</span></a>
+            <a class="up" href="FND05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND05 一覧へ</span></a>
+            <a class="next" href="FND05-BP04.html"><span><small>次へ</small>FND05-BP04 ログ・トレース・メトリクスの標準化された保存先を設定する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

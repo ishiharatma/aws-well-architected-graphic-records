@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amazonでは、運用上の優秀性を「優れた顧客体験を一貫して提供しながら、ソフトウェアを正しく構築するというコミットメント」と定義しています。チームの組織化、ワークロードの設計、大規模な運用、時間をかけた進化のベストプラクティスを含みます。運用上の優秀性により、チームは保守や火消しではなく、顧客に役立つ新機能の構築により多くの時間を使えるようになります。">
+    <title>運用上の優秀性の柱 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../index.html">トップ</a></li><li aria-current="page">運用上の優秀性の柱</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-gears header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <h1>運用上の優秀性の柱</h1>
+        <p class="title-en">Operational excellence</p>
+        <div class="header-description"><p>Amazonでは、運用上の優秀性を「優れた顧客体験を一貫して提供しながら、ソフトウェアを正しく構築するというコミットメント」と定義しています。チームの組織化、ワークロードの設計、大規模な運用、時間をかけた進化のベストプラクティスを含みます。運用上の優秀性により、チームは保守や火消しではなく、顧客に役立つ新機能の構築により多くの時間を使えるようになります。</p><p>運用が事業部門や開発チームから切り離された別の機能とみなされている環境では、運用上の優秀性の達成は困難です。この柱のプラクティスを採用することで、状態を把握でき、効果的・効率的な運用とイベント対応のために設計され、ビジネス目標を支えながら改善し続けるアーキテクチャを構築できます。</p><p>運用上の優秀性の目標は、新機能とバグ修正を迅速かつ確実に顧客に届けることです。クラウドの運用上の優秀性は、ビジネス成果を中心としたチームの組織化、本番に向けたワークロードとチームの準備、ビジネス価値を提供するワークロードの運用、ニーズの変化に応じた進化という4つの継続的な活動にまたがります。</p><p>4つの活動すべての土台にあるのが、インフラ・構成・手順・対応をバージョン管理されテスト可能なコードとして定義する「運用のコード化」のプラクティスです。これにより、運用作業が手作業の即興ではなく一貫して再現可能なものになります。</p><p>この柱は7つの能力（カテゴリ）で構成され、ワークロードのライフサイクル全体で4つの活動を実行します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">カテゴリ</span></div>
+            <div class="stat"><span class="num">28</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">12</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">14</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> 設計原則 <small style="font-size:15px;color:#777;font-style:italic;">Design principles</small></h2>
+        <div class="section-layout">
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x" aria-hidden="true"></i>
+                    <h2>実用的な洞察のためにオブザーバビリティを実装する</h2>
+                    <p class="card-sub">Implement observability for actionable insights</p>
+                </div>
+                <div class="card-content"><p>ワークロードの挙動・性能・信頼性・コスト・健全性を包括的に理解します。KPIを設定し、オブザーバビリティのテレメトリで情報に基づく判断を行い、ビジネス成果が危うくなったときに迅速に行動します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-robot fa-5x" aria-hidden="true"></i>
+                    <h2>可能な限り安全に自動化する</h2>
+                    <p class="card-sub">Safely automate where possible</p>
+                </div>
+                <div class="card-content"><p>アプリケーションコードと同じエンジニアリングの規律を環境全体に適用し、ワークロードとその運用（アプリケーション・インフラ・構成・手順）をコードとして定義します。レート制御・エラーしきい値・承認などのガードレールで自動化の安全性を確保し、一貫した対応、人的ミスの抑制、運用の負担軽減を実現します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-code-commit fa-5x" aria-hidden="true"></i>
+                    <h2>小さく、頻繁で、元に戻せる変更を行う</h2>
+                    <p class="card-sub">Make frequent, small, reversible changes</p>
+                </div>
+                <div class="card-content"><p>コンポーネントを定期的に更新できるよう、スケーラブルで疎結合なワークロードを設計します。自動デプロイと小さな段階的変更により影響範囲を抑え、障害時に迅速に元に戻せるようにします。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-arrows-rotate fa-5x" aria-hidden="true"></i>
+                    <h2>運用を頻繁に改善する</h2>
+                    <p class="card-sub">Refine operations frequently</p>
+                </div>
+                <div class="card-content"><p>ワークロードの進化に合わせて運用も進化させます。定期的なレビューで手順の有効性とチームの習熟を確認し、ギャップがあれば更新して関係者に周知します。運用をゲーム化してベストプラクティスを共有し教育します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x" aria-hidden="true"></i>
+                    <h2>障害を予測する</h2>
+                    <p class="card-sub">Anticipate failure</p>
+                </div>
+                <div class="card-content"><p>障害シナリオを実行してワークロードのリスクプロファイルとビジネス成果への影響を理解します。模擬障害に対する手順とチームの対応の有効性をテストし、テストで特定した未解決のリスクを情報に基づいて管理します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-graduation-cap fa-5x" aria-hidden="true"></i>
+                    <h2>すべての運用イベントとメトリクスから学ぶ</h2>
+                    <p class="card-sub">Learn from all operational events and metrics</p>
+                </div>
+                <div class="card-content"><p>失敗と成功を含むすべての運用イベントから、事前・事後の改善を推進します。学んだことを組織全体で共有し、ベストプラクティスの採用を広げます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-cloud fa-5x" aria-hidden="true"></i>
+                    <h2>マネージドサービスを使う</h2>
+                    <p class="card-sub">Use managed services</p>
+                </div>
+                <div class="card-content"><p>可能な限りAWSのマネージドサービスを使い、運用の負担を減らします。それらのサービスとのやり取りを中心に運用手順を構築します。</p></div>
+            </section>
+        </div>
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> 準備 <small style="font-size:15px;color:#777;font-style:italic;">Prepare</small></h2>
+        <p class="section-lead">本番に向けてワークロードとチームを準備します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="ops03/OPS03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code-branch lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS03</div><h3>品質ゲートを備えた変更フロープロセスを採用する</h3></div>
+                </div>
+                <p class="lc-en">Adopt change flow processes with quality gates</p>
+                <p class="lc-desc">本番への変更の流れを改善し、リファクタリング・品質への迅速なフィードバック・バグ修正を助けるアプローチを採用します。これらのプロセスは、有益な変更の本番投入を加速し、デプロイの問題を抑え、デプロイ作業で持ち込まれた問題の迅速な特定と修復を可能にします。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 2 / 中 2 / 低 1）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="ops04/OPS04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-shield-halved lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS04</div><h3>デプロイのリスクを軽減する</h3></div>
+                </div>
+                <p class="lc-en">Mitigate deployment risks</p>
+                <p class="lc-desc">品質に関する迅速なフィードバックを提供し、望む結果が得られなかった変更から迅速に復旧できるアプローチを採用します。これらのプラクティスにより、変更のデプロイで持ち込まれる問題の影響を軽減できます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 1 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="ops05/OPS05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-life-ring lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS05</div><h3>本番に向けたワークロードのサポート体制を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish workload supportability for production</p>
+                <p class="lc-desc">ワークロード・プロセス・手順・人員の運用準備状況を評価し、ワークロードに関わる運用上のリスクを理解します。環境への変更の流れを管理します。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 1 / 中 2 / 低 1）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-gears" aria-hidden="true"></i> 運用 <small style="font-size:15px;color:#777;font-style:italic;">Operate</small></h2>
+        <p class="section-lead">ビジネス価値を提供するためにワークロードを運用し、その健全性を把握し、問題が起きたときに対応します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="ops01/OPS01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-eye lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS01</div><h3>複数の視点から観測する</h3></div>
+                </div>
+                <p class="lc-en">Observe from multiple perspectives</p>
+                <p class="lc-desc">ワークロードにオブザーバビリティを実装し、その状態を理解してビジネス要件に基づくデータ主導の判断ができるようにします。オブザーバビリティは単純な監視を超え、外部への出力に基づいてシステムの内部の動きを包括的に理解するものです。メトリクス・ログ・トレースに根差し、パターン・異常・傾向を見分けて潜在的な問題にプロアクティブに対処できます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 4 / 中 0 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="ops02/OPS02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-lightbulb lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02</div><h3>本質的な洞察を導き出す</h3></div>
+                </div>
+                <p class="lc-en">Derive essential insights</p>
+                <p class="lc-desc">ワークロードの健全性は、推測ではなく観測によって保ちます。関連するメトリクス・ログ・トレースでワークロードの性能の包括的なビューを構築し、KPIから始めます。テレメトリを開発する前にKPIを定義し、ワークロードが達成すべきビジネス成果からそれを導き、収集したものをKPIに照らして分析します。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 6 BP（高 1 / 中 5 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="ops06/OPS06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bell lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS06</div><h3>効果的なイベント対応を構築する</h3></div>
+                </div>
+                <p class="lc-en">Create an effective event response</p>
+                <p class="lc-desc">計画されたもの（セールのプロモーション、デプロイ、障害テストなど）と計画外のもの（使用量の急増、コンポーネントの障害など）の両方の運用イベントを予測します。既存のランブックとプレイブックを使い、アラートへの対応で一貫した結果を出します。定義したアラートの所有権を、対応とエスカレーションに責任を持つ役割やチームに割り当てます。システムコンポーネントのビジネスへの影響を理解し、必要なときに労力を集中させます。これらのプラクティスは、イベント後のインシデント後分析（根本原因分析、RCA）で重要になる証拠の収集を支え、障害の再発防止や回避策の文書化に役立ちます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 1 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i> 進化 <small style="font-size:15px;color:#777;font-style:italic;">Evolve</small></h2>
+        <p class="section-lead">起きたことから学び、継続的に改善します。ビジネス成果を中心としたチームの組織化は、他の3つの活動の土台です。これはリーダーシップが定め、単一の能力ではなく、作業の構成・優先順位付け・予算配分の仕方に反映されます。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="ops07/OPS07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-graduation-cap lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS07</div><h3>イベントから学び進化する</h3></div>
+                </div>
+                <p class="lc-en">Learn and evolve from events</p>
+                <p class="lc-desc">運用上の優秀性を維持するために、学び、共有し、継続的に改善します。継続的で段階的な改善に作業サイクルを割り当てます。顧客に影響したすべてのイベントについてインシデント後分析を行い、寄与要因と再発を抑える予防策を特定し、適切な範囲で影響を受けたコミュニティに伝えます。ワークロードと運用手順の両方について、機能要望・問題の修正・コンプライアンス要件などの改善機会を定期的に評価し優先順位を付けます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 2 / 中 1 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>トップへ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../js/main.js"></script>
+</body>
+</html>

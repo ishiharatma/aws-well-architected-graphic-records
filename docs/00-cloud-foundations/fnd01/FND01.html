@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="適切に構成されたマルチアカウント環境は、安全で統制の効いたクラウドの出発点です。アカウントは AWS が提供する最も強力な分離境界であり、その構成はセキュリティ態勢、ポリシーを大規模に適用する能力、コストと所有権を責任者に明確に対応付けられるかを左右します。この能力は、その構成を設定・管理するためのベストプラクティスを扱います。">
+    <title>FND01 マルチアカウント環境 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND01 マルチアカウント環境</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-sitemap header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND01</span></div>
+        <h1>マルチアカウント環境</h1>
+        <p class="title-en">Multi-account environment</p>
+        <div class="header-description"><p>適切に構成されたマルチアカウント環境は、安全で統制の効いたクラウドの出発点です。アカウントは AWS が提供する最も強力な分離境界であり、その構成はセキュリティ態勢、ポリシーを大規模に適用する能力、コストと所有権を責任者に明確に対応付けられるかを左右します。この能力は、その構成を設定・管理するためのベストプラクティスを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アカウントは組織の指揮命令系統ではなく、セキュリティ・運用・ライフサイクルのニーズに合った分離境界でグループ化され、管理アカウントはガバナンスにのみ使われている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスが対応している場合は、管理機能を管理アカウントから適切なメンバーアカウントへ委任している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織や組織単位（OU）レベルで適用したガードレールが継承によって配下のすべてのアカウントに届き、統制が一貫して適用され、1か所で管理できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>新しいアカウントには、セキュリティ・コンプライアンスのロギング、アイデンティティ、ネットワーク、コスト統制の一貫したベースラインが、手順書ではなく自動化によって適用されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのアカウントと重要なリソースに、請求・セキュリティ・運用対応の現在の所有者が、個人ではなくロールやチームとしてアカウントとリソースのタグに記録され、自動化やインシデント対応が依拠できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>実験・本番前・本番の各環境が明確に分離され、IAM Identity Center の権限セットとして段階的に厳しくなるアクセス制限が設定されており、顧客向けワークロードや組織構成そのものを危険にさらさずに新サービスの試行や破壊的テストができる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのライフサイクル環境全体で統制が一貫して適用され、下位環境で成功したデプロイが統制の違いによって本番で失敗することがない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>本番ワークロードを管理アカウントで稼働させ、ミスや意図しないアクセスの影響範囲が組織全体に広がり、請求管理と日々のエンジニアリングが絡み合う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>OU 構成がセキュリティ・運用の境界ではなく組織図を反映しており、ポリシーの継承が配下のアカウントのリスクプロファイルに合わず、事業再編のたびに再構築が必要になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>代替連絡先が配布リストではなく個人を指しており、その人が異動・退職すると、AWS の不正利用報告やセキュリティ通知、請求の警告が誰も見ない受信箱に届く。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>タグ付けが一貫していないか慣習だけで運用されており、タグの誤りに誰かが気付くずっと前から、コスト配分、タグベースのアクセス制御、インシデントのルーティングが静かに壊れていく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>新しいアカウントを手作業で作成し、ロギングの欠落、ネットワーク設定のドリフト、一貫しないアイデンティティ設定を抱えたアカウントが大量に生まれ、是正プログラムが後追いすることになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>実験や短期作業のための正式な経路がなく、チームが共有開発アカウントや本番でテストするか、速く動くためにガバナンス外のシャドーアカウントを立ち上げてしまう。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-building lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND01-BP01</div><h3>管理アカウントと組織構造を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish management account and organizational structure</p>
+                <p class="lc-desc">マルチアカウント環境により、セキュリティ・ガバナンス・運用の要件を満たし、ワークロードの分離、アクセス制御、コスト管理の明確な境界を確立できます。組織構造は、複数の事業部門を持つエンタープライズを中心に、集中型と分散型の両方の運用モデルに対応できなければなりません。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-tag lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND01-BP02</div><h3>請求・セキュリティ・運用の所有権を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish ownership for billing, security, and operations</p>
+                <p class="lc-desc">ワークロード内のすべてのリソースには、変更・トラブルシューティング・コストの判断について明確な窓口となる、名前の付いた所有者が必要です。ワークロード、アカウント、インフラストラクチャ、共有サービス、アプリケーションに所有者を割り当て、その所有権を中央の台帳またはリソースのメタデータとして記録します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-border-all lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND01-BP03</div><h3>環境の境界と範囲を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish boundaries and scopes for your environments</p>
+                <p class="lc-desc">チームがクラウドで構築を始める前に、クラウドリソースの利用方法を定義します。活用の促進とコンプライアンスのバランスを取るポリシー・統制・ガバナンスを設定します。明確な境界がないと、チームが独自に判断し、セキュリティ上の露出、コンプライアンス違反、コスト超過、運用の不整合を招きます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND01-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-flask lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND01-BP04</div><h3>実験用・一時的な環境の戦略を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish a strategy for experimental and temporary environments</p>
+                <p class="lc-desc">チームには、本番を危険にさらさずに新しいアイデアを試せる安全な場所が必要です。同時に、変更が顧客向けシステムに近づくほど厳格な統制も必要です。段階的に統制を強める環境により、チームは早い段階でテストでき、検証済みの変更だけが重要なワークロードに届きます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AWS Health は、AWS リソースに影響するサービスイベント、予定された変更、アカウント固有の通知についての信頼できる情報源です。マルチアカウント環境では、これらのイベントはデフォルトでアカウントごとに届くため、組織全体を見渡せるチームがありません。このベストプラクティスは、組織全体の AWS Health イベントを中央ビューに集約し、自動化でルーティングし、一貫して対応することを扱います。">
+    <title>FND03-BP03 イベントの集中モニタリングと対応を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND03.html">FND03 中央オブザーバビリティ管理</a></li><li aria-current="page">FND03-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-heart-pulse header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND03-BP03</span></div>
+        <h1>イベントの集中モニタリングと対応を確立する</h1>
+        <p class="title-en">Establish centralized event monitoring and response</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> AWS Health は、AWS リソースに影響するサービスイベント、予定された変更、アカウント固有の通知についての信頼できる情報源です。マルチアカウント環境では、これらのイベントはデフォルトでアカウントごとに届くため、組織全体を見渡せるチームがありません。このベストプラクティスは、組織全体の AWS Health イベントを中央ビューに集約し、自動化でルーティングし、一貫して対応することを扱います。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd03-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND03-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>AWS Health の組織ビューにより、すべてのアカウントの AWS Health イベントを組織全体の単一ビューに集約している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>管理アカウントではなく委任管理者アカウントが中央の Health ビューを運用し、日常のアクセスが管理アカウントの認証情報に依存しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>AWS Health イベントが中央アカウントの Amazon EventBridge に流れ、ルールによって影響を受けるリソースを所有するチームとシステムにルーティングされる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>計画されたライフサイクルイベント（リソースの廃止や証明書の有効期限切れなど）や運用イベントが、影響が出てから気付くのではなく、文書化された（適切な場合は自動化された）対応を起動する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>各アカウント所有者に自分の AWS Health Dashboard を見てもらうことに頼り、組織全体のイベントへの気付きが一貫しないか完全に見逃される。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>中央の Health ビューを管理アカウントからのみ運用し、日常の運用アクセスを最高権限のアカウントに結び付ける。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>AWS Health イベントを、チケット・チャット・自動化にルーティングして対処するのではなく、情報提供のメールとして扱う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>予定された変更イベント（リソースの廃止、メンテナンス、証明書の有効期限切れ）を、変更が障害を起こすまで無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>組織のイベントは90日間しか参照できないのに、Health イベントが無期限に保持されると思い込む。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべてのアカウントの運用イベントと予定イベントが、アカウントごとのダッシュボードに散らばらず1か所で見える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>イベントが影響を受けるアカウントとリソースの所有者に自動でルーティングされ、確認と対処までの時間が短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>委任管理者によって中央ビューを管理アカウントの外に置けるため、最小権限を支えられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>予定された廃止やメンテナンスに、障害が起きてからではなく起きる前に対処できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>AWS Health の組織ビューを有効にする</li><li>Health の委任管理者アカウントを指定する</li><li>組織の Health イベントを EventBridge にルーティングする</li><li>イベントを所有者と運用システムにルーティングする</li><li>予定された変更イベントへの対応を自動化する</li><li>90日を超えてイベントを保持する</li><li>Health イベントを運用プロセスに組み込む</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Health organizational view</span><span class="keyword-tag">AWS Health integrates with Amazon EventBridge</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">Amazon SNS</span><span class="keyword-tag">Amazon Q Developer in chat applications</span><span class="keyword-tag">Amazon S3</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html" target="_blank" rel="noopener">AWS Health documentation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/aggregate-events.html" target="_blank" rel="noopener">Aggregating AWS Health events across accounts</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/aggregating-health-events.html" target="_blank" rel="noopener">Aggregating AWS Health events using organizational view and delegated administrator access</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html" target="_blank" rel="noopener">Monitoring AWS Health events with Amazon EventBridge</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-health.html" target="_blank" rel="noopener">AWS Health and AWS Organizations</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND03-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND03-BP02 中央のクロスアカウントオブザーバビリティ機能を確立する</span></a>
+            <a class="up" href="FND03.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND03 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

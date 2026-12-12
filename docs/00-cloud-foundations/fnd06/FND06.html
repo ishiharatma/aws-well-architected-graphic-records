@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウド支出の管理は、詳細なコストの可視性、標準化された帰属、効果的なツール、良好な商取引契約、成果ベースの指標、コミットメント割引の賢い活用を組み合わせたものです。この能力は、クラウド支出の拡大に合わせて組織がそれを理解し、帰属させ、最適化するためのベストプラクティスを扱います。">
+    <title>FND06 クラウド財務管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND06 クラウド財務管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-sack-dollar header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND06</span></div>
+        <h1>クラウド財務管理</h1>
+        <p class="title-en">Cloud financial management</p>
+        <div class="header-description"><p>クラウド支出の管理は、詳細なコストの可視性、標準化された帰属、効果的なツール、良好な商取引契約、成果ベースの指標、コミットメント割引の賢い活用を組み合わせたものです。この能力は、クラウド支出の拡大に合わせて組織がそれを理解し、帰属させ、最適化するためのベストプラクティスを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">6</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>詳細なコストと使用量のデータが共有のツールチェーンに流れ、経営層からエンジニアまで、すべてのステークホルダーグループが自分の所有する支出を必要な粒度で確認できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クラウド支出がチーム・プロダクト・環境・コストセンター・アプリケーションといった関連するビジネスの軸に一貫して帰属され、コストを中央の IT に集約するのではなく、説明責任がリソースに付いて回る。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予算・予測・異常検出に担当者と対応サイクルが割り当てられており、予期しない支出が月次請求で発覚するのではなく捕捉され対処される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>商取引契約、ライセンス、コミットメントベースの割引が、組織全体で集約された使用量に基づいて中央で管理され、購入して放置するのではなくワークロードの変化に合わせて再調整されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コスト効率をビジネスの成果に照らして測定し、最適化の判断が単なるインフラ支出ではなく、関連する単位指標（例：コスト対収益）あたりに提供される価値を反映している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>詳細なコストと使用量のデータの有効化がクラウド導入の後半になり、基となるエクスポートは遡って作成されないため、最初の数か月の支出が不透明なままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コスト配分タグを付けているが請求用に有効化しておらず、タグ付きリソースがコスト管理ツールから見えず、帰属レポートが不完全なままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>過大な、またはまもなくモダナイズされるリソースの上にコミットメント割引を購入し、コミットメント期間中ずっと無駄が固定され、後の適正化による回収効果が下がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>KPI とダッシュボードを担当者や見直しサイクルなしに定義し、レポートは回覧されるもののほとんど行動につながらない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サードパーティのツールがクラウド支出総額に対する割合で課金され、環境の成長とともに、提供する価値ではなく請求額に比例してコストが増える。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND06-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-invoice-dollar lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06-BP01</div><h3>詳細なコスト情報のソースを設定する</h3></div>
+                </div>
+                <p class="lc-en">Configure detailed cost information sources</p>
+                <p class="lc-desc">コスト管理とレポートを集中化し、組織内のすべてのアカウントとリソースにわたるクラウド支出を詳細に可視化します。これらのレポートが、きめ細かなコスト分析、自動化されたレポート作成、データに基づくクラウド財務管理の意思決定を支えます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND06-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-layer-group lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06-BP02</div><h3>コスト帰属のカテゴリを標準化する</h3></div>
+                </div>
+                <p class="lc-en">Standardize cost attribution categories</p>
+                <p class="lc-desc">クラウドコストを事業部門・部署・プロジェクトに配分するため、コスト帰属カテゴリの組織全体の標準を確立します。この標準化は組織のリソースタグ付け戦略の上に成り立ちます。一貫したコスト帰属が財務ガバナンスを支え、組織全体でコストを意識した行動を促します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND06-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-calculator lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06-BP03</div><h3>請求とコスト管理のツールを設定する</h3></div>
+                </div>
+                <p class="lc-en">Configure billing and cost management tools</p>
+                <p class="lc-desc">組織全体の可視性・統制・最適化の能力を提供するコスト管理ツールを設定します。この基盤により、中央のチームがクラウド支出を統制し、事業部門はコストデータと最適化ツールに適切にアクセスできます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND06-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-contract lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06-BP04</div><h3>ソフトウェアライセンスとサードパーティ契約を最適化する</h3></div>
+                </div>
+                <p class="lc-en">Optimize software licensing and third-party agreements</p>
+                <p class="lc-desc">ソフトウェアライセンスとサードパーティ契約を管理するための組織全体のガバナンスとプロセスを確立します。これには、ライセンス管理の集中化、調達プロセスの標準化、ライセンスコストの最適化、より良い取引条件と請求のための統合された調達チャネルの活用が含まれます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND06-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06-BP05</div><h3>最適化の取り組みを追跡する組織の指標を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish organizational metrics to track optimization efforts</p>
+                <p class="lc-desc">アカウント全体のクラウド支出を測定・最適化するため、組織全体の指標・目標・追跡の仕組みを実装します。これには、標準化された重要業績評価指標（KPI）の確立、包括的なモニタリングとレポートのフレームワークの実装、継続的な最適化のためのフィードバックループの構築が含まれます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND06-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-handshake lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06-BP06</div><h3>コミットメント割引とボリュームベースの価格設定の戦略を構築する</h3></div>
+                </div>
+                <p class="lc-en">Build strategies for commitment discounts and volume-based pricing</p>
+                <p class="lc-desc">すべてのアカウントでクラウドの料金モデルとコミットメントベースの割引を活用するための組織全体の戦略を確立します。コミットメントベースの提供を中央で管理し、運用の柔軟性を保ちながらコスト削減を最大化します。コミットメントと予約の推奨を組織レベルで提示し、購入判断が集約された使用量を反映するようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

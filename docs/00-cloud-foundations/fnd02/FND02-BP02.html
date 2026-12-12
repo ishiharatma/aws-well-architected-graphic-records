@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="サインインの認証情報は、あらゆるクラウド環境における重要なセキュリティ境界です。多要素の検証がない、推測可能なパスワードを使っている、不審な活動を検出できていないなど認証が弱いと、不正アクセスのリスクが高まります。強力なサインインメカニズムは、複数の検証手段と認証情報の品質の強制によってこのリスクを減らします。">
+    <title>FND02-BP02 強力なサインインメカニズムを使う - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND02.html">FND02 アイデンティティとアクセス管理</a></li><li aria-current="page">FND02-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-key header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND02-BP02</span></div>
+        <h1>強力なサインインメカニズムを使う</h1>
+        <p class="title-en">Use strong sign-in mechanisms</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> サインインの認証情報は、あらゆるクラウド環境における重要なセキュリティ境界です。多要素の検証がない、推測可能なパスワードを使っている、不審な活動を検出できていないなど認証が弱いと、不正アクセスのリスクが高まります。強力なサインインメカニズムは、複数の検証手段と認証情報の品質の強制によってこのリスクを減らします。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND02-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ルートユーザー、IAM ユーザー、IAM Identity Center ユーザー、サードパーティの ID プロバイダー統合を含め、AWS にアクセスするすべての人間のアイデンティティに多要素認証（MFA）を実装している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>十分な長さと複雑さを求めつつ、ユーザーが自分の認証情報を安全に管理できる強力なパスワードポリシーを強制している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのアイデンティティソースで、不審なサインインパターンや異常な認証の振る舞いを特定する発見的統制を有効にしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>認証要件が NIST 800-63 などの確立されたセキュリティフレームワークに沿い、組織のセキュリティとコンプライアンスの基準を満たすか上回っている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>人間のアイデンティティが多要素認証なしで認証できるようにし、認証情報の露出時に単一障害点を生む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>短いパスワードを許可したり複雑さの要件がなかったりする弱いパスワードポリシーを強制し、推測や総当たりに弱い認証情報を残す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>個別のアイデンティティを作らず複数ユーザーで認証情報を共有し、説明責任と監査能力を失う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>不審なサインインや認証情報の不正使用を検出する発見的統制なしに認証メカニズムを導入する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アイデンティティソースごとに認証基準が一貫せず、最も弱い認証経路を狙われるセキュリティの隙を生む。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>多要素認証により、不正な第三者はパスワードと第2要素の両方を入手する必要があり、認証情報が漏えいしても不正アクセスのハードルが上がる多層防御になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>強力な認証を伴う個別のアイデンティティにより操作の帰属が明確になり、フォレンジック調査やユーザー活動の追跡に関するコンプライアンス要件を支える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>異常なサインインに対する発見的統制により、不正な第三者がアクセスを悪用する前に認証情報の露出を特定でき、滞留時間と影響が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>NIST 800-63 などのフレームワークや業界規制に沿った強力な認証要件により、コンプライアンスの証明が簡単になり監査指摘が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>認証ポリシーと強制メカニズムの集中化により、複数のシステムとアイデンティティソースにわたる認証要件の管理負担が減る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>AWS アカウントのルートユーザーで MFA を有効にする</li><li>IAM Identity Center または外部フェデレーションで集中型の認証を確立する</li><li>IAM Identity Center で強力なパスワードポリシーを設定する</li><li>IAM Identity Center でコンテキストに応じた認証による MFA を有効にする</li><li>アプリケーションの認証に Amazon Cognito ユーザープールを設定する</li><li>該当する場合は IAM ユーザーに MFA と強力なパスワードを強制する</li><li>CloudTrail で認証イベントを監視する</li><li>異常な認証の検出に GuardDuty を導入する</li><li>認証失敗の監視とアラートを確立する</li><li>認証のセキュリティを定期的に見直す</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Multi-factor authentication in IAM</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html" target="_blank" rel="noopener">What is IAM Identity Center?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/getting-started.html" target="_blank" rel="noopener">Getting started with IAM Identity Center</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/password-requirements.html" target="_blank" rel="noopener">Password requirements when managing identities in IAM Identity Center</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_passwords_account-policy.html" target="_blank" rel="noopener">Setting an account password policy for IAM users</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html" target="_blank" rel="noopener">AWS account root user</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cognito/latest/developerguide/managing-users-passwords.html" target="_blank" rel="noopener">Configure user pool sign-in options - Amazon Cognito</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html" target="_blank" rel="noopener">AWS security credentials</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#enable-mfa-for-privileged-users" target="_blank" rel="noopener">Security best practices in IAM - Require multi-factor authentication (MFA)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://pages.nist.gov/800-63-3/sp800-63b.html" target="_blank" rel="noopener">NIST Special Publication 800-63B - Authentication and Lifecycle Management</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/passkeys-enhance-security-and-usability-as-aws-expands-mfa-requirements/" target="_blank" rel="noopener">Passkeys enhance security and usability as AWS expands MFA requirements</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND02-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND02-BP01 アカウントのルートユーザーを保護し、代替連絡先を確立する</span></a>
+            <a class="up" href="FND02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND02 一覧へ</span></a>
+            <a class="next" href="FND02-BP03.html"><span><small>次へ</small>FND02-BP03 集中型の ID プロバイダーを利用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

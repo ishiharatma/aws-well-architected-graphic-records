@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="信頼性の柱は、ワークロードがライフサイクル全体を通じて、期待されるときに意図した機能を正しく一貫して実行できる能力と、そのライフサイクルを通じてワークロードを運用・テストする能力を扱います。信頼性は最後に付け足すのではなく、設計・提供・保守の全体に組み込みます。">
+    <title>信頼性の柱 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../index.html">トップ</a></li><li aria-current="page">信頼性の柱</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-life-ring header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <h1>信頼性の柱</h1>
+        <p class="title-en">Reliability</p>
+        <div class="header-description"><p>信頼性の柱は、ワークロードがライフサイクル全体を通じて、期待されるときに意図した機能を正しく一貫して実行できる能力と、そのライフサイクルを通じてワークロードを運用・テストする能力を扱います。信頼性は最後に付け足すのではなく、設計・提供・保守の全体に組み込みます。</p><p>主な要素はレジリエンス（インフラやサービスの中断からの回復、需要に応じた動的なリソース確保、設定ミスや一時的なネットワーク障害などの中断の緩和）です。この柱は4つの領域にプラクティスをまとめています。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">13</span><span class="lbl">カテゴリ</span></div>
+            <div class="stat"><span class="num">63</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">34</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">28</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> 設計原則 <small style="font-size:15px;color:#777;font-style:italic;">Design principles</small></h2>
+        <div class="section-layout">
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-rotate fa-5x" aria-hidden="true"></i>
+                    <h2>障害から自動的に復旧する</h2>
+                    <p class="card-sub">Automatically recover from failure</p>
+                </div>
+                <div class="card-content"><p>ビジネス価値を測る主要業績評価指標（KPI）でワークロードを監視し、しきい値を超えたら自動化を実行します。障害の自動通知・追跡と、障害を回避または修復する自動復旧が可能になり、高度な自動化では障害の発生前に予測して修復することもできます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-vial fa-5x" aria-hidden="true"></i>
+                    <h2>復旧手順をテストする</h2>
+                    <p class="card-sub">Test recovery procedures</p>
+                </div>
+                <div class="card-content"><p>クラウドではワークロードがどのように障害を起こすかをテストし、復旧手順を検証できます。自動化でさまざまな障害をシミュレートしたり、過去の障害シナリオを再現したりすることで、実際の障害が起きる前に障害経路を見つけて修正でき、リスクを減らせます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-arrows-left-right fa-5x" aria-hidden="true"></i>
+                    <h2>水平スケーリングでワークロード全体の可用性を高める</h2>
+                    <p class="card-sub">Scale horizontally to increase aggregate workload availability</p>
+                </div>
+                <div class="card-content"><p>1つの大きなリソースを複数の小さなリソースに置き換え、単一障害がワークロード全体に与える影響を減らします。リクエストを複数の小さなリソースに分散し、共通の障害点を持たないようにします。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-chart-area fa-5x" aria-hidden="true"></i>
+                    <h2>キャパシティの推測をやめる</h2>
+                    <p class="card-sub">Stop guessing capacity</p>
+                </div>
+                <div class="card-content"><p>オンプレミスでよくある障害原因は、需要が容量を超えるリソースの飽和です。クラウドでは需要と使用率を監視し、リソースの追加・削除を自動化して、過不足なく需要を満たす最適なレベルを維持できます。なお上限は存在し、制御できるクォータと管理が必要なクォータがあります。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-gears fa-5x" aria-hidden="true"></i>
+                    <h2>自動化で変更を管理する</h2>
+                    <p class="card-sub">Manage change through automation</p>
+                </div>
+                <div class="card-content"><p>インフラへの変更は自動化を使って行います。管理対象には自動化そのものへの変更も含まれ、それらを追跡・レビューできるようにします。</p></div>
+            </section>
+        </div>
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fa-solid fa-cubes" aria-hidden="true"></i> 基盤 <small style="font-size:15px;color:#777;font-style:italic;">Foundations</small></h2>
+        <p class="section-lead">単一のワークロードを超える範囲の基盤要件を、システムを設計する前に整えます。サービスクォータと制約の管理、高可用で冗長かつ拡張に備えたネットワークトポロジーの計画を扱います。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="rel01/REL01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gauge-simple-high lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01</div><h3>サービスクォータと制約を管理する</h3></div>
+                </div>
+                <p class="lc-en">Manage service quotas and constraints</p>
+                <p class="lc-desc">クラウドサービスには、プロビジョニングできるリソース数や操作を呼び出せる速度に上限があります。サービスクォータ（サービス制限）は意図しない過剰なプロビジョニングを防ぎ、共有サービスを悪用から守ります。リソース制約はネットワークリンクのスループットやメッセージの最大サイズなど、物理的・設計上の上限です。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 6 BP（高 2 / 中 4 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel02/REL02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-network-wired lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL02</div><h3>ネットワークトポロジーを計画する</h3></div>
+                </div>
+                <p class="lc-en">Plan your network topology</p>
+                <p class="lc-desc">ワークロードが1か所だけで動くことはまれで、パブリック・プライベートの複数のクラウド環境や既存のデータセンターにまたがります。ネットワークはユーザー・サービス・環境間のすべてのリクエストを運ぶため、脆弱な単一経路しかないトポロジーは、その先にあるすべての可用性を制限します。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 2 BP（高 2 / 中 0 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> ワークロードアーキテクチャ <small style="font-size:15px;color:#777;font-style:italic;">Workload architecture</small></h2>
+        <p class="section-lead">信頼性の高いワークロードは、ソフトウェアとインフラの事前の設計判断から始まります。サービスアーキテクチャの設計と、障害を防ぎ、それでも起きる障害を緩和・耐えるための分散コンポーネント間のインタラクション設計を扱います。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="rel03/REL03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sitemap lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL03</div><h3>ワークロードのサービスアーキテクチャを設計する</h3></div>
+                </div>
+                <p class="lc-en">Design your workload service architecture</p>
+                <p class="lc-desc">ワークロードをどのようにサービスに分割するかで、障害の起き方・スケールの仕方・変化の仕方が決まります。モノリスはすべての機能を1つのデプロイ単位にまとめ、SOAはビジネス機能に沿った粗いサービスに、マイクロサービスはさらに細かく1つの機能ごとに分けます。小さなサービスは必要な可用性を個別に設定できますが、ワークロードは調整と障害のコストを伴う分散システムになります。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 2 / 中 1 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel04/REL04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-diagram-project lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL04</div><h3>障害を防ぐために分散システムのインタラクションを設計する</h3></div>
+                </div>
+                <p class="lc-en">Design interactions in a distributed system to prevent failures</p>
+                <p class="lc-desc">分散システムは、パケットの喪失・遅延の追加・予告なしの分断が起きるネットワークでコンポーネントをつなぎます。ワークロードは、依存先が遅くなったり、エラーを返したり、同じメッセージを二重に届けたりしても動作し続けなければなりません。コンポーネント間の通信方法によって、問題が局所にとどまるか全体に広がるかが決まります。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 2 / 中 1 / 低 1）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel05/REL05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-shield-heart lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL05</div><h3>障害を緩和し耐えるために分散システムのインタラクションを設計する</h3></div>
+                </div>
+                <p class="lc-en">Design interactions in a distributed system to mitigate or withstand failures</p>
+                <p class="lc-desc">分散システムはネットワークでコンポーネントをつなぎ、ネットワークは単一のマシンでは起きない形でパケットを失い、遅延し、故障します。すべての呼び出しが成功すると想定したコンポーネントは自身の障害を依存先すべてに伝え、小さな不具合が外へ広がってワークロード全体に影響します。各インタラクションを障害を前提に設計することで、1つの依存先の不調がシステム全体を巻き込むのを防ぎます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 7 BP（高 5 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-code-compare" aria-hidden="true"></i> 変更管理 <small style="font-size:15px;color:#777;font-style:italic;">Change management</small></h2>
+        <p class="section-lead">需要の急増のような外部からの変更や、機能デプロイ・セキュリティパッチのような内部からの変更を予測して対応します。リソースの監視、需要変化への適応、統制・テスト・自動化された変更の実施を扱います。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="rel06/REL06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-desktop lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL06</div><h3>ワークロードリソースを監視する</h3></div>
+                </div>
+                <p class="lc-en">Monitor workload resources</p>
+                <p class="lc-desc">ワークロードは、コンポーネントが出力するログとメトリクスを通じて健全性のシグナルを発しています。それを収集して行動すれば、劣化を早期に検知し、顧客が気付く前に復旧できます。監視が防ぐべき障害モードはサイレント障害、つまり機能が止まっても顧客が報告するまで誰も気付かない状態です。ワークロードが停止しても動き続ける経路でそれを通知することが、監視の主な目的の1つです。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 7 BP（高 3 / 中 4 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel07/REL07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL07</div><h3>需要の変化に適応するようにワークロードを設計する</h3></div>
+                </div>
+                <p class="lc-en">Design your workload to adapt to changes in demand</p>
+                <p class="lc-desc">ワークロードの需要が一定であることはまれです。トラフィックは数か月かけて増え、セールイベントで急増し、夜間に減り、その途中でコンポーネントが劣化することもあります。最大ピークを想定した固定容量は、閑散期にはコストの無駄になり、ピークが想定を超えれば不足します。伸縮自在なワークロードはリソースを自動で増減して容量を需要に追従させますが、それが機能するのはスケーリングが自動化され、シグナルが実際の負荷を反映し、上限がテストで実証されている場合だけです。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 1 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel08/REL08.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code-branch lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL08</div><h3>変更を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement change</p>
+                <p class="lc-desc">統制された変更は、新しい機能をデプロイし、ワークロードが既知の適切にパッチ適用されたソフトウェアで動き続けるための方法です。変更が統制されていないと、リリースの影響を予測しにくく、発生した問題の原因を突き止めにくくなります。同じ手順でも手動では実行者によって結果が変わり、テストしたことのない切り戻しは能力ではなく単なる想定にすぎません。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 2 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i> 障害管理 <small style="font-size:15px;color:#777;font-style:italic;">Failure management</small></h2>
+        <p class="section-lead">あらゆるものはいずれ故障します。データのバックアップ、障害分離による影響範囲の限定、コンポーネント障害への耐性、信頼性のテスト、災害対策の計画を扱います。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="rel09/REL09.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-database lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL09</div><h3>データをバックアップする</h3></div>
+                </div>
+                <p class="lc-en">Back up data</p>
+                <p class="lc-desc">データは、ハードウェア障害、オペレーターのミス、失敗したデプロイ、意図的な攻撃などにより、いつでも失われたり破損したりする可能性があります。信頼できるソースから再作成できるデータもありますが、多くはできず、バックアップのコピーが正常なシステムへ戻る唯一の道になります。テストされていない、暗号化されていない、本番と同じ認証情報でアクセスできるバックアップは、チームが想定するよりはるかに保護が弱いものです。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 3 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel10/REL10.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-table-cells-large lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL10</div><h3>障害分離を使用してワークロードを保護する</h3></div>
+                </div>
+                <p class="lc-en">Use fault isolation to protect your workload</p>
+                <p class="lc-desc">1台のディスクから拠点全体の電源やネットワークまで、すべてはいずれ故障します。ワークロードのすべての部分に及ぶ障害は、ワークロード全体を停止させます。障害分離は、コンポーネントやシステムの障害の影響を定義した境界内に限定し、境界外のコンポーネントを動かし続けます。複数の分離境界にまたがってワークロードを実行すれば、単一障害点がほとんどのリクエストが気付かない封じ込められたイベントに変わります。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 2 / 中 1 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel11/REL11.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL11</div><h3>コンポーネントの障害に耐えるようにワークロードを設計する</h3></div>
+                </div>
+                <p class="lc-en">Design your workload to withstand component failures</p>
+                <p class="lc-desc">ハードウェアの故障、ソフトウェアの欠陥、ネットワークの分断、アベイラビリティーゾーンの喪失は、通常運用の中でも起こりえます。コンポーネントが健全なままだと想定せず、これらの障害を前提に、障害が起きても顧客にサービスを提供し続けるよう各ワークロードを設計します。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 7 BP（高 3 / 中 4 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel12/REL12.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-flask lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL12</div><h3>信頼性をテストする</h3></div>
+                </div>
+                <p class="lc-en">Test reliability</p>
+                <p class="lc-desc">レジリエンスを考慮して設計したワークロードと、レジリエンスが実証されたワークロードは同じではありません。潜在的なバグ、性能のボトルネック、テストされていない復旧経路は、実際の負荷や障害で露呈するまで隠れたままで、たいていコストが最も高い本番で表面化します。テストは、設計したレジリエンスと実際のレジリエンスの差を埋めます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 3 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="rel13/REL13.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-house-flood-water lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL13</div><h3>災害対策（DR）を計画する</h3></div>
+                </div>
+                <p class="lc-en">Plan for Disaster Recovery (DR)</p>
+                <p class="lc-desc">バックアップと冗長なコンポーネントは災害対策の出発点であって、終着点ではありません。災害対策計画では、ワークロードがどれだけ速くサービスに復帰し、どれだけのデータ損失を許容できるかを定め、その目標を達成するための戦略・テスト・自動化を整えます。計画の軸となるRTOとRPOは、技術的な都合ではなくビジネスの必要性から設定します。可用性と災害対策は、障害の監視・複数拠点へのデプロイ・自動フェイルオーバーなどの実践を共有しますが、可用性はワークロードのコンポーネントを対象とし、災害対策はワークロード全体の個別のコピーを扱い、災害後の復旧時間で成功を測ります。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 4 / 中 1 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>トップへ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="プロアクティブな統制は、リソースがプロビジョニングされる前にインフラストラクチャと設定を組織の標準に照らして評価し、不準拠のリソースをデプロイ時にブロックします。これらのチェックをパイプライン・テンプレート・プロビジョニングフローに移すことで、構築者へのフィードバックループが短くなり、発見的ツールが処理すべきバックログが縮小し、下流のチームに降りかかる修復作業の量が減ります。">
+    <title>FND05-BP01 プロアクティブな統制でコンプライアンスチェックをシフトレフトする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND05.html">FND05 セキュリティとコンプライアンス</a></li><li aria-current="page">FND05-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrow-left header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND05-BP01</span></div>
+        <h1>プロアクティブな統制でコンプライアンスチェックをシフトレフトする</h1>
+        <p class="title-en">Shift compliance checks left with proactive controls</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> プロアクティブな統制は、リソースがプロビジョニングされる前にインフラストラクチャと設定を組織の標準に照らして評価し、不準拠のリソースをデプロイ時にブロックします。これらのチェックをパイプライン・テンプレート・プロビジョニングフローに移すことで、構築者へのフィードバックループが短くなり、発見的ツールが処理すべきバックログが縮小し、下流のチームに降りかかる修復作業の量が減ります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND05-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織のコンプライアンス標準が機械可読なポリシーとしてコード化され、デプロイ前の Infrastructure as Code に対して実行されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>デリバリーパイプラインが必須の統制に違反するテンプレートを拒否し、開発者が既にビルドエラーを見ている場所で失敗を表示する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロビジョニングサービス（CloudFormation、Service Catalog、CDK）がリソース作成時点でプロアクティブなチェックを実行するため、コンソールからであっても不準拠のリソースを作成できない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロアクティブな統制で防げるようになった種類の問題について発見的ツールの検出件数が減り、発見的ツールは珍しい問題や新たな問題に集中できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基盤チームが、組織のコンプライアンス態勢の中核的な指標として、発見的カバレッジとあわせてプロアクティブなカバレッジを測定している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>発見的ツールだけに頼り、すべての設定ミスがプロビジョニング時に防がれず、チケットと修復作業になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>テンプレートをローカルでスキャンするカスタムスクリプトを書くが、パイプラインやプロビジョニングフローに組み込まず、チェックが任意で一貫しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Config、CloudFormation Guard、CDK Aspects、サードパーティのスキャナーで同じルールを信頼できる情報源なしに重複させ、ルールが乖離してチームが一部を無視するようになる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>プロアクティブなスキャンをマージ時にしか実行せず、開発者がまだテンプレートを書いていて修正が最も安い段階でフィードバックする機会を逃す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>プロアクティブなチェックを、チームが日常的に免除する助言的な警告として扱い、統制が書類上だけで実際のデプロイ内容に効果がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>例外プロセスなしにプロアクティブな統制を導入し、ルールが当てはまらない正当なケースが恒久的な回避策となって統制を損なう。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コードレビュー中にテンプレートの設定ミスを修正するほうが、発見的ルールが指摘した後に本番の稼働中リソースを修正するよりはるかに安い。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コンプライアンスエラーが、数時間後や数日後ではなく、開発者が既に見ているプルリクエストやパイプラインで、ビルドやテストの失敗と同じタイミングで表示される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>プロアクティブな統制で防げる種類の検出結果が発見的キューから消え、セキュリティチームの注意が新しい問題に向く。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>一度コード化してパイプラインとプロビジョニングフローに適用したルールが、すべてのワークロード・アカウント・リージョンで均一に実行される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>デプロイ前の強制レイヤーを示せることで、コンプライアンスが後付けではなく本番への経路に組み込まれていることの証跡になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ランディングゾーンから予防的・プロアクティブな態勢のベースラインを得る</li><li>組織固有のルールを単一の信頼できる情報源でコード化する</li><li>デリバリーパイプラインにポリシー評価を組み込む</li><li>CloudFormation Hooks でプロビジョニングサービスで強制する</li><li>対応している場合は発見的ルールをプロアクティブな評価に拡張する</li><li>厳選したパターンをプロアクティブな統制レイヤーとして公開する</li><li>新しいルールは強制前にレポートのみのモードで展開する</li><li>期限付きの例外プロセスを定義する</li><li>プロアクティブなカバレッジを測定し、検出結果をルールセットにフィードバックする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS CDK Aspects</span><span class="keyword-tag">AWS CloudFormation Guard</span><span class="keyword-tag">AWS CodeBuild</span><span class="keyword-tag">AWS CloudFormation Hooks</span><span class="keyword-tag">AWS Config proactive rules</span><span class="keyword-tag">AWS Control Tower</span><span class="keyword-tag">AWS Security Reference Architecture</span><span class="keyword-tag">AWS CodePipeline</span><span class="keyword-tag">AWS Config rules</span><span class="keyword-tag">AWS Security Hub CSPM</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/what-is-cloudformation-hooks.html" target="_blank" rel="noopener">AWS CloudFormation Hooks User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cfn-guard/latest/ug/what-is-guard.html" target="_blank" rel="noopener">AWS CloudFormation Guard User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config_components.html" target="_blank" rel="noopener">Evaluation modes for AWS Config rules</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html" target="_blank" rel="noopener">AWS Control Tower controls reference</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/" target="_blank" rel="noopener">AWS Security Reference Architecture</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/latest/landing-zone-accelerator-on-aws/" target="_blank" rel="noopener">Landing Zone Accelerator on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/proactively-keep-resources-secure-and-compliant-with-aws-cloudformation-hooks/" target="_blank" rel="noopener">Proactively keep resources compliant by using AWS CloudFormation Hooks and AWS CloudFormation Guard</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/introducing-aws-cloudformation-guard-2-0/" target="_blank" rel="noopener">Introducing AWS CloudFormation Guard 2.0</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/devops/manage-application-security-and-compliance-with-the-aws-cloud-development-kit-and-cdk-nag/" target="_blank" rel="noopener">Using cdk-nag to check AWS CDK applications for compliance</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/how-to-use-aws-config-proactive-rules-and-aws-cloudformation-hooks-to-prevent-creation-of-non-complaint-cloud-resources/" target="_blank" rel="noopener">Proactive compliance with AWS Config rules</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="FND05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND05 一覧へ</span></a>
+            <a class="next" href="FND05-BP02.html"><span><small>次へ</small>FND05-BP02 緊急アクセスの仕組みを確立する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

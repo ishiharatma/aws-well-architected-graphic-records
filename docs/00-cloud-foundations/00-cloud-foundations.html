@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AWS Well-Architected Cloud Foundations（WA クラウド基盤）は、クラウド環境全体を統制し、ワークロード全体に標準を浸透・強制し、ワークロードチームが利用して提供を加速できるサービスを提供するための中核的な能力を定義します。これらの能力は、基盤チーム・クラウドエンジニアリングチーム・DevOpsチームなど、ワークロードチームとは別の専任エンジニアリングチームが維持することが多いものです。">
+    <title>クラウド基盤 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../index.html">トップ</a></li><li aria-current="page">クラウド基盤</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-building-columns header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <h1>クラウド基盤</h1>
+        <p class="title-en">Cloud Foundations</p>
+        <div class="header-description"><p>AWS Well-Architected Cloud Foundations（WA クラウド基盤）は、クラウド環境全体を統制し、ワークロード全体に標準を浸透・強制し、ワークロードチームが利用して提供を加速できるサービスを提供するための中核的な能力を定義します。これらの能力は、基盤チーム・クラウドエンジニアリングチーム・DevOpsチームなど、ワークロードチームとは別の専任エンジニアリングチームが維持することが多いものです。</p><p>このガイダンスは、安全で効率的かつスケーラブルなエンタープライズクラウド環境を構築・維持するための、組織レベルのベストプラクティスの包括的なフレームワークです。個々のワークロードには固有のアーキテクチャ上の考慮が必要ですが、WA クラウド基盤は、すべてのワークロードで Well-Architected の原則を一貫して実装できるようにする、組織全体の統制・標準・プラクティスの確立に焦点を当てます。</p><p>WA クラウド基盤は、複雑なマルチアカウント環境の管理、大規模でのセキュリティとコンプライアンスの維持、コストの最適化、効果的なガバナンスの確立といった、現代の組織が直面する重要な課題に取り組みます。マルチアカウント戦略、アイデンティティ管理、オブザーバビリティ、リソース管理、セキュリティとコンプライアンス、財務管理、ネットワークの7つの主要領域にわたるガイダンスにより、リスクと技術的負債を最小化しながらクラウド導入を加速できます。</p><p>ランディングゾーン（Landing Zone）という用語は、適切に設計されたマルチアカウントの AWS 環境を指します。WA クラウド基盤は健全なランディングゾーンを作るための設計図であり、本番ワークロードを AWS で稼働させる前にすべての組織が整えておくべきセキュリティ・運用・財務の統制について、具体的なガイダンスを提供します。</p><p>クラウド基盤は7つの能力（カテゴリ）で構成されます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cloud-foundations.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">カテゴリ</span></div>
+            <div class="stat"><span class="num">45</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">22</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">23</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> 設計原則 <small style="font-size:15px;color:#777;font-style:italic;">Design principles</small></h2>
+        <div class="section-layout">
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ruler-combined fa-5x" aria-hidden="true"></i>
+                    <h2>組織全体で一貫したパターン・プロセス・設定を確立する</h2>
+                    <p class="card-sub">Establish consistent patterns, processes, and configurations across the organization</p>
+                </div>
+                <div class="card-content"><p>標準化により複雑さが減り、運用効率が向上し、大規模でも効果的なガバナンスが可能になります。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shield-halved fa-5x" aria-hidden="true"></i>
+                    <h2>セキュリティ・バイ・デザイン</h2>
+                    <p class="card-sub">Security by design</p>
+                </div>
+                <div class="card-content"><p>セキュリティ統制とコンプライアンス要件をインフラストラクチャの基盤に組み込みます。セキュリティは後付けではなく組み込みとし、セキュリティポリシーと統制を自動で強制します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-robot fa-5x" aria-hidden="true"></i>
+                    <h2>自動化で一貫性を保つ</h2>
+                    <p class="card-sub">Use automation to maintain consistency</p>
+                </div>
+                <div class="card-content"><p>インフラストラクチャ管理のあらゆる側面で自動化を優先します。手動プロセスは例外とし、一貫性の確保、ヒューマンエラーの削減、運用効率の向上を図ります。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-sitemap fa-5x" aria-hidden="true"></i>
+                    <h2>統制は集中、実行は分散</h2>
+                    <p class="card-sub">Centralize control and distributed execution</p>
+                </div>
+                <div class="card-content"><p>ガバナンスと統制を中央で維持しつつ、確立された統制の範囲内でチームが独立して動けるようにします。このバランスがイノベーションを促し、組織のコンプライアンスを高めます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x" aria-hidden="true"></i>
+                    <h2>オブザーバビリティによる運用上の優秀性</h2>
+                    <p class="card-sub">Operational excellence through observability</p>
+                </div>
+                <div class="card-content"><p>すべての環境を包括的に可視化できるよう設計します。標準化されたモニタリング・ロギング・アラートの実践により、効果的な運用と迅速な問題解決が可能になります。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-coins fa-5x" aria-hidden="true"></i>
+                    <h2>コストを意識したアーキテクチャを推進する</h2>
+                    <p class="card-sub">Promote cost-conscious architecture</p>
+                </div>
+                <div class="card-content"><p>最初からアーキテクチャ上の意思決定にコスト意識と最適化を組み込みます。正確なコスト配分を可能にし、継続的なコスト最適化の仕組みを確立します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-seedling fa-5x" aria-hidden="true"></i>
+                    <h2>将来に備えた柔軟な基盤をつくる</h2>
+                    <p class="card-sub">Create future-proof, flexible foundations</p>
+                </div>
+                <div class="card-content"><p>変化するビジネスニーズと技術の進化に適応できる基盤を設計します。将来の選択肢を狭めたり技術的負債を生んだりする硬直的な構造を避けます。</p></div>
+            </section>
+        </div>
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fa-solid fa-cubes" aria-hidden="true"></i> 能力 (Capabilities) <small style="font-size:15px;color:#777;font-style:italic;">Capabilities</small></h2>
+        <p class="section-lead">7つの能力（マルチアカウント環境、アイデンティティとアクセス管理、中央オブザーバビリティ管理、リソースとインベントリ管理、セキュリティとコンプライアンス、クラウド財務管理、ネットワークと接続性）で、大規模に安全で効率的なクラウド環境を運用するための組織的な統制・標準・共有サービスを網羅します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="fnd01/FND01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sitemap lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND01</div><h3>マルチアカウント環境</h3></div>
+                </div>
+                <p class="lc-en">Multi-account environment</p>
+                <p class="lc-desc">適切に構成されたマルチアカウント環境は、安全で統制の効いたクラウドの出発点です。アカウントは AWS が提供する最も強力な分離境界であり、その構成はセキュリティ態勢、ポリシーを大規模に適用する能力、コストと所有権を責任者に明確に対応付けられるかを左右します。この能力は、その構成を設定・管理するためのベストプラクティスを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 3 / 中 1 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="fnd02/FND02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-id-card lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02</div><h3>アイデンティティとアクセス管理</h3></div>
+                </div>
+                <p class="lc-en">Identity and access management</p>
+                <p class="lc-desc">アイデンティティとアクセス管理は、クラウド環境全体で誰が何をできるかを定めます。強力なアイデンティティ統制はアカウントとリソースを保護しつつ、ビジネスが必要な速度で動けるようにします。この能力は、特権アカウントの保護、アイデンティティの集中化、最小権限の強制、組織の境界を守るデータペリメーターの確立、権限の継続的な調整のベストプラクティスを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 10 BP（高 7 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="fnd03/FND03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-binoculars lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND03</div><h3>中央オブザーバビリティ管理</h3></div>
+                </div>
+                <p class="lc-en">Central observability management</p>
+                <p class="lc-desc">オブザーバビリティは、クラウド環境がどう振る舞っているかについて、チームに共通で信頼できる見方を与えます。ワークロードがより多くのアカウントとリージョンに広がるにつれ、標準化と集中化をしなければ可視性は断片化します。この能力は、組織全体のオブザーバビリティ標準を定義し、テレメトリをチームが利用できる共通の場所に集約するためのベストプラクティスを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 1 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="fnd04/FND04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-boxes-stacked lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04</div><h3>リソースとインベントリ管理</h3></div>
+                </div>
+                <p class="lc-en">Resource and inventory management</p>
+                <p class="lc-desc">クラウドリソースを明確に可視化し統制することは、大規模で効率的かつコンプライアンスに準拠した環境を運用するために不可欠です。この能力は、標準化された帰属情報（タグ）、組織全体のインベントリと依存関係の把握、共有パターンの中央リポジトリ、パッチ管理、サービスクォータ管理、そしてワークロードが依存するリソースを守るレジリエンスの基盤（集中バックアップ、クロスリージョンのレプリケーションとフェイルオーバー、レジリエンステスト）のベストプラクティスを扱います。これらにより、チームはドリフトを生まず、最も重要な局面でデータを失わずに素早く動くためのメタデータ、発見可能性、再利用可能な構成要素、回復能力を得られます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 8 BP（高 3 / 中 5 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="fnd05/FND05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-shield-halved lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05</div><h3>セキュリティとコンプライアンス</h3></div>
+                </div>
+                <p class="lc-en">Security and compliance</p>
+                <p class="lc-desc">強固なセキュリティ態勢は、予防的・プロアクティブ・発見的・事後対応的な統制を組み合わせ、防げる問題は防ぎ、デプロイ前に捕捉し、稼働中のリソースで検出し、発生時に修復します。基盤レベルのセキュリティとコンプライアンスでは、緊急アクセス、標準化されたログとテレメトリの保存先、監査可能なインベントリ、脅威検出、脆弱性管理、専用のセキュリティツール、フォレンジックへの備え、シフトレフトのコンプライアンスチェック、組織全体の暗号化と鍵管理を整えます。この能力は、組織のリソースを守り、セキュリティチームがイベントを効果的に防止・検出・対応できるようにするベストプラクティスを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 11 BP（高 4 / 中 7 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="fnd06/FND06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sack-dollar lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND06</div><h3>クラウド財務管理</h3></div>
+                </div>
+                <p class="lc-en">Cloud financial management</p>
+                <p class="lc-desc">クラウド支出の管理は、詳細なコストの可視性、標準化された帰属、効果的なツール、良好な商取引契約、成果ベースの指標、コミットメント割引の賢い活用を組み合わせたものです。この能力は、クラウド支出の拡大に合わせて組織がそれを理解し、帰属させ、最適化するためのベストプラクティスを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 6 BP（高 3 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="fnd07/FND07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-network-wired lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND07</div><h3>ネットワークと接続性</h3></div>
+                </div>
+                <p class="lc-en">Networking and connectivity</p>
+                <p class="lc-desc">強固なネットワーク基盤は、中央のガバナンスと運用効率のバランスを取ります。ネットワークトポロジー、保護統制、DNS などの共有サービスに関する判断が、ワークロードの接続方法、トラフィックの検査方法、通常時と例外時のチームの動き方を形作ります。この能力は、企業全体のネットワーク接続を設計・保護・中央管理するためのベストプラクティスを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 1 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>トップへ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../js/main.js"></script>
+</body>
+</html>

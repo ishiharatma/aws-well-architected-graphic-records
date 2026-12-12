@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="集中化された DNS 管理は、単一の統制されたインフラストラクチャを通じて、組織全体で信頼できる名前解決を提供します。DNS はほぼすべての分散システムの土台にあるため、所有権の不統一、断片化したホストゾーン、非公式な変更は、影響範囲の大きい障害やセキュリティの隙を生みます。DNS を一貫した統制・自動化されたプロセス・明確な所有権のもとに統合することで、名前解決を信頼でき、観測可能で、安全な状態に保ちつつ、運用効率を支えられます。">
+    <title>FND07-BP03 集中化された DNS 管理を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND07.html">FND07 ネットワークと接続性</a></li><li aria-current="page">FND07-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-globe header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND07-BP03</span></div>
+        <h1>集中化された DNS 管理を確立する</h1>
+        <p class="title-en">Establish centralized DNS management</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 集中化された DNS 管理は、単一の統制されたインフラストラクチャを通じて、組織全体で信頼できる名前解決を提供します。DNS はほぼすべての分散システムの土台にあるため、所有権の不統一、断片化したホストゾーン、非公式な変更は、影響範囲の大きい障害やセキュリティの隙を生みます。DNS を一貫した統制・自動化されたプロセス・明確な所有権のもとに統合することで、名前解決を信頼でき、観測可能で、安全な状態に保ちつつ、運用効率を支えられます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd07-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND07-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>集中管理と一貫したポリシーを備えた、信頼でき、安全で、効率的なドメインネームのインフラストラクチャがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インフラストラクチャが、迅速な自動フェイルオーバーと一貫したグローバルな性能により高い稼働率を提供している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>明確なガバナンスと詳細なモニタリングを備えた保護された DNS インフラストラクチャを維持し、コスト最適化と監査可能性を支えている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>DNS 管理を複数の環境に分散させ、適切なアクセス統制を実装しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>適切なテスト環境なしに複雑な DNS 設定を実装する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>不要なホストゾーンを作る、DNS の委任を設定しない、または命名規則を実装せず、名前解決の問題と管理の複雑さを招く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>DNS の変更が伝播したかを確認する際に TTL（Time to Live）を考慮せず、リゾルバーがまだキャッシュから古い応答を返しているのに早まったロールバックや切り替えを行う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>変更頻度にかかわらずすべてのレコードに一律に短い TTL（300秒未満）を設定し、運用上のメリットなしにクエリ負荷とコストを増やす。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ドメインの有効期限切れのアラートを設定しない、または登録ドメインの自動更新を有効にしない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>A レコードだけを作成し、IPv6 対応を怠る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>集中化された DNS 管理により、運用を簡素化し複雑さを減らしながら、組織全体で信頼できる名前解決ができる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ヘルスチェック、自動フェイルオーバー、グローバル分散により、コンポーネントやリージョンの障害時にもサービスの名前解決が維持される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>一貫したアクセス統制、DNS セキュリティ拡張（DNSSEC）、DNS 層のフィルタリングにより、改ざん・なりすまし・データ持ち出しの可能性が下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>Infrastructure as Code によるデプロイと自動化された変更管理により、重複とヒューマンエラーが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>冗長なホストゾーンを削除し TTL 値を段階的に設定することで、クエリコストと伝播速度のバランスを取れる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>集中化されたモニタリングとロギングにより DNS の利用パターンが明らかになり、トラブルシューティングを支え、問題が表面化する前にドメインの更新とインフラストラクチャの健全性を管理できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>DNS 用の集中サービス環境をセットアップする</li><li>Route 53 ホストゾーンを設定する</li><li>DNS 伝播への対応方法を確立する</li><li>ヘルスチェックとフェイルオーバーを実装する</li><li>ハイブリッド接続のために Route 53 Resolver エンドポイントを設定する</li><li>AWS IAM で最小権限のアクセスを強制する</li><li>DNS レコードと TTL を管理する</li><li>DNS 層のセキュリティ統制を実装する</li><li>ドメイン登録の管理を自動化する</li><li>DNS の変更を Infrastructure as Code で管理する</li><li>モニタリングとロギングを有効にする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon Route 53</span><span class="keyword-tag">Amazon Application Recovery Controller</span><span class="keyword-tag">AWS CloudFormation</span><span class="keyword-tag">AWS CDK</span><span class="keyword-tag">Amazon Route 53 Profiles</span><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">Amazon Route 53 Resolver DNS Firewall</span><span class="keyword-tag">Amazon CloudWatch</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/foundational-ous.html" target="_blank" rel="noopener">Network account in the Infrastructure OU</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/using-amazon-route-53-profiles-for-scalable-multi-account-aws-environments/" target="_blank" rel="noopener">Using Amazon Route 53 Profiles for scalable multi-account AWS environments</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/dns-best-practices-for-amazon-route-53/" target="_blank" rel="noopener">DNS best practices for Amazon Route 53</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/ssllabs/research/wiki/ssl-and-tls-deployment-best-practices" target="_blank" rel="noopener">SSL and TLS Deployment Best Practices</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/migrating-your-multi-account-dns-environment-to-amazon-route-53-profiles/" target="_blank" rel="noopener">Migrating your multi-account DNS environment to Amazon Route 53 Profiles</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/best-practices-dns.html" target="_blank" rel="noopener">Best practices for Amazon Route 53 DNS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/establishing-your-cloud-foundation-on-aws/construct-dns-set-up-applications.html" target="_blank" rel="noopener">Construct DNS set up for applications</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/how-to-achieve-dns-high-availability-with-route-53-resolver-endpoints/" target="_blank" rel="noopener">How to achieve DNS high availability with Route 53 Resolver endpoints</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DomainNameFormat.html" target="_blank" rel="noopener">DNS domain name format</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/profiles.html" target="_blank" rel="noopener">What are Amazon Route 53 Profiles?</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND07-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND07-BP02 集中化されたネットワーク保護統制を実装する</span></a>
+            <a class="up" href="FND07.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND07 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

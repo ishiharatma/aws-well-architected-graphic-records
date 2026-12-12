@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="持続可能性という分野は、事業活動が環境・経済・社会に与える長期的な影響を扱います。国連の「環境と開発に関する世界委員会」は、持続可能な開発を「将来の世代のニーズを満たす能力を損なうことなく、現在の世代のニーズを満たす開発」と定義しています。">
+    <title>持続可能性の柱 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
+</head>
+<body class="pillar-sus">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../index.html">トップ</a></li><li aria-current="page">持続可能性の柱</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-leaf header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <h1>持続可能性の柱</h1>
+        <p class="title-en">Sustainability</p>
+        <div class="header-description"><p>持続可能性という分野は、事業活動が環境・経済・社会に与える長期的な影響を扱います。国連の「環境と開発に関する世界委員会」は、持続可能な開発を「将来の世代のニーズを満たす能力を損なうことなく、現在の世代のニーズを満たす開発」と定義しています。</p><p>クラウドワークロードにおける持続可能性の実践とは、使用するサービスの影響を理解し、ワークロードのライフサイクル全体でその影響を定量化し、設計原則とベストプラクティスを適用して削減することです。この柱は環境への影響、特にワークロードがプロビジョニングするリソースのエネルギー消費と効率に焦点を当てます。それがアーキテクトが最も直接的に制御できるレバーだからです。</p><p>温室効果ガス（GHG）プロトコルは炭素排出量を3つのスコープに分類します。スコープ1は組織の活動による直接排出（例：データセンターの非常用発電機の燃料燃焼）、スコープ2は購入した電力による間接排出、スコープ3はそれ以外の間接排出（例：データセンターの建設、ITハードウェアの製造と輸送）です。AWSの顧客の視点では、AWS上のワークロードの排出は間接排出であり、顧客のスコープ3に含まれます。</p><p>クラウドの持続可能性は4つの能力（カテゴリ）で構成されます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">カテゴリ</span></div>
+            <div class="stat"><span class="num">14</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">12</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> 設計原則 <small style="font-size:15px;color:#777;font-style:italic;">Design principles</small></h2>
+        <div class="section-layout">
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-magnifying-glass-chart fa-5x" aria-hidden="true"></i>
+                    <h2>影響を理解する</h2>
+                    <p class="card-sub">Understand your impact</p>
+                </div>
+                <div class="card-content"><p>クラウドワークロードの影響を測定し、将来の影響をモデル化します。顧客による製品の使用や最終的な廃止に伴う影響も含めます。作業単位あたりのリソースと排出量を確認して生産的な産出と総影響を比較し、KPIの設定や変更の影響の見積もりに使います。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x" aria-hidden="true"></i>
+                    <h2>持続可能性の目標を設定する</h2>
+                    <p class="card-sub">Establish sustainability goals</p>
+                </div>
+                <div class="card-content"><p>トランザクションあたりのコンピューティングやストレージの削減など、ワークロードごとに長期的な目標を設定します。成長がユーザーあたり・トランザクションあたりなどの単位で見た影響の強度の低下につながるよう設計します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-gauge-high fa-5x" aria-hidden="true"></i>
+                    <h2>使用率を最大化する</h2>
+                    <p class="card-sub">Maximize utilization</p>
+                </div>
+                <div class="card-content"><p>ワークロードを適正サイズにし効率的な設計で高い使用率を実現します。ホストごとのベースライン電力消費があるため、使用率30%のホスト2台は使用率60%のホスト1台より非効率です。アイドルなリソース・処理・ストレージを排除または最小化します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-microchip fa-5x" aria-hidden="true"></i>
+                    <h2>より効率的な新しいハードウェアとソフトウェアを予測し採用する</h2>
+                    <p class="card-sub">Anticipate and adopt new, more efficient hardware and software offerings</p>
+                </div>
+                <div class="card-content"><p>パートナーやサプライヤーによる上流の改善を活用します。より効率的な新しいハードウェアやソフトウェアを継続的に監視・評価し、迅速に採用できる柔軟な設計にします。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-brain fa-5x" aria-hidden="true"></i>
+                    <h2>計算のアプローチを問題の複雑さに合わせる</h2>
+                    <p class="card-sub">Align computational approach to problem complexity</p>
+                </div>
+                <div class="card-content"><p>ビジネス要件を満たす最もリソース消費の少ないアプローチを適用します。過剰な設計は釣り合う価値を生まずにリソースを消費します。アプローチの複雑さが問題の複雑さで正当化されるかを評価し、要件や手段の変化に応じて見直します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-compress fa-5x" aria-hidden="true"></i>
+                    <h2>データとその処理のフットプリントを最小化する</h2>
+                    <p class="card-sub">Minimize the footprint of data and its processing</p>
+                </div>
+                <div class="card-content"><p>明確なビジネス目的のあるデータだけを保持し、すべてのデータセットに所有者と有効期限を割り当てます。適切な場合はデータを移動させず処理をデータの近くに置き、可用性・レイテンシー・規模の要件が求める範囲でのみ分散します。データライフサイクルの統制を継続的な義務として扱います。</p></div>
+            </section>
+        </div>
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fa-solid fa-ruler" aria-hidden="true"></i> 持続可能性を測定する <small style="font-size:15px;color:#777;font-style:italic;">Measure sustainability</small></h2>
+        <p class="section-lead">AWSの使用に伴う排出量を理解・監視します。リソース使用効率（RUE）と炭素排出データをあわせて追跡し、プロビジョニングしたリソースが実際のビジネス価値を生み、十分に使われていることを確認します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="sus01/SUS01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-ruler lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS01</div><h3>持続可能性を測定し監視する</h3></div>
+                </div>
+                <p class="lc-en">Measure and monitor sustainability</p>
+                <p class="lc-desc">この能力は、AWSの使用に伴う排出量を理解し監視する方法を扱います。プロビジョニングしたリソースが実際のビジネス価値を生み、十分に使われていることを確認するのに役立ちます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 1 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-leaf" aria-hidden="true"></i> ワークロードの影響を減らす <small style="font-size:15px;color:#777;font-style:italic;">Reduce workload impact</small></h2>
+        <p class="section-lead">持続可能なアーキテクチャに計画的に取り組みます。ビジネス価値の単位あたりのリソースのベースラインを確立し、AWSクラウドとより効率的なハードウェア・サービスの進化に合わせて選択を見直し、ビジネスが許容できる範囲でレイテンシーや可用性の目標を緩めるなどの意図的なトレードオフで消費リソースを減らします。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="sus02/SUS02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sliders lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS02</div><h3>リソースのプロビジョニングを最適化する</h3></div>
+                </div>
+                <p class="lc-en">Optimize resource provisioning</p>
+                <p class="lc-desc">リソースのプロビジョニングの最適化とは、ワークロードに必要なリソースだけを割り当て、無駄を減らし効率を高めることです。このセクションは、予測可能なワークロードへの予約容量の利用、変動するワークロードへの自動スケーリング・イベント駆動の呼び出し・サーバーレスによる弾力性の実装、非稼働時間のアイドルなリソースをなくす開発環境の動的なプロビジョニング、過剰プロビジョニングを避けるためのビジネス要件に正確に合わせたリソース割り当てを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 0 / 中 4 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="sus03/SUS03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gauge-high lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS03</div><h3>ワークロードの効率を高める</h3></div>
+                </div>
+                <p class="lc-en">Enhance workload efficiency</p>
+                <p class="lc-desc">この能力は、ワークロードの効率を高めるベストプラクティスを扱います。クラウドは本質的に柔軟で、必要に応じてリソースをプロビジョニングできます。AWSのサービス・リソース・機能の選択と使い方を意図的に行い、設計上の判断を継続的に評価して、効率を最大化し未使用のリソースを廃止する機会を探ることが重要です。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 1 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="sus04/SUS04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-database lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS04</div><h3>データと処理を最適化する</h3></div>
+                </div>
+                <p class="lc-en">Optimize data and processing</p>
+                <p class="lc-desc">効率的なデータ管理と処理は、不要なストレージと計算の要件を減らすことで持続可能性に影響します。データライフサイクルポリシーを実装して冗長または旧式のデータを排除し、機能を保ちつつストレージを最小化するファイル形式と圧縮技術を選びます。分散システムは、処理をデータの近くに置き、アーキテクチャ全体でリソースの使用を最適化するよう慎重に設計します。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 3 BP（高 0 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>トップへ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードの性能要件を一度満たすことと、長期にわたって満たし続けることは同じではありません。トラフィックは増え、依存先は変わり、ワークロードの下のインフラも進化します。この能力は、重要な経路の計装、代表的な条件でのワークロード全体のテスト、選択したインシデントの調査、ガードレール付きの修復の自動化、コンポーネントの最新化、メトリクスとアラームの見直しという、構築から運用・最適化までの性能のライフサイクルを扱います。">
+    <title>PERF05 ワークロードの性能を監視・テスト・改善する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li aria-current="page">PERF05 ワークロードの性能を監視・テスト・改善する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrows-spin header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF05</span></div>
+        <h1>ワークロードの性能を監視・テスト・改善する</h1>
+        <p class="title-en">Monitor, test, and improve workload performance</p>
+        <div class="header-description"><p>ワークロードの性能要件を一度満たすことと、長期にわたって満たし続けることは同じではありません。トラフィックは増え、依存先は変わり、ワークロードの下のインフラも進化します。この能力は、重要な経路の計装、代表的な条件でのワークロード全体のテスト、選択したインシデントの調査、ガードレール付きの修復の自動化、コンポーネントの最新化、メトリクスとアラームの見直しという、構築から運用・最適化までの性能のライフサイクルを扱います。</p><p>この作業は継続的かつ統制されたものです。計装が顧客体験を左右するコンポーネントを明らかにし、テストがユーザーより先に限界を露呈させ、自動化やエージェントが証拠の収集・トリアージ・定型的な低リスクの操作を加速します。影響の大きい修復、更新の採用、監視の変更の責任はワークロードの担当者が持ちます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>計装が性能に関わる経路をカバーし、相関したメトリクス・ログ・トレースが顧客向けのレイテンシーとコストを左右するコンポーネントを特定する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>定義したKPIに照らし、代表的な通常・ピーク・ピーク超過の条件でワークロード全体をテストし、結果を過去のベースラインと比較している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>選択したアラートとインシデントチケットからエージェント支援の調査を開始し、よく理解された低リスクの状況は、承認・ロールバック・検証の制御のもとで決定的な自動化が修復する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードの一覧、プロバイダーの発表、アカウント固有のライフサイクルイベントは文書化されたトリアージと担当の経路に従い、候補となる更新は証拠と性能テストが判断を支える場合にのみ採用される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>メトリクス・アラーム・ダッシュボード・SLO・ベースライン・しきい値を定期的に、また重大なインシデントやワークロードの変更の後に見直している。エージェントとMCPツールが証拠を準備し、担当者が発見を検証して変更を決める。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>性能の作業は直感ではなく、ビジネスKPIへの測定された影響で優先順位付けされている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>デフォルトのリソースカウンターに頼り性能に関わる経路を計装しないため、遅い顧客リクエストの原因コンポーネントを特定できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>性能テストが個別のコンポーネントしか試さない、想定ピークで止める、結果に影響する本番の要因を再現しない環境を使うなどで、スケーリングの限界や時間経過による劣化が隠れたままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデントの分類・重大度・対応可能性・重複排除・メンテナンス・スキップの基準なしに、すべてのアラートを人に、またはすべてをエージェントにルーティングする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>エージェントが生成した根本原因の仮説や緩和計画を証拠なしに受け入れる、または最小権限・承認・ロールバック・独立した検証なしに修復を自動化する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アーキテクチャの選択を固定的なものとして扱い、プロバイダーやアカウント固有のライフサイクルイベントを無視し、または担当者の検証と性能テストなしにエージェントに更新を採用させる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>メトリクスとしきい値を一度設定したままにしたり、チームでのレビューの場なしに自動レポートを計画したりして、古いアラーム・カバレッジの欠落・担当者のいない推奨事項が蓄積する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="PERF05-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-crosshairs lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF05-BP01</div><h3>監視ソリューションを使用して性能が最も重要な領域を把握する</h3></div>
+                </div>
+                <p class="lc-en">Use monitoring solutions to understand the areas where performance is most critical</p>
+                <p class="lc-desc">ワークロードのコンポーネントが顧客体験・ユーザーが感じるレイテンシー・運用コストに与える影響は均等ではありません。ワークロードを計装してそうした圧力点を明らかにし、そこに最適化を集中させます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF05-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clipboard-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF05-BP02</div><h3>ワークロードの性能を評価する</h3></div>
+                </div>
+                <p class="lc-en">Evaluate your workload performance</p>
+                <p class="lc-desc">日常の性能から、ピーク時のワークロードの挙動は予測できません。現実的かつ負荷の高い条件でKPIに照らしてワークロードをテストし、顧客が気付く前に遅くなる箇所やスケールが止まる箇所を見つけます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF05-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF05-BP03</div><h3>自動化を使用して性能関連の問題をプロアクティブに修復する</h3></div>
+                </div>
+                <p class="lc-en">Use automation to proactively remediate performance-related issues</p>
+                <p class="lc-desc">アラートやチケットがインシデントの基準を満たしたときに分析が始まるよう、自動化された調査をインシデント対応の第一線として構成します。エンジニアが呼び出しに対応している間に、調査がテレメトリとトポロジーを相関させ、根本原因または証拠に裏付けられた仮説を返します。よく理解された低リスクの修復は決定的な自動化が担い、不確実なアクションや影響の大きいアクションには人の判断を残します。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF05-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-rotate lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF05-BP04</div><h3>ワークロードとサービスを最新に保つ</h3></div>
+                </div>
+                <p class="lc-en">Keep your workload and services up-to-date</p>
+                <p class="lc-desc">クラウドプロバイダーは新しいサービス・インスタンスタイプ・機能を定期的にリリースし、その多くはすでに運用しているものにより良い価格性能をもたらします。新しいリリースを確認し、ワークロードに有益なものを採用します。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF05-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-calendar-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF05-BP05</div><h3>メトリクスを定期的に見直す</h3></div>
+                </div>
+                <p class="lc-en">Review metrics at regular intervals</p>
+                <p class="lc-desc">重要なメトリクスはワークロードの進化とともに変わります。トラフィックパターンが変わり、コンポーネントが変わり、かつて問題を示したしきい値が通常の挙動で発報するようになります。メトリクスとアラームを定期的に、また重大なインシデントやワークロードの変更の後に見直します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../04-performance-efficiency.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>パフォーマンス効率の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

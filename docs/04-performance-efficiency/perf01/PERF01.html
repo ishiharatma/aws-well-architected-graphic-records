@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="パフォーマンス効率は、ビジネスがワークロードに実際に何を求めているかを知ることから始まります。性能要件を検証することで、技術チームとビジネス関係者が共通の言葉と目標を持ち、あらゆるレベルの判断で性能が適切に重視されるようになります。要件が曖昧だったり推測だったりすると、チームは誤ったものを最適化し、見返りの少ないところに労力を費やします。">
+    <title>PERF01 ワークロードの性能要件を検証する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li aria-current="page">PERF01 ワークロードの性能要件を検証する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-clipboard-check header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF01</span></div>
+        <h1>ワークロードの性能要件を検証する</h1>
+        <p class="title-en">Validate workload performance requirements</p>
+        <div class="header-description"><p>パフォーマンス効率は、ビジネスがワークロードに実際に何を求めているかを知ることから始まります。性能要件を検証することで、技術チームとビジネス関係者が共通の言葉と目標を持ち、あらゆるレベルの判断で性能が適切に重視されるようになります。要件が曖昧だったり推測だったりすると、チームは誤ったものを最適化し、見返りの少ないところに労力を費やします。</p><p>この能力は、性能要件をビジネス目標にひも付けて特定・検証・管理すること、性能と他の非機能要件を比較衡量すること、測定可能なKPIで遵守を表すこと、性能が不足したことを示す劣化アラートと許容範囲を定義することを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>性能要件が具体的で測定可能で、ビジネス目標にひも付いており、すべての関係者が「十分に速い」の定義を共有している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>性能は最重要の要件として扱われ、コスト・信頼性・セキュリティ・持続可能性と比較衡量され、各トレードオフの理由が記録されて見直せる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パーセンタイルに基づく運用メトリクスを土台とした、ビジネス志向のKPIが、ワークロードが要件を満たしているかを客観的に示す。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>劣化の基準と許容しきい値により、KPIがユーザーに影響する前に適切な人に届く信頼できる早期警告システムになっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>要件・KPI・しきい値には担当者がいて、定期的に見直され、ビジネスニーズとトラフィックの変化に合わせて更新される。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>性能目標をメトリクス・目標値・条件なしに定性的に述べるため、テストできず、「十分に速い」の意味が人によって異なる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>すべてのコンポーネントに同じ性能目標を適用し、不要なコンポーネントに労力と費用がかかり、必要なコンポーネントが手薄になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>性能を単独で最適化し、トレードオフを比較・記録しなかったためにレイテンシーの改善がコスト・信頼性・セキュリティを静かに損なう。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>KPIがテール（遅い側）を隠す平均値に依存し、健全に見える平均が一定割合のユーザーが実際に受けている遅い体験を覆い隠す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アラートが過敏すぎたり誰も対応できない条件で発報したりして、対応者がアラートを無視するようになり、本当のインシデントがノイズに紛れる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>要件とKPIを一度設定したまま見直さず、トラフィックの増加やビジネスの優先順位の変化とずれていく。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="PERF01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-handshake lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF01-BP01</div><h3>要件がビジネスニーズに合っていることを検証する</h3></div>
+                </div>
+                <p class="lc-en">Validate requirements align to business needs</p>
+                <p class="lc-desc">パフォーマンス効率は、ビジネスがワークロードに求めるものを知ることにかかっています。要件が曖昧だったり推測だったりすると、誤ったものを最適化し、見返りの少ないところに労力を費やします。性能要件を特定・文書化・検証・管理する体系的なプロセスにより、エンジニアリング作業がビジネス成果に沿い、すべての関係者が「十分に速い」の定義を共有できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-scale-unbalanced lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF01-BP02</div><h3>性能と他の非機能要件とのトレードオフを評価する</h3></div>
+                </div>
+                <p class="lc-en">Evaluate the trade-offs between performance and other non-functional requirements</p>
+                <p class="lc-desc">性能の改善には、一貫性・耐久性・コスト・運用のシンプルさ・セキュリティなど別の側面でのコストが伴います。各トレードオフをビジネスの優先順位と比較衡量し、その理由を記録します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-simple lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF01-BP03</div><h3>性能要件の遵守を検証するKPIを導出・確立する</h3></div>
+                </div>
+                <p class="lc-en">Derive and establish KPIs that validate adherence to your performance requirements</p>
+                <p class="lc-desc">主要業績評価指標（KPI）は、生の運用メトリクスを、ワークロードが目標を満たしているかを示すビジネスに関連したシグナルに変換します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF01-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bell lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF01-BP04</div><h3>性能劣化アラートと許容範囲の基準を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish criteria for performance degradation alerts and tolerances</p>
+                <p class="lc-desc">性能劣化のアラートと許容しきい値は、ユーザーが影響を受ける前に対応できるよう、チームに問題を早期に知らせます。何を劣化とみなすかを定義し、許容する逸脱の大きさを決め、対応できる人にアラートを届けます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../04-performance-efficiency.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>パフォーマンス効率の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドプロバイダーは新しいサービス・インスタンスタイプ・機能を定期的にリリースし、その多くはすでに運用しているものにより良い価格性能をもたらします。新しいリリースを確認し、ワークロードに有益なものを採用します。">
+    <title>PERF05-BP04 ワークロードとサービスを最新に保つ - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li><a href="PERF05.html">PERF05 ワークロードの性能を監視・テスト・改善する</a></li><li aria-current="page">PERF05-BP04</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrows-rotate header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF05-BP04</span></div>
+        <h1>ワークロードとサービスを最新に保つ</h1>
+        <p class="title-en">Keep your workload and services up-to-date</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> クラウドプロバイダーは新しいサービス・インスタンスタイプ・機能を定期的にリリースし、その多くはすでに運用しているものにより良い価格性能をもたらします。新しいリリースを確認し、ワークロードに有益なものを採用します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF05-BP04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-low">
+                        <div class="risk-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 低</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">低 (Low)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンポーネントの棚卸しと、新しいサービス・機能・更新の評価について、定義されたプロセスと担当者がいる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードに関係するプロバイダーの発表とアカウント固有のライフサイクルイベントを監視している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>文書化したトリアージルールやエージェントがイベントを分類し、担当者の対応が必要なものだけをエスカレーションする。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>採用する前に、候補となる更新を性能テストで検証している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ビジネスKPIへの測定された影響で更新に優先順位を付けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>場当たり的な取り組みではなく、文書化された再現可能な方法で有益な変更を採用している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>現在のアーキテクチャを静的なものとして扱い、時間とともに変わらないと思い込む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>更新されたソフトウェアとパッケージがワークロードと引き続き互換性があるかを確認するサイクルがない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードに関係する発表、計画されたライフサイクルイベント、サービスの変更を追跡しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>対応可能性・期限・ワークロードの階層・環境・影響を受けるリソース・担当者・重複排除の基準なしに、すべてのプロバイダー通知を人やエージェントに送る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>定期的な計画用ダッシュボードを、緊急イベントのリアルタイム通知経路として頼る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>担当者の検証と性能テストなしに、エージェントが発見したイベントを直接更新に変えるのを許す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>問題が変更を強いるまで最適化を先送りする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ランタイムのバージョンアップと無関係な依存関係の変更をまとめ、すべての採用者に個別の移行作業を強いる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>新しい機能のリリース後すぐに、性能と効率の向上を取り込める。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>修正と改善された機能を採用することで、既知の問題を解決できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>通知のノイズを減らしつつ、対応可能なライフサイクルイベントを適切な担当者にエスカレーションできる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>環境の進化に合わせて選択を見直し、アーキテクチャの停滞を避けられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>本番の前にKPIに照らして変更を検証し、更新のリスクを減らせる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>再現可能で文書化されたプロセスにより、採用が予測可能になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>担当者と監視チャネルを割り当てる</li><li>ワークロードを棚卸しする</li><li>見直しのサイクルとイベントのトリアージを定義する</li><li>候補となる更新を評価・テストする</li><li>更新の経路を自動化する</li><li>プロセスを文書化しKPIで優先順位を付ける</li><li>結果を見直しプロセスを改善する</li><li>バージョンの展開を段階的に行う</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Health planned lifecycle events</span><span class="keyword-tag">AWS Health Dashboard</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Systems Manager Inventory</span><span class="keyword-tag">AWS Trusted Advisor</span><span class="keyword-tag">AWS Compute Optimizer</span><span class="keyword-tag">AWS Health events through Amazon EventBridge</span><span class="keyword-tag">AWS Systems Manager Patch Manager</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/new/?ref=wellarchitected" target="_blank" rel="noopener">What&#x27;s New with AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/aws-health-planned-lifecycle-events.html" target="_blank" rel="noopener">Planned lifecycle events for AWS Health</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/cloudwatch-events-health.html" target="_blank" rel="noopener">Monitoring events in AWS Health with Amazon EventBridge</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/health-events-dashboard.html" target="_blank" rel="noopener">Cloud Intelligence Dashboards Health Events Dashboard</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/generative-ai.html" target="_blank" rel="noopener">Generative AI Assistant with CID and AWS Quick</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/machine-learning/build-self-service-aws-health-analytics-to-find-actionable-health-insights-with-ai-agents-powered-by-amazon-bedrock/" target="_blank" rel="noopener">Build self-service AWS Health analytics with AI agents</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html" target="_blank" rel="noopener">AWS Systems Manager Inventory</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html" target="_blank" rel="noopener">AWS Systems Manager Patch Manager</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html" target="_blank" rel="noopener">EC2 Image Builder</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/video/watch/5c64c6a2a17/" target="_blank" rel="noopener">AWS Systems Manager Patching at Scale</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="PERF05-BP03.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>PERF05-BP03 自動化を使用して性能関連の問題をプロアクティブに修復する</span></a>
+            <a class="up" href="PERF05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>PERF05 一覧へ</span></a>
+            <a class="next" href="PERF05-BP05.html"><span><small>次へ</small>PERF05-BP05 メトリクスを定期的に見直す</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

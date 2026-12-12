@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="安全なキー管理は、キーマテリアルのライフサイクル全体での生成・保存・アクセス制御・ローテーション・監視の方法をカバーします。キーをワークロードで最も機密性の高い資産として扱います。">
+    <title>SEC08-BP01 安全なキー管理を実装する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC08.html">SEC08 保管中のデータの保護</a></li><li aria-current="page">SEC08-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-key header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC08-BP01</span></div>
+        <h1>安全なキー管理を実装する</h1>
+        <p class="title-en">Implement secure key management</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 安全なキー管理は、キーマテリアルのライフサイクル全体での生成・保存・アクセス制御・ローテーション・監視の方法をカバーします。キーをワークロードで最も機密性の高い資産として扱います。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec08-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC08-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロード全体にスケールする、自動化された再現可能なキー管理の仕組みがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>キーマテリアルへのアクセスが最小権限に従い、どの人間の運用者もキーマテリアルを平文で読めない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>キーの使用を監視し、自動化されたプロセスでキーマテリアルをローテーションしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>キー管理が、キーマテリアルの可用性・機密性・完全性のバランスをとっている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>人間の運用者が暗号化されていないキーマテリアルにアクセスできる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>検証済みの標準的な実装を使わず、開発者が独自の暗号アルゴリズムを書く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>管理者がキーマテリアルに過度に広い権限を付与する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>監査ログなしにキーを保存し、キー操作がレビューされない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>レビューのプロセスなしにキーの削除をスケジュールし、キーが保護していたデータを失う。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>キーへのアクセスが厳しく絞られ監視されるため、コンテンツが不正アクセスから保護される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>データの暗号化を求める規制要件に沿った技術的制御を示せる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動ローテーションと一元化されたポリシーにより、キーの露出につながる手作業と人的ミスが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>キー操作の監査ログが、不正使用の疑いがあるときの調査の証跡になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ユースケースごとにキーの種類を選ぶ</li><li>各サービスがAWS KMSとどう統合されるかを把握する</li><li>キーをプロビジョニングしアクセスの範囲を絞る</li><li>過度に広いキーポリシーを検出する</li><li>必要に応じてクライアント側のエンベロープ暗号化を追加する</li><li>キーの構成監視を有効にする</li><li>キーのアクティビティに適切なログレベルを設定する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Key Management Service (AWS KMS)</span><span class="keyword-tag">AWS managed and customer managed keys</span><span class="keyword-tag">AWS CloudHSM</span><span class="keyword-tag">AWS KMS</span><span class="keyword-tag">AWS Encryption SDK</span><span class="keyword-tag">AWS Security Hub CSPM</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noopener">AWS Key Management Service</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/decision-guides/latest/decision-guides/guide.html" target="_blank" rel="noopener">Choosing an AWS cryptography service</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html" target="_blank" rel="noopener">Protecting data using encryption in Amazon S3</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html#enveloping" target="_blank" rel="noopener">Envelope encryption</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/aws-digital-sovereignty-pledge-control-without-compromise/" target="_blank" rel="noopener">AWS Digital Sovereignty Pledge: Control without compromise</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/demystifying-kms-keys-operations-bring-your-own-key-byok-custom-key-store-and-ciphertext-portability/" target="_blank" rel="noopener">Demystifying AWS KMS key operations, bring your own key, custom key store, and ciphertext portability</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/cryptographic-details/intro.html" target="_blank" rel="noopener">AWS Key Management Service cryptographic details</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/video/watch/e145cdc6b40/" target="_blank" rel="noopener">AWS KMS: Secure cloud data encryption</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/video/watch/22b31d63959/" target="_blank" rel="noopener">AWS Encryption and Authorization for Security</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="SEC08.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC08 一覧へ</span></a>
+            <a class="next" href="SEC08-BP02.html"><span><small>次へ</small>SEC08-BP02 保管中の暗号化を適用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

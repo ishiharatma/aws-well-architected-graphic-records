@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="セキュリティの判断は開発全体を通じて行われます。ソフトウェアを構築するチームがそのセキュリティを所有すると、設計中にリスクを捉えられます。ビルダーに、十分な情報に基づく適切なセキュリティ判断を下す権限と訓練を与えます。">
+    <title>SEC11-BP01 ワークロードチームにセキュリティの所有権を組み込み、アプリケーションセキュリティの訓練を行う - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC11.html">SEC11 アプリケーションセキュリティ</a></li><li aria-current="page">SEC11-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-user-graduate header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC11-BP01</span></div>
+        <h1>ワークロードチームにセキュリティの所有権を組み込み、アプリケーションセキュリティの訓練を行う</h1>
+        <p class="title-en">Embed security ownership in workload teams, and train for application security</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> セキュリティの判断は開発全体を通じて行われます。ソフトウェアを構築するチームがそのセキュリティを所有すると、設計中にリスクを捉えられます。ビルダーに、十分な情報に基づく適切なセキュリティ判断を下す権限と訓練を与えます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec11-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC11-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードチームが構築するソフトウェアのセキュリティ判断を所有し、リスクの高いケースや新しいケースだけを中央のセキュリティ部門にエスカレーションしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ビルダーが脅威モデリングと安全なコーディングの訓練を修了し、レビューの後ではなく設計中にそれを適用している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セキュリティチャンピオン（ガーディアン）プログラムを運営し、各チームにセキュリティの質問のための身近な窓口がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セキュリティレビューのプロセスが文書化され、すべての参加者が自らの責任とレビューが必要なタイミングを把握している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>チームが承認された安全な構成にセルフサービスでアクセスでき、セキュリティ要件を満たすことが中央の待ち行列に依存しない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>すべてのセキュリティ設計の判断を中央のセキュリティチームに委ねる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>セキュリティレビューを開発の最後のゲートとして扱い、検出結果が安く修正するには遅すぎる時期に届く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ビルダーが脅威モデリングや安全なコーディングの訓練を受けておらず、自らの設計のリスクを認識できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リーダーが開発の判断を組織のセキュリティポリシーと結び付けず、チームは選択が準拠しているか判断できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>セキュリティの所有権が1つのチームにあり、ワークロードの数が増えるとボトルネックになる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>修復コストが最も低い設計中に、ビルダーがセキュリティの問題を特定し修正できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>セキュリティレビューが後段のボトルネックでなくなり、機能の提供が速くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>セキュリティが完了の定義の一部になり、ソフトウェアの品質が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>セキュリティの知識が1つのグループに集中せず、チーム間に広がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>所有権を共有する文化が、提供速度とセキュリティの間の摩擦を減らす。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>現在のスキルとギャップを評価する</li><li>セキュリティレビューのプロセスと責任を定義する</li><li>セキュリティチャンピオンプログラムを確立する</li><li>脅威モデリングと安全なコーディングの訓練を提供する</li><li>セルフサービスの安全な構成を公開する</li><li>セキュリティ演習を実施する</li><li>フィードバックを集めて改善する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS CloudFormation</span><span class="keyword-tag">AWS Threat Modeling Workshop</span><span class="keyword-tag">AWS Training and Certification</span><span class="keyword-tag">AWS DevOps Guidance</span><span class="keyword-tag">AWS CDK constructs</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-think-about-cloud-security-governance/" target="_blank" rel="noopener">How to think about cloud security governance</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-approach-threat-modeling/" target="_blank" rel="noopener">How to approach threat modeling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-aws-built-the-security-guardians-program-a-mechanism-to-distribute-security-ownership/" target="_blank" rel="noopener">How AWS built the Security Guardians program, a mechanism to distribute security ownership</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-build-your-own-security-guardians-program/" target="_blank" rel="noopener">How to build your own Security Guardians program to distribute security ownership</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/the-devops-sagas.html" target="_blank" rel="noopener">AWS DevOps Guidance – the DevOps sagas</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=Cf4Vj89ol1s" target="_blank" rel="noopener">AWS re:Inforce 2025 - Scaling security with Sportsbet&#x27;s Security Guardians program (APS204)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=nJugZzTrAps" target="_blank" rel="noopener">AWS re:Inforce 2025 - Upskill your team with the AWS Security Champion Learning Plan (SEC222)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=eoXQT_gbliw" target="_blank" rel="noopener">AWS re:Inforce 2025 - Build and scale a security-first engineering culture (SEC204)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.workshops.aws/threatmodel/en-US" target="_blank" rel="noopener">AWS Threat Modeling Workshop</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://owasp.org/projects/top-ten" target="_blank" rel="noopener">OWASP Top 10 – industry awareness for developers</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="SEC11.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC11 一覧へ</span></a>
+            <a class="next" href="SEC11-BP02.html"><span><small>次へ</small>SEC11-BP02 確立された安全なコーディングのガイドラインに従う</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

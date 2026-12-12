@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="転送中のデータとは、ワークロード内のコンポーネント間であれ、ワークロードとそれを使う人やサービスの間であれ、あるシステムから別のシステムへ移動するあらゆるデータです。移動中のデータは組織が完全には制御していない経路を通り、トラフィックが保護されていなければ、その経路上にいる者は誰でも読んだり改変したりできます。転送中のデータの保護は、あるシステムを離れてから次に届くまで、データの機密性と完全性を保ちます。">
+    <title>SEC09 転送中のデータの保護 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC09 転送中のデータの保護</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-right-left header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC09</span></div>
+        <h1>転送中のデータの保護</h1>
+        <p class="title-en">Protecting data in transit</p>
+        <div class="header-description"><p>転送中のデータとは、ワークロード内のコンポーネント間であれ、ワークロードとそれを使う人やサービスの間であれ、あるシステムから別のシステムへ移動するあらゆるデータです。移動中のデータは組織が完全には制御していない経路を通り、トラフィックが保護されていなければ、その経路上にいる者は誰でも読んだり改変したりできます。転送中のデータの保護は、あるシステムを離れてから次に届くまで、データの機密性と完全性を保ちます。</p><p>保護は2つの考え方の組み合わせに基づきます。暗号化は傍受した者にデータを読めなくし、認証はデータを交換する前に各当事者が名乗るとおりの存在であることを確認します。どちらも単独では不十分です。検証されていないエンドポイントへの暗号化トラフィックは誤った相手に届き、平文で到達した検証済みのエンドポイントは内容を露出させます。両者は信頼できる証明書とキーに依存するため、その管理がすべての土台になります。</p><p>この能力は、証明書と秘密鍵のライフサイクル管理、環境に出入りし内部を移動するトラフィックの暗号化の適用、通信当事者の認証を扱います。保存後のデータの保護は保管中のデータの能力が扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC09)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>証明書とその秘密鍵を自動化されたシステムでプロビジョニング・デプロイ・更新・失効させ、秘密鍵を人が扱うことがなく、証明書が期限切れになる前に置き換えられる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>境界をまたぐトラフィックを最新のプロトコルバージョンと強力な暗号スイートで暗号化し、安全でない代替手段は推奨しないだけでなく拒否している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>内部のサービス間トラフィックを、プライベートネットワーク内にとどまるからと保護せずにおくのではなく、運ぶデータの機密度に応じて暗号化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>通信の各当事者がデータを交換する前に相手のアイデンティティを検証し、信頼がネットワーク上の位置ではなく検証されたアイデンティティに従う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>認証の判断が認可と監視に連携し、すべてのリクエストを既知のアイデンティティに帰属させ、想定外のフローが見える。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>エンドポイントが暗号化と平文の両方のポートで応答し、機密データがときどき保護されずに流れても誰も気付かない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>証明書を手作業で更新し有効期限を監視しないため、期限切れの証明書が再発行されるまでサービスを停止させる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>秘密鍵が共有の場所にコピーされたり人が扱ったりし、露出した鍵で権限のない者が元のサービスになりすませる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>非推奨のプロトコルバージョンや前方秘匿性のない暗号スイートが使われ続け、後に鍵が露出すると記録されたトラフィックが復号されうる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共有ネットワークなら信頼できるという前提で内部のサービス間トラフィックを暗号化も認証もせず、不正アクセスを得た者が自由に移動できる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ネットワーク上の位置を唯一のアクセス制御とみなし、サービスに届いたリクエストを呼び出し元のアイデンティティを検証せずに受け入れる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC09-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-certificate lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC09-BP01</div><h3>安全なキーと証明書の管理を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement secure key and certificate management</p>
+                <p class="lc-desc">デジタル証明書とその秘密鍵は、ネットワーク通信の信頼を確立し、サービス・デバイス・ユーザーのアイデンティティを証明します。適切な証明書管理とは、秘密鍵のマテリアルを露出させたり証明書を失効させたりせずに、証明書をプロビジョニング・配布・更新・失効させることです。手作業の証明書の扱いはセキュリティインシデントの原因になりうるため、これらのタスクを自動化します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC09-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-lock lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC09-BP02</div><h3>転送中の暗号化を適用する</h3></div>
+                </div>
+                <p class="lc-en">Enforce encryption in transit</p>
+                <p class="lc-desc">転送中の暗号化は、システム間や制御していないネットワークを移動するデータを保護します。適用するとは、機密トラフィックに安全なプロトコルを必須にし、弱いものや古いものを拒否し、両方のエンドポイントが強力なパラメータでネゴシエーションすることを確認することです。何をもって強力とするかは、組織のポリシー・規制上の義務・標準が定めます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC09-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-handshake lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC09-BP03</div><h3>ネットワーク通信を認証する</h3></div>
+                </div>
+                <p class="lc-en">Authenticate network communications</p>
+                <p class="lc-desc">ネットワーク通信の認証とは、認証をサポートするプロトコルを使い、データを交換する前に各当事者が相手のアイデンティティを検証することです。不正なネットワークアクセスを得た攻撃者は横方向に移動し、内部からに見えるリクエストを送れるため、ネットワーク上の位置だけではアイデンティティの十分な証拠になりません。外部ユーザーからのトラフィックだけでなく、内部のサービス間トラフィックにも適用します。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

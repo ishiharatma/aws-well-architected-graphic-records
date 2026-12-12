@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="データ分類は、組織が保有するデータを機密度と重要度で分類し、受ける保護と保持がそのリスクに見合うようにします。分類がないと、チームは直感でデータを保護することになります。その直感は人によって異なり、1人の頭の中にしかなく、監査で検証できません。">
+    <title>SEC07 データ分類 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC07 データ分類</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-tags header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC07</span></div>
+        <h1>データ分類</h1>
+        <p class="title-en">Data classification</p>
+        <div class="header-description"><p>データ分類は、組織が保有するデータを機密度と重要度で分類し、受ける保護と保持がそのリスクに見合うようにします。分類がないと、チームは直感でデータを保護することになります。その直感は人によって異なり、1人の頭の中にしかなく、監査で検証できません。</p><p>分類は通常、個々のワークロードが継承する組織的な判断です。中央の機能が機密度レベルとその取り扱いルールを定義し、各ワークロードは自らのデータをそれに対応付け、スキームが現実に合わない箇所を報告します。レベルは両方向で正しくすることが重要です。低すぎると法的・契約上の義務を伴うデータの保護が不足し、高すぎると通常のデータに高価な制御がかかり、アクセスが必要な人を遅らせ、ポリシーを障害物とみなす習慣をチームにつけさせます。</p><p>この能力は、機密度レベルの命名と機密データの所在の記録、各レベルに見合った制御、データの増加と移動に合わせた識別の自動化、取り込みから破棄までのライフサイクル管理を扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織が機密度レベルとその取り扱いルールを定めた分類スキームを維持し、すべてのワークロードが自らのデータをそのスキームに対応付けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>保有するデータ、その所在、付随する法的・コンプライアンス上の義務を把握し、ワークロードの変化に合わせて最新に保たれるカタログに記録している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>保護の制御と分離の境界を守るデータの機密度に見合ったものにし、最もリスクの高いデータに投資を集中させつつ、機密度の低いデータはアクセスしやすく保っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>機密データを本番に届く前と稼働環境で継続的に自動で識別・分類し、許可されていない場所にデータが現れるとアラートを出している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データを分類にひも付いたルールに従って保持・変換・破棄し、バックアップを分離・保護してイベント後も信頼できる状態に保っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データセットの出所を追跡し、調査の際にその起源と適用された変換を再構成できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>正式な分類スキームがなく、人によって異なり監査できない直感でデータを保護する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>すべてのデータに同じ制御を適用し、最も機密性の高いデータの保護が不足する一方、通常のデータには必要な人を遅らせる高価な制御がかかる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>機密度の異なるデータがポリシーだけで守られる単一の境界を共有し、1つの設定ミスで分離すべきだったデータが露出する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>分類が手作業に依存し、データの増加と移動に追いつけず、機密データが分類されないまま漏れる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>データを一度分類したきりで見直さず、変換・コピー・経年で機密度が変わっても制御がずれたままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>有用性を超えてデータを保持し、バックアップを元の環境に置いたままにして、ストレージコストが増え、1つのイベントで本番データとバックアップの両方が破損しうる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC07-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-table-list lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC07-BP01</div><h3>データ分類スキームを理解する</h3></div>
+                </div>
+                <p class="lc-en">Understand your data classification scheme</p>
+                <p class="lc-desc">データ分類スキームは、組織の機密度レベル、それぞれの取り扱いルール、判断の所有者を定めます。適切な制御を適用するには、ワークロードが処理するデータの分類・所在・法的およびコンプライアンス上の義務を把握します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC07-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC07-BP02</div><h3>データの機密度に基づいてデータ保護の制御を適用する</h3></div>
+                </div>
+                <p class="lc-en">Apply data protection controls based on data sensitivity</p>
+                <p class="lc-desc">すべてのデータが同じ保護を必要とするわけではありません。各機密度レベルに合った制御を適用することで、最も機密性の高いデータを不正アクセスから守りつつ、機密度の低いデータの利用しやすさを保てます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC07-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC07-BP03</div><h3>識別と分類を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate identification and classification</p>
+                <p class="lc-desc">識別と分類を自動化すると、機密データを見つけ、適切な制御が適用されていることを確認し、許可されていない方法で保存・処理されているデータを検出できます。データが本番に届く前と、稼働環境で継続的に適用します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC07-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-recycle lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC07-BP04</div><h3>スケーラブルなデータライフサイクル管理を定義する</h3></div>
+                </div>
+                <p class="lc-en">Define scalable data lifecycle management</p>
+                <p class="lc-desc">ライフサイクル管理は、データが到着したときの扱い方、変換の方法、保持期間、破棄の方法を定義します。これらのルールを分類レベルにひも付け、データの経年に応じて保護を適切に保ち、保持と破棄を意図的なものにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

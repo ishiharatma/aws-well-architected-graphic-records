@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="デジタル証明書とその秘密鍵は、ネットワーク通信の信頼を確立し、サービス・デバイス・ユーザーのアイデンティティを証明します。適切な証明書管理とは、秘密鍵のマテリアルを露出させたり証明書を失効させたりせずに、証明書をプロビジョニング・配布・更新・失効させることです。手作業の証明書の扱いはセキュリティインシデントの原因になりうるため、これらのタスクを自動化します。">
+    <title>SEC09-BP01 安全なキーと証明書の管理を実装する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC09.html">SEC09 転送中のデータの保護</a></li><li aria-current="page">SEC09-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-certificate header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC09-BP01</span></div>
+        <h1>安全なキーと証明書の管理を実装する</h1>
+        <p class="title-en">Implement secure key and certificate management</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> デジタル証明書とその秘密鍵は、ネットワーク通信の信頼を確立し、サービス・デバイス・ユーザーのアイデンティティを証明します。適切な証明書管理とは、秘密鍵のマテリアルを露出させたり証明書を失効させたりせずに、証明書をプロビジョニング・配布・更新・失効させることです。手作業の証明書の扱いはセキュリティインシデントの原因になりうるため、これらのタスクを自動化します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC09-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>公開鍵基盤（PKI）全体で証明書をプロビジョニング・デプロイ・保存・更新・失効させる証明書管理システムがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>証明書の秘密鍵が開示から守られ、人間のアイデンティティがアクセスできない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>証明書が期限切れ前に自動で更新され、期限切れによるサービス停止を防いでいる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>証明書管理が、安全な通信と機械のアイデンティティのためにTLS証明書を必要とするサービスと統合されている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>証明書のデプロイや更新の際に手作業の手順を行う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>認証局（CA）の階層を計画せずにプライベートCAを構築する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>公開リソースで自己署名証明書を使う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>証明書の秘密鍵を安全でない場所に保存する、または安全でないチャネルで共有する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>証明書の有効期限を監視せず、予期しないダウンタイムにつながる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動化されたデプロイと更新により、運用の労力が減り、証明書の障害の多くが始まる手作業の手順がなくなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>有効な証明書がすぐに利用できるため、転送中のデータの暗号化がデフォルトになる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>CAが行った証明書の操作が監査可能になり、セキュリティと追跡可能性が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>CAの責任を階層ごとに分けることで職務を分離し、不正アクセスの影響を限定できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ユースケースに合った証明書サービスを選ぶ</li><li>CAの階層とアカウント構成を設計する</li><li>証明書の更新を自動化する</li><li>ログと監査証跡を確立する</li><li>証明書の失効を設定する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Certificate Manager</span><span class="keyword-tag">Amazon Trust Services</span><span class="keyword-tag">AWS IoT Core</span><span class="keyword-tag">Amazon API Gateway</span><span class="keyword-tag">Elastic Load Balancing</span><span class="keyword-tag">AWS Private CA</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/privateca/latest/userguide/ca-best-practices.html" target="_blank" rel="noopener">Private CA best practices</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-host-and-manage-an-entire-private-certificate-infrastructure-in-aws/" target="_blank" rel="noopener">How to host and manage an entire private certificate infrastructure in AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-secure-an-enterprise-scale-acm-private-ca-hierarchy-for-automotive-and-manufacturing/" target="_blank" rel="noopener">How to secure an enterprise scale ACM Private CA hierarchy for automotive and manufacturing</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-use-aws-ram-to-share-your-acm-private-ca-cross-account/" target="_blank" rel="noopener">How to use AWS RAM to share your ACM Private CA cross-account</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/video/watch/b4236060453/" target="_blank" rel="noopener">AWS Security Innovations and AI Integration (re:Inforce 2024)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/cert-manager/aws-privateca-issuer" target="_blank" rel="noopener">Kubernetes cert-manager plugin for AWS Private CA</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.workshops.aws/certificatemanager/en-US/introduction" target="_blank" rel="noopener">Private CA workshop</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="SEC09.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC09 一覧へ</span></a>
+            <a class="next" href="SEC09-BP02.html"><span><small>次へ</small>SEC09-BP02 転送中の暗号化を適用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

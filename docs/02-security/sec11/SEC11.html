@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アプリケーションセキュリティとは、ソフトウェアの設計・記述・リリースの過程でセキュリティ特性を組み込み、本番に届く前にそれらの特性が保たれていることを確認するプラクティスです。セキュリティを最終検査ではなく設計の入力にすると、修復コストが最も低い早期にリスクを見つけて修正できます。">
+    <title>SEC11 アプリケーションセキュリティ - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC11 アプリケーションセキュリティ</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-code header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC11</span></div>
+        <h1>アプリケーションセキュリティ</h1>
+        <p class="title-en">Application security</p>
+        <div class="header-description"><p>アプリケーションセキュリティとは、ソフトウェアの設計・記述・リリースの過程でセキュリティ特性を組み込み、本番に届く前にそれらの特性が保たれていることを確認するプラクティスです。セキュリティを最終検査ではなく設計の入力にすると、修復コストが最も低い早期にリスクを見つけて修正できます。</p><p>この分野は、人・プロセス・コードを出荷する仕組みにまたがります。チームはスキルと権限の両方を持つとき、構築するソフトウェアについて適切なセキュリティ判断を下せます。一貫したコーディング標準・ピアレビュー・自動テストが、既知の欠陥の種類をコードベースから締め出します。チームが依存するサードパーティのコンポーネントと、成果物を組み立てデプロイするパイプラインはそれぞれ固有のリスクを持つため、両方に意図的な制御が必要です。</p><p>この能力は、チームの所有権とスキル、安全なコーディングとコードレビュー、自動・手動のテスト、サプライチェーンと依存関係の制御、安全なプログラムによるデプロイを通じて、ソフトウェアライフサイクル全体にセキュリティを組み込むことを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec11.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC11)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">8</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">5</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ソフトウェアを構築するチームがそのセキュリティ判断を所有し、脅威モデリングと安全なコーディングの訓練と、リスクの高いケースや新しいケースをエスカレーションする明確な経路に支えられている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>認められた安全なコーディング標準を技術スタックに合わせて調整し、コードレビューと自動分析で適用して、一般的な脆弱性の種類を発生源で防いでいる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セキュリティテストがリポジトリ・ビルド・パイプラインの各段階で自動実行され、熟練者によるペネトレーションテストが自動化では届かない欠陥を試し、検出結果はリリース前の修復まで追跡される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サードパーティの依存関係が、スキャン・承認・キャッシュを行う管理された情報源を通り、サプライチェーンのリスクが見え、ビルドがパブリックリポジトリに依存しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>1つの署名済み成果物を変更せずに環境間で昇格させる自動化されたパイプラインでソフトウェアをデプロイし、本番への人の常設アクセスをなくしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パイプラインを価値の高いワークロードとして扱い、そのセキュリティテストは迂回できず、権限は最小権限で定期的に再評価される。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>セキュリティを開発の最後のゲートとして扱い、検出結果が設計確定後に届き、早期より修正コストがはるかに高くなる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>チームにセキュリティの所有を求めても、欠陥を認識する訓練やリリースを遅らせる権限がなく、善意で欠陥を出荷してしまう。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コーディング標準が汎用的すぎるか複雑すぎて適用できない、またはツールで適用されないため、古くなりチームに無視される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>自動テストがリリース直前にしか実行されず、修復のガイダンスなしに検出結果を報告するため、同じ問題がチームをまたいで再発し対処されない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>レビューなしにパブリックリポジトリから直接依存関係を取得し、ビルドの完全性と可用性を組織が制御しないインフラに結び付ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>デプロイが手作業でパイプラインのセキュリティが弱く、テストしたバージョンとリリースしたバージョンが一致することを証明できず、パイプライン自体が自らの制御を無効化できる価値の高い標的になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC11-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-graduate lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP01</div><h3>ワークロードチームにセキュリティの所有権を組み込み、アプリケーションセキュリティの訓練を行う</h3></div>
+                </div>
+                <p class="lc-en">Embed security ownership in workload teams, and train for application security</p>
+                <p class="lc-desc">セキュリティの判断は開発全体を通じて行われます。ソフトウェアを構築するチームがそのセキュリティを所有すると、設計中にリスクを捉えられます。ビルダーに、十分な情報に基づく適切なセキュリティ判断を下す権限と訓練を与えます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-code lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP02</div><h3>確立された安全なコーディングのガイドラインに従う</h3></div>
+                </div>
+                <p class="lc-en">Follow established secure coding guidelines</p>
+                <p class="lc-desc">ソフトウェアの脆弱性のほとんどは、繰り返し起きる少数のコーディングミスから生じます。確立された安全なコーディング標準はこれらのミスを避ける方法をまとめており、各チームが再発見する必要がなくなります。認められた標準を採用し、技術スタックに合わせて調整し、チームのコードの書き方とレビューの仕方に組み込みます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-vial-circle-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP03</div><h3>開発とリリースのライフサイクル全体でテストを自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate testing throughout the development and release lifecycle</p>
+                <p class="lc-desc">手作業のセキュリティチェックは遅く一貫せずに実行され、レビュアーがいるかどうかに左右されます。自動テストは毎回同じ方法で実行され、コードがまだ新しいうちにビルダーにフィードバックを返します。開発とリリースのライフサイクル全体でセキュリティテストを自動化し、問題を早期に表面化させ、既知の欠陥が本番に届かないようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-secret lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP04</div><h3>定期的にペネトレーションテストを実施する</h3></div>
+                </div>
+                <p class="lc-en">Perform regular penetration testing</p>
+                <p class="lc-desc">自動スキャンとコードレビューは既知のパターンを見つけますが、手順を連鎖させたりビジネスロジックを悪用したりしたときにだけ現れる欠陥を見逃します。ペネトレーションテストは、熟練したテスターを権限のないユーザーの役割に置いてそうしたギャップを見つけ、発見的制御が機能するかを確認します。定期的なスケジュールで、また大きな変更の後に実施します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code-pull-request lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP05</div><h3>コードレビューを実施する</h3></div>
+                </div>
+                <p class="lc-en">Conduct code reviews</p>
+                <p class="lc-desc">コードレビューでは、作成者以外のチームメンバーがコードの差分を読み、欠陥・脆弱性・標準からの逸脱を見つけます。レビューはチーム全体に知識を広め、経験の浅い開発者の学びを助けます。自動ツールが機械的なチェックを担い、レビュアーはロジックと設計に集中します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-boxes-stacked lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP06</div><h3>パッケージと依存関係のサービスを一元化する</h3></div>
+                </div>
+                <p class="lc-en">Centralize services for packages and dependencies</p>
+                <p class="lc-desc">すべてのサードパーティのパッケージは、固有の脆弱性・サブ依存関係、消失や改ざんのリスクをもたらします。依存関係を一元化された管理された情報源を通して取得し、スキャン・承認を行い、パブリックリポジトリが利用できないときもビルドを続けられるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-rocket lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP07</div><h3>ソフトウェアをプログラムでデプロイする</h3></div>
+                </div>
+                <p class="lc-en">Deploy software programmatically</p>
+                <p class="lc-desc">手作業のデプロイは人的ミスを招き、テストしたものがリリースしたものと同じであることの証明を難しくします。プログラムによるデプロイは毎回同じ手順を実行し、本番への経路から人を取り除き、各リリースの完全性を検証する方法を提供します。構成を外部化して1つの成果物がどの環境でも動くようにし、パッケージに署名して変更されていないことを証明できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC11-BP08.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code-branch lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC11-BP08</div><h3>パイプラインのセキュリティ特性を定期的に評価する</h3></div>
+                </div>
+                <p class="lc-en">Regularly assess security properties of the pipelines</p>
+                <p class="lc-desc">パイプラインはソフトウェアをビルドしデプロイする権限を持つため、価値の高い標的になります。他のワークロードに適用するのと同じセキュリティの原則をパイプラインにも適用し、特に権限の分離に注意します。パイプラインのセキュリティ特性をスケジュールに従って再評価します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="自動スキャンとコードレビューは既知のパターンを見つけますが、手順を連鎖させたりビジネスロジックを悪用したりしたときにだけ現れる欠陥を見逃します。ペネトレーションテストは、熟練したテスターを権限のないユーザーの役割に置いてそうしたギャップを見つけ、発見的制御が機能するかを確認します。定期的なスケジュールで、また大きな変更の後に実施します。">
+    <title>SEC11-BP04 定期的にペネトレーションテストを実施する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC11.html">SEC11 アプリケーションセキュリティ</a></li><li aria-current="page">SEC11-BP04</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-user-secret header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC11-BP04</span></div>
+        <h1>定期的にペネトレーションテストを実施する</h1>
+        <p class="title-en">Perform regular penetration testing</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 自動スキャンとコードレビューは既知のパターンを見つけますが、手順を連鎖させたりビジネスロジックを悪用したりしたときにだけ現れる欠陥を見逃します。ペネトレーションテストは、熟練したテスターを権限のないユーザーの役割に置いてそうしたギャップを見つけ、発見的制御が機能するかを確認します。定期的なスケジュールで、また大きな変更の後に実施します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec11-bp04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC11-BP04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ソフトウェア開発ライフサイクルの一部として、定期的なスケジュールで、また大きな変更の後にペネトレーションテストを実施している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ソフトウェアのリリース前に検出結果に対処している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>検出結果を分析して自動化で捉えられたはずの問題を特定し、それを自動テストにフィードバックしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ペネトレーションテストのプロセスに、ビルダーへのガイダンスを改善しソフトウェアの品質を高めるフィードバックループがある。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>テスターが既知の、または広く見られるセキュリティの問題だけをチェックする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アプリケーションが依存するサードパーティのツールとライブラリをテストから除外する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>パッケージの脆弱性はカバーしても、アプリケーションのビジネスロジックを試さない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リリース前に、ソフトウェアのセキュリティ特性への確信が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>テスターが推奨されるアプリケーションのパターンを特定し、ソフトウェア全体の品質が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>フィードバックループにより、自動化や訓練でサイクルのより早い段階で捉えられる箇所が分かる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>構造化されたスコープ設定のプロセスを定義する</li><li>ライフサイクルのどの時点でテストするかを選ぶ</li><li>ビルダーが検出結果を受け止められるよう準備する</li><li>繰り返し可能なテストを自動化する</li><li>検出結果を分析しループを閉じる</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Continuum penetration tests</span><span class="keyword-tag">AWS Continuum</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/penetration-testing/" target="_blank" rel="noopener">AWS penetration testing policy</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/architecture/accelerate-deployments-on-aws-with-effective-governance/" target="_blank" rel="noopener">Accelerate deployments on AWS with effective governance</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/architecture/modernize-your-penetration-testing-architecture-on-aws-fargate/" target="_blank" rel="noopener">Modernize your penetration testing architecture on AWS Fargate</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/partner-solutions/" target="_blank" rel="noopener">AWS Security Competency Partners</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/aws-security-agent-on-demand-penetration-testing-now-generally-available/" target="_blank" rel="noopener">AWS Security Agent (now AWS Continuum) on-demand penetration testing now generally available</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentsec09.html" target="_blank" rel="noopener">AWS Well-Architected Agentic AI Lens: Agent vulnerability scanning and penetration testing</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/aws-samples/aws-codepipeline-codebuild-with-postman" target="_blank" rel="noopener">Automate API testing with AWS CodePipeline</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/awslabs/automated-security-helper" target="_blank" rel="noopener">Automated Security Helper</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="SEC11-BP03.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>SEC11-BP03 開発とリリースのライフサイクル全体でテストを自動化する</span></a>
+            <a class="up" href="SEC11.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC11 一覧へ</span></a>
+            <a class="next" href="SEC11-BP05.html"><span><small>次へ</small>SEC11-BP05 コードレビューを実施する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

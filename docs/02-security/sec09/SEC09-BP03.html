@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ネットワーク通信の認証とは、認証をサポートするプロトコルを使い、データを交換する前に各当事者が相手のアイデンティティを検証することです。不正なネットワークアクセスを得た攻撃者は横方向に移動し、内部からに見えるリクエストを送れるため、ネットワーク上の位置だけではアイデンティティの十分な証拠になりません。外部ユーザーからのトラフィックだけでなく、内部のサービス間トラフィックにも適用します。">
+    <title>SEC09-BP03 ネットワーク通信を認証する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC09.html">SEC09 転送中のデータの保護</a></li><li aria-current="page">SEC09-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-handshake header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC09-BP03</span></div>
+        <h1>ネットワーク通信を認証する</h1>
+        <p class="title-en">Authenticate network communications</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ネットワーク通信の認証とは、認証をサポートするプロトコルを使い、データを交換する前に各当事者が相手のアイデンティティを検証することです。不正なネットワークアクセスを得た攻撃者は横方向に移動し、内部からに見えるリクエストを送れるため、ネットワーク上の位置だけではアイデンティティの十分な証拠になりません。外部ユーザーからのトラフィックだけでなく、内部のサービス間トラフィックにも適用します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC09-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-low">
+                        <div class="risk-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 低</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">低 (Low)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードを構成するサービス間のトラフィックフローを文書化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>技術的に可能な限り、サービス間の通信が認証され暗号化されたプロトコルを使っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各サービスがネットワーク上の位置を信頼せず、通信するサービスのアイデンティティを検証する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>認証の判断が認可と監視に連携し、リクエストを検証済みのアイデンティティに帰属させられる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロード内のトラフィックフローが暗号化も認証もされずに流れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>同じ認証情報を複数のユーザーやエンティティで使い回す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ネットワーク制御を唯一のアクセス制御の仕組みにする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>業界標準のプロトコルを使わず独自の認証の仕組みを構築する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>サービスコンポーネント間のトラフィックフローが過度に寛容である。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>1つのコンポーネントへの不正アクセスが、ワークロード全体に広がらず封じ込められる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>認証されたエンティティだけが実行できるため、アクションの確実性が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>通信インターフェイスが定義・適用されるため、サービスがより明確に疎結合になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>既知のアイデンティティへのリクエストの帰属により、監視・ログ・インシデント対応が改善する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ネットワーク制御と認証・認可の組み合わせが多層防御を実現する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ワークロードのトラフィックフローを定義し文書化する</li><li>ネットワーク制御を1つの層として確立する</li><li>サービス間に認証と認可を実装する</li><li>不正アクセスを監視する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Signature Version 4 (SigV4)</span><span class="keyword-tag">Amazon VPC Lattice</span><span class="keyword-tag">Amazon API Gateway</span><span class="keyword-tag">AWS Private CA</span><span class="keyword-tag">AWS PrivateLink</span><span class="keyword-tag">AWS IoT Core</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/iot/latest/developerguide/authorizing-direct-aws.html" target="_blank" rel="noopener">Authorizing direct calls to AWS services using AWS IoT Core credential provider</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/zero-trust/" target="_blank" rel="noopener">Zero Trust on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/building-zero-trust-access-across-multi-account-aws-environments/" target="_blank" rel="noopener">Building zero trust access across multi-account AWS environments</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=40QfxdvDGsw" target="_blank" rel="noopener">AWS re:Invent 2025 - Advanced VPC design and new capabilities (NET340)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=v8HXlRAHJUE" target="_blank" rel="noopener">Authenticating clients with mutual TLS on Application Load Balancer (ALB)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=AMSkou99Fus" target="_blank" rel="noopener">AWS re:Inforce 2025 - Integrate Zero Trust into your cloud network (NIS304)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/video/watch/c224bdfd09a/" target="_blank" rel="noopener">Zero Trust with AWS Application Networking</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.us-east-1.prod.workshops.aws/workshops/9e543f60-e409-43d4-b37f-78ff3e1a07f5/en-US" target="_blank" rel="noopener">Amazon VPC Lattice Workshop</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="SEC09-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>SEC09-BP02 転送中の暗号化を適用する</span></a>
+            <a class="up" href="SEC09.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC09 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

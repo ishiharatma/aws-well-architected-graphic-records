@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="長期の認証情報は誰かが削除するまで残るため、誤って開示されると権限のない者に持続的なアクセスを与えます。一時的な認証情報は自動で期限切れになり、露出した認証情報が使える期間を縮めます。ワークロードが対応している限り人と機械の両方のアクセスに短期の認証情報を使い、長期の認証情報は避けられないわずかなケースに限定します。">
+    <title>SEC02-BP02 一時的な認証情報を使用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC02.html">SEC02 アイデンティティ管理</a></li><li aria-current="page">SEC02-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-clock header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC02-BP02</span></div>
+        <h1>一時的な認証情報を使用する</h1>
+        <p class="title-en">Use temporary credentials</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 長期の認証情報は誰かが削除するまで残るため、誤って開示されると権限のない者に持続的なアクセスを与えます。一時的な認証情報は自動で期限切れになり、露出した認証情報が使える期間を縮めます。ワークロードが対応している限り人と機械の両方のアクセスに短期の認証情報を使い、長期の認証情報は避けられないわずかなケースに限定します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec02-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC02-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>人間のユーザーは長期のアクセスキーを持たず、フェデレーションで認証して一時的な認証情報を受け取っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>機械のアイデンティティは埋め込まれた静的キーではなく、割り当てられたロールから短期の認証情報を取得している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>残る長期の認証情報を棚卸しし、範囲を厳しく絞り、監視し、定義したスケジュールでローテーションしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コードベース・モバイルアプリ・リポジトリに長期のアクセスキーが埋め込まれていない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>開発者がフェデレーションで一時的な認証情報を要求せず、IAMユーザーの長期アクセスキーを使う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>開発者がソースコードに長期アクセスキーを埋め込み、パブリックリポジトリにプッシュする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>開発者がアプリストアで配布するモバイルアプリに長期アクセスキーを埋め込む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ユーザーが長期アクセスキーを互いに共有する、または保持したまま組織を去る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>一時的な認証情報で済む場合でも、機械のアイデンティティに長期アクセスキーを使う。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動の期限切れにより、誤って開示された認証情報が使える期間が限定される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>フェデレーションとロールにより、静的キーの配布とローテーションの運用負担がなくなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>長期のシークレットが減り、コード・デバイス・リポジトリ全体の攻撃対象領域が小さくなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>範囲を絞り監視された例外により、残る長期の認証情報が監査可能で封じ込め可能になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>人間のユーザーを中央のアイデンティティプロバイダーにフェデレーションする</li><li>サードパーティにロールでアクセスを付与する</li><li>外部のアプリケーションユーザーに一時的な認証情報を発行する</li><li>機械のアイデンティティにロールを割り当てる</li><li>長期のまま残す必要がある認証情報を封じ込める</li><li>残るシークレットを一元的に保存しローテーションする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon Cognito identity pools</span><span class="keyword-tag">AWS IoT Core credential provider</span><span class="keyword-tag">AWS Secrets Manager</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html" target="_blank" rel="noopener">Temporary security credentials in IAM</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/security-creds.html" target="_blank" rel="noopener">AWS security credentials</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html" target="_blank" rel="noopener">Security best practices in IAM</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html" target="_blank" rel="noopener">IAM identity providers and federation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html" target="_blank" rel="noopener">The AWS account root user</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/partner-solutions/" target="_blank" rel="noopener">Security partner solutions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/access-aws-using-a-google-cloud-platform-native-workload-identity/" target="_blank" rel="noopener">Access AWS using a Google Cloud Platform native workload identity</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-access-aws-resources-from-microsoft-entra-id-tenants-using-aws-security-token-service/" target="_blank" rel="noopener">How to access AWS resources from Microsoft Entra ID tenants using AWS STS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://studio.us-east-1.prod.workshops.aws/workshops/public/18b3622c-5d4c-45c9-9834-6a7091109072" target="_blank" rel="noopener">IAM Core Workshop (Formerly: IAM Immersion Day)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/iam/identity-center/" target="_blank" rel="noopener">IAM Identity Center</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="SEC02-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>SEC02-BP01 プリンシパルとアイデンティティのユースケースを特定する</span></a>
+            <a class="up" href="SEC02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC02 一覧へ</span></a>
+            <a class="next" href="SEC02-BP03.html"><span><small>次へ</small>SEC02-BP03 シークレットを安全に保存し使用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

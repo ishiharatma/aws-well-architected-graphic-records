@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="強力な予防的・発見的制御があっても、インシデントは起こります。インシデント対応とは、混乱を最小限に抑えながらセキュリティイベントを予測し、対応し、復旧する組織の能力です。その土台は、イベントのはるか前に行う準備、つまり誰が対応し、どう連携し、どの手順に従うかを把握しておくことです。">
+    <title>SEC10 インシデント対応 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC10 インシデント対応</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-kit-medical header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC10</span></div>
+        <h1>インシデント対応</h1>
+        <p class="title-en">Incident response</p>
+        <div class="header-description"><p>強力な予防的・発見的制御があっても、インシデントは起こります。インシデント対応とは、混乱を最小限に抑えながらセキュリティイベントを予測し、対応し、復旧する組織の能力です。その土台は、イベントのはるか前に行う準備、つまり誰が対応し、どう連携し、どの手順に従うかを把握しておくことです。</p><p>クラウドでうまく対応するには、通常のアイデンティティ経路が使えないときの緊急アクセス、一元化されたセキュリティツール、フォレンジック環境など組織が基盤として提供する能力と、それらを迅速で一貫した対応に変える計画・プレイブック・訓練の組み合わせが必要です。この能力はワークロードチームが所有する対応のプラクティスに焦点を当て、基盤となる能力はWell-Architected Foundations（クラウド基盤）で確立します。</p><p>この能力は、対応者の特定、インシデント管理計画とプレイブックの策定とテスト、シミュレーションの実施、インシデントからの学習を扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec10.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC10)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インシデントに対応する人が、定義された役割・最新の連絡先・行動するための訓練とともに事前に把握されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>テスト済みの管理計画とシナリオ別のプレイブックに従って対応するため、行動が一貫し、プレッシャー下の即興に依存しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>対応者は、イベント中に組み立てるのではなく、組織が基盤として確立した緊急アクセス・セキュリティツール・フォレンジックの能力を活用する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>シミュレーションで計画・プレイブック・アクセス・ツールを定期的に訓練し、実際のインシデントより先にギャップを表面化させる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのインシデントとシミュレーションが、計画・プレイブック・制御の改善にフィードバックされる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>対応者とその連絡先が事前に特定されていないため、対応が誰に連絡するかの捜索から始まる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>計画とプレイブックが書面上にあってもテストされず、実際のイベント中に壊れた手順が表面化する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>検出ツールが検出結果を生成しても、どのプレイブックも対応方法を示さず、アラートが対処されずに無視される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>シミュレーションを一度も実施せず、対応の最初の本番テストが実際のインシデントになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデント対応をワークロードの後回しとして扱い、依存する緊急アクセス・ツール・フォレンジックの基盤とつながらない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデントをレビューなしに閉じ、同じ弱点が別のインシデントを生み、対応が改善しない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC10-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-address-book lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC10-BP01</div><h3>主要な人員と外部リソースを特定する</h3></div>
+                </div>
+                <p class="lc-en">Identify key personnel and external resources</p>
+                <p class="lc-desc">インシデントが起きる前に、セキュリティイベント中に調査・連絡・意思決定を行う内部の対応者・外部パートナー・法務の連絡先を特定します。イベント発生時にすぐ適切な人に連絡できるよう、リストを最新に保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC10-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC10-BP02</div><h3>インシデント管理計画を策定する</h3></div>
+                </div>
+                <p class="lc-en">Develop incident management plans</p>
+                <p class="lc-desc">インシデント管理計画は、セキュリティイベント発生時にチームが行動する既知の方法を提供します。役割・コミュニケーション経路・重大度レベル・対応のフェーズを定義し、判断を事前に済ませておきます。ワークロードに合い、組織全体の対応プログラムとつながる計画を作ります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC10-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book-medical lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC10-BP03</div><h3>セキュリティインシデント対応のプレイブックを作成しテストする</h3></div>
+                </div>
+                <p class="lc-en">Develop and test security incident response playbooks</p>
+                <p class="lc-desc">プレイブックは、対応者にシナリオを調査し封じ込めるための技術的な手順を提供します。誰が対応しどう連絡するかは、別の管理計画が定義します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC10-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-dice lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC10-BP04</div><h3>シミュレーションを実施する</h3></div>
+                </div>
+                <p class="lc-en">Run simulations</p>
+                <p class="lc-desc">シミュレーション（ゲームデーとも呼ばれます）は、チームに現実的なセキュリティシナリオを体験させ、実際のインシデントの前に役割・ツール・コミュニケーションを練習させます。定期的な演習により、リスクの低いうちに計画とプレイブックのギャップが明らかになります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC10-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-graduation-cap lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC10-BP05</div><h3>インシデントから学ぶフレームワークを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish a framework for learning from incidents</p>
+                <p class="lc-desc">構造化されたレビューで、インシデントの発生を許したツールとプロセスのギャップを埋めます。システムの修正に焦点を当て、レビューは非難のないものにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="保管中のデータとは、ブロックストレージ・オブジェクトストア・データベース・アーカイブ・エッジのデバイスなど、永続ストレージに保持されるすべてのデータです。その保護は、キーなしではデータを読めなくする暗号化と、そもそも誰が到達できるかを決めるアクセス制御を組み合わせます。両者により、ストレージ層自体が露出したときの不正アクセスと開示のリスクを減らします。">
+    <title>SEC08 保管中のデータの保護 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC08 保管中のデータの保護</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-database header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC08</span></div>
+        <h1>保管中のデータの保護</h1>
+        <p class="title-en">Protecting data at rest</p>
+        <div class="header-description"><p>保管中のデータとは、ブロックストレージ・オブジェクトストア・データベース・アーカイブ・エッジのデバイスなど、永続ストレージに保持されるすべてのデータです。その保護は、キーなしではデータを読めなくする暗号化と、そもそも誰が到達できるかを決めるアクセス制御を組み合わせます。両者により、ストレージ層自体が露出したときの不正アクセスと開示のリスクを減らします。</p><p>暗号化だけが手法ではありません。トークン化は機密値を元の値と数学的な関係のないプレースホルダーに置き換え、それを扱うシステムのコンプライアンスの範囲を狭められます。データマスキングは口座番号の下数桁だけを表示するなど、値の一部を伏せつつ利用可能に保ちます。これらはデータの機密度と義務に合わせて組み合わせたり単独で使ったりできます。</p><p>暗号化はキーが守られている程度にしかデータを守らないため、ライフサイクル全体でのキー管理がこの能力の中心です。ライフサイクルは生成・保存・アクセス・ローテーション・監視をカバーします。キーの使われ方を監査することでアクセス制御が機能していることを確認し、異常な振る舞いを表面化させます。保護をデフォルトの状態にすることで、誰かがオンにし忘れることに依存しなくなります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec08.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC08)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>保管中のデータがあらゆるストレージ媒体でデフォルトで暗号化され、基盤のストレージが露出しても読めない状態に保たれる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>暗号化キーを、最小権限のアクセス・自動ローテーション・監視された使用でライフサイクル全体にわたって管理し、どの運用者もキーマテリアルを平文で読めない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>キーをデータ分類レベルに対応付け、1つのキーの露出や過剰共有が資産全体ではなくそのレベルのデータにしか影響しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データとそれを復号するキーへのアクセスが最小権限に従い、機密性の高い分類を分離し、公開の露出をデフォルトでブロックしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>保護の制御をコードとして定義し、デプロイ前に検証し、ずれを監視して自動修復している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>元の環境の外に保存したイミュータブルなバックアップにより、運用上の障害やランサムウェアなどのセキュリティイベントから復旧できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>デフォルトで暗号化する設定なしにストレージを作成し、機密データが暗号化されずに保存され、露出で判明するまでそのままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>1つのキーがすべての分類のデータを保護し、1つのキーの過剰共有や露出が一部ではなく資産全体に影響する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>人間の運用者がキーマテリアルに平文でアクセスでき、暗号化が約束する機密性がすべての管理者への信頼に依存する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>キー操作を監査ログや監視なしに実行し、不正に制御されたプリンシパルがデータを復号してもアクセスパターンの変化が見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>制御を一度手作業で設定したきりで再確認せず、ストレージの拡大と変化に伴いコンプライアンスからずれていく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>バックアップをハードウェア障害だけを想定して設計し、ランサムウェアや不正な削除の際に復旧できるイミュータブルなコピーがない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC08-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-key lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC08-BP01</div><h3>安全なキー管理を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement secure key management</p>
+                <p class="lc-desc">安全なキー管理は、キーマテリアルのライフサイクル全体での生成・保存・アクセス制御・ローテーション・監視の方法をカバーします。キーをワークロードで最も機密性の高い資産として扱います。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC08-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-lock lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC08-BP02</div><h3>保管中の暗号化を適用する</h3></div>
+                </div>
+                <p class="lc-en">Enforce encryption at rest</p>
+                <p class="lc-desc">保管中のデータを暗号化すると、ストレージ層が露出しても機密性が保たれます。ストレージは作成も設定ミスも容易なため、新しいリソースでは暗号化をデフォルトにし、暗号化されていないデータの棚卸しを保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC08-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC08-BP03</div><h3>保管中のデータの保護を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate data at rest protection</p>
+                <p class="lc-desc">手作業のデータ保護の制御は、ストレージの拡大と変化に伴いコンプライアンスからずれていきます。自動化はそれらの制御を継続的に適用し、デプロイ前に設定ミスを捉え、実行時にずれを修復します。また、運用上の障害やセキュリティイベントを通じてデータを守るバックアップと検出のカバレッジも作ります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC08-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC08-BP04</div><h3>アクセス制御を適用する</h3></div>
+                </div>
+                <p class="lc-en">Enforce access control</p>
+                <p class="lc-desc">暗号化は保管中のデータを守り、アクセス制御は誰がそのデータに到達できるかを決めます。最小権限を適用し、機密度でデータを分離し、パブリックアクセスをブロックし、以前のバージョンを保持して、不正アクセスと偶発的・不正な変更による損害を限定します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

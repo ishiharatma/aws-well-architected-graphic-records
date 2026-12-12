@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="検出とは、ワークロード全体で起きていることを把握し、何か問題が起きたときにそれを理解する能力です。活動を記録するイベントを取得することと、問題が拡大する前にそれらのイベントをチームが行動できるシグナルに変えることという、つながった2つの習慣に基づきます。">
+    <title>SEC04 検出 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC04 検出</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-magnifying-glass header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC04</span></div>
+        <h1>検出</h1>
+        <p class="title-en">Detection</p>
+        <div class="header-description"><p>検出とは、ワークロード全体で起きていることを把握し、何か問題が起きたときにそれを理解する能力です。活動を記録するイベントを取得することと、問題が拡大する前にそれらのイベントをチームが行動できるシグナルに変えることという、つながった2つの習慣に基づきます。</p><p>まず証拠です。コントロールプレーンの呼び出しやネットワークフローから、アプリケーションの認証・認可イベントまで、ワークロードのすべての層がセキュリティに関わる活動を生み出します。その活動を一貫して取得し、信頼性を保てる場所に保存し、調査できる期間保持することが、検出とその後のインシデント対応を可能にします。カバレッジの穴は調査の穴になります。</p><p>生のイベントだけでは、チームがいつ行動すべきかは分かりません。既知のベースラインに対して測るメトリクス、適切な対応者に届くアラーム、ワークロードごとに調整されたダッシュボードが、保存されたデータを早期警告に変えます。インシデント対応プロセス自体は後続の能力が扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">2</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インフラとアプリケーションの層にわたり、すべてのワークロードコンポーネントからセキュリティに関わるイベントを一貫したクエリ可能な形式で取得している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ログを一元化し、定義したポリシーで保持し、証拠の信頼性と改ざん耐性を保つアクセス制御で保護している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>認証情報や個人情報などの機密データを、ログストレージに届く前にマスクまたは削除している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>意味のあるメトリクスを確立したベースラインに対して測定し、異常な挙動が通常の活動から際立つ。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アラームが行動できる対応者にルーティングされ、ダッシュボードが各チームがプレッシャーのもとですばやく読むべきシグナルを示している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>調査者が、実際のインシデント対応を支えられる速さでソースをまたいでイベントを照会し相関させられる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>一部のコンポーネントでログを有効にし他を省くため、調査で詳細が必要な場所ほど死角になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ログが断片的な形式と場所にあり、コンポーネント間のイベントの相関が遅いか不可能になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ログストアにアクセス制御がない、または監視対象と同じアカウントにあり、不正に制御されたワークロードが自らの監査証跡を読んだり消したりできる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>認証情報や個人データなどの機密値がマスクされずにログに入り、ストアを読めるすべての人に露出が広がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ベースラインなしにアラームのしきい値を設定し、アラートが対応者をノイズで溢れさせるか、実際のイベントで鳴らない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ダッシュボードを作っても行動に移さず、メトリクスが明らかにした問題に誰も対応しない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC04-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-lines lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC04-BP01</div><h3>サービスとアプリケーションのログを設定する</h3></div>
+                </div>
+                <p class="lc-en">Configure service and application logging</p>
+                <p class="lc-desc">ワークロードのすべてのコンポーネントから、アクセスログ・ネットワークフローの記録・構成変更のイベントを取得します。この証拠は、脅威の検出とインシデントの再構成に役立ちます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC04-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC04-BP02</div><h3>メトリクス・アラーム・ダッシュボードを準備する</h3></div>
+                </div>
+                <p class="lc-en">Prepare metrics, alarms, and dashboards</p>
+                <p class="lc-desc">メトリクス・アラーム・ダッシュボードは、セキュリティのデータをチームが行動できるシグナルに変えます。適切な測定値を追跡し分かりやすく示すことで、早期の警告サインを見つけ、インシデントが拡大する前に対応し、セキュリティ態勢が時間とともに改善しているかを示せます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

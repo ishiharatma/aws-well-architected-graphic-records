@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="転送中の暗号化は、システム間や制御していないネットワークを移動するデータを保護します。適用するとは、機密トラフィックに安全なプロトコルを必須にし、弱いものや古いものを拒否し、両方のエンドポイントが強力なパラメータでネゴシエーションすることを確認することです。何をもって強力とするかは、組織のポリシー・規制上の義務・標準が定めます。">
+    <title>SEC09-BP02 転送中の暗号化を適用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC09.html">SEC09 転送中のデータの保護</a></li><li aria-current="page">SEC09-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-lock header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC09-BP02</span></div>
+        <h1>転送中の暗号化を適用する</h1>
+        <p class="title-en">Enforce encryption in transit</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 転送中の暗号化は、システム間や制御していないネットワークを移動するデータを保護します。適用するとは、機密トラフィックに安全なプロトコルを必須にし、弱いものや古いものを拒否し、両方のエンドポイントが強力なパラメータでネゴシエーションすることを確認することです。何をもって強力とするかは、組織のポリシー・規制上の義務・標準が定めます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec09-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC09-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースとインターネットの間のトラフィックを暗号化し、転送中のデータへの不正アクセスを防いでいる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セキュリティ要件に従って環境内の内部トラフィックを暗号化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>TLS接続が最新のプロトコルバージョンと、Perfect Forward Secrecy（PFS）を提供する暗号スイートを使い、後に鍵が露出しても記録されたトラフィックが保護される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスが非推奨のプロトコルと弱い暗号スイートを拒否する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>非推奨のSSL・TLSのバージョンや暗号スイートの要素を使う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>公開リソースが暗号化されていないHTTPトラフィックを受け入れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>X.509証明書が監視や置き換えなしに期限切れになる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>サービスがTLSに自己署名のX.509証明書を使う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>PFSのない暗号スイートが使われ続ける。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>暗号スイートを一度設定したきりで、最新の標準に照らして見直さない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>送信中のデータの機密性と完全性が保たれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>盗聴や経路上の攻撃が防がれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>データ保護の規制への準拠が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>PFSにより、後に鍵が露出しても過去の通信の機密性が保たれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>暗号化の要件を定義する</li><li>インターネットに公開するサービスに暗号化を適用する</li><li>Amazon S3へのアクセスにTLSを適用する</li><li>要件に合わせて内部トラフィックを暗号化する</li><li>データベース接続にTLSを必須にする</li><li>ネットワークから出るトラフィックを保護する</li><li>証明書を自動でプロビジョニングし更新する</li><li>プロトコルと暗号スイートを定期的に見直す</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS requires TLS 1.2 or later</span><span class="keyword-tag">Amazon S3 bucket policy</span><span class="keyword-tag">Amazon CloudFront</span><span class="keyword-tag">Amazon RDS</span><span class="keyword-tag">Amazon Aurora</span><span class="keyword-tag">Amazon Redshift</span><span class="keyword-tag">AWS Certificate Manager</span><span class="keyword-tag">AWS Private Certificate Authority</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/" target="_blank" rel="noopener">Migration to post-quantum cryptography</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/" target="_blank" rel="noopener">AWS support for post-quantum confidentiality</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-https.html" target="_blank" rel="noopener">Using HTTPS with CloudFront</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/create-https-listener.html" target="_blank" rel="noopener">Create an HTTPS listener for your Application Load Balancer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpn-connections.html" target="_blank" rel="noopener">Connect your VPC to remote networks using AWS Virtual Private Network</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html" target="_blank" rel="noopener">Using SSL/TLS to encrypt a connection to a DB instance</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/connecting-ssl-support.html" target="_blank" rel="noopener">Configuring security options for connections</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/linux/al2023/ug/SSL-on-amazon-linux-2023.html" target="_blank" rel="noopener">Configure SSL/TLS on Amazon Linux 2023</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="SEC09-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>SEC09-BP01 安全なキーと証明書の管理を実装する</span></a>
+            <a class="up" href="SEC09.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC09 一覧へ</span></a>
+            <a class="next" href="SEC09-BP03.html"><span><small>次へ</small>SEC09-BP03 ネットワーク通信を認証する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

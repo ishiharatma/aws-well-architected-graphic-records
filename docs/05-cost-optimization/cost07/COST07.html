@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="適切な料金モデルにより、ワークロードは使用パターンが許す最低の料金で技術要件を満たせます。クラウドプロバイダーは、同じ容量でもワークロードのコミットの仕方、実行場所、依存するサードパーティ製品の条件によって異なる料金を課します。要件は時間とともに変わるため、ワークロードの進化に合わせて料金の選択を見直します。この能力は、各コンポーネントの振る舞いに合った料金モデルの選択、地理的な価格差とレイテンシーやコンプライアンスの比較衡量、価値に応じてコストが増えるサードパーティ契約の選択を扱います。">
+    <title>COST07 最適な料金モデルを選択する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST07 最適な料金モデルを選択する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-tag header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST07</span></div>
+        <h1>最適な料金モデルを選択する</h1>
+        <p class="title-en">Select the best pricing model</p>
+        <div class="header-description"><p>適切な料金モデルにより、ワークロードは使用パターンが許す最低の料金で技術要件を満たせます。クラウドプロバイダーは、同じ容量でもワークロードのコミットの仕方、実行場所、依存するサードパーティ製品の条件によって異なる料金を課します。要件は時間とともに変わるため、ワークロードの進化に合わせて料金の選択を見直します。この能力は、各コンポーネントの振る舞いに合った料金モデルの選択、地理的な価格差とレイテンシーやコンプライアンスの比較衡量、価値に応じてコストが増えるサードパーティ契約の選択を扱います。</p><p>安定した長時間稼働のコンポーネントはコミットメントベースの割引の恩恵を受け、短命または弾力的なコンポーネントは使用量ベースや中断可能なモデルの方が安くなります。実際の動作を測定してコンポーネントとモデルを対応させ、需要の変化に合わせて見直します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロード全体に単一のモデルを適用せず、各コンポーネントが安定・変動・中断可能という使用パターンに合った料金モデルで動いている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予測可能な長時間稼働の使用量を、実際の利用率の下限に合わせたコミットメント割引でカバーし、中断可能な作業は割引された余剰容量で動かしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コミットメントと料金の選択を定期的に見直し、使用パターンやビジネス要件の変化に応じて調整している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レイテンシー・データレジデンシー・データ主権・規制の要件を満たす範囲で最も低コストの場所でワークロードを動かし、リソース価格とあわせてデータ転送コストも比較している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サードパーティ製品とライセンスのコストが提供価値に比例し、重複するツールを統合して同じ機能に二重に支払わない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>安定した予測可能なワークロードをすべてオンデマンド料金で動かし、大きなコミットメント割引の対象となる使用量に最高価格を支払う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コミットメントを安定した下限ではなくピーク使用量に合わせ、需要がコミット水準を下回るたびに未使用分を支払う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コミットメントを一度購入したきりで見直さず、ワークロードの拡大・縮小・形の変化に伴い料金の組み合わせがずれていく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>割引された余剰容量の候補として誰も特定していないため、耐障害性があり中断可能な作業を正規料金の容量で動かす。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コストを比較せず1つのリージョンを既定にする、または安いリージョンを選んでも生じるデータ転送が節約を密かに打ち消す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サードパーティ契約が提供価値ではなく総支出やリソースサイズに連動し、製品が関与しないサービスの採用に伴い、コストが便益を上回っていく。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST07-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass-chart lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST07-BP01</div><h3>料金モデルの分析を行う</h3></div>
+                </div>
+                <p class="lc-en">Perform pricing model analysis</p>
+                <p class="lc-desc">ワークロードのコンポーネントは、稼働時間、使用量の予測可能性、中断を許容するかどうかが異なります。各コンポーネントを使用パターンに合った料金モデルに対応させ、需要の変化に合わせて見直します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST07-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-earth-asia lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST07-BP02</div><h3>コストに基づいてリージョンを選択する</h3></div>
+                </div>
+                <p class="lc-en">Choose Regions based on cost</p>
+                <p class="lc-desc">リソースの価格はリージョンによって異なります。レイテンシー・データレジデンシー・データ主権・規制の規則が許す範囲で、低コストのリージョンにワークロードを配置すると支出を減らせます。ただし、データ転送コストやサービスの提供状況が価格差を上回ることがあります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST07-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-handshake lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST07-BP03</div><h3>費用対効果の高い条件のサードパーティ契約を選ぶ</h3></div>
+                </div>
+                <p class="lc-en">Select third-party agreements with cost-efficient terms</p>
+                <p class="lc-desc">コストが提供する便益に応じて増える契約を選び、使用量が増えてもコストが正当化され続けるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

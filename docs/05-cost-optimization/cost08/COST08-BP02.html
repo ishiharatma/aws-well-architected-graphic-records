@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="需要が一定の速度で来ることはまれです。すべてのピークに合わせて容量をプロビジョニングすると、その容量はピーク間でアイドルになり、平均需要が低くてもピーク分を支払います。バッファリングとスロットリングは受信速度を平準化し、ワークロードを平均需要に近い容量で動かします。バッファリングは後で処理するためにリクエストを蓄え、スロットリングはクライアントに速度を落として再試行するよう求めます。">
+    <title>COST08-BP02 バッファまたはスロットルを実装して需要を管理する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST08.html">COST08 需要と供給のリソースを管理する</a></li><li aria-current="page">COST08-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-hourglass-half header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST08-BP02</span></div>
+        <h1>バッファまたはスロットルを実装して需要を管理する</h1>
+        <p class="title-en">Implement a buffer or throttle to manage demand</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 需要が一定の速度で来ることはまれです。すべてのピークに合わせて容量をプロビジョニングすると、その容量はピーク間でアイドルになり、平均需要が低くてもピーク分を支払います。バッファリングとスロットリングは受信速度を平準化し、ワークロードを平均需要に近い容量で動かします。バッファリングは後で処理するためにリクエストを蓄え、スロットリングはクライアントに速度を落として再試行するよう求めます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost08-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST08-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードがピーク需要よりも平均需要に近いサイズの容量で動いている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>受信リクエストの速度を平準化し、短い急増が追加のプロビジョニングを強いない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>再試行できるクライアントはスロットリングし、再試行できないクライアントはバッファを通じて処理している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>バッファリングとスロットリングのポリシーが、1つのルールを全体に適用せず、ワークロードとクライアントの優先度の違いを考慮している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>バッファやスロットルで需要曲線を平準化せず、ピーク需要向けにプロビジョニングする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードとクライアントの優先度の違いを無視し、全リクエストに一律のスロットリングやバッファリングを適用する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>重複メッセージを処理できるようコンシューマーを設計せずにバッファを追加し、処理を破損させる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>総需要・変化の速さ・必要な応答時間を測定せずにスロットルやバッファのサイズを決める。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リソースを削除した直後に再作成するサイクルを繰り返し、API呼び出しと監視データを増やす。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>容量がピークではなく平均需要に追随するため、リソースの使用がより効率的になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>平準化により急増時の障害原因となる過負荷を防ぎ、システムの信頼性が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>一時的なピークのたびにスケールアップしないため、コストが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>大きなインフラの変更なしに需要の増加を吸収できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>応答時間が一貫し、クライアントの体験が向上する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>クライアントの再試行能力と需要を分析する</li><li>再試行できるクライアントにスロットリングを実装する</li><li>再試行できないクライアントにバッファリングを実装する</li><li>再作成のサイクルにクールダウンを加える</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon API Gateway</span><span class="keyword-tag">Amazon Simple Queue Service (Amazon SQS)</span><span class="keyword-tag">Amazon Kinesis</span><span class="keyword-tag">Amazon SQS message timer</span><span class="keyword-tag">Amazon EventBridge Scheduler</span><span class="keyword-tag">Amazon SQS</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html" target="_blank" rel="noopener">Getting started with Amazon SQS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/instance-scheduler-on-aws/" target="_blank" rel="noopener">AWS Instance Scheduler</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/managing-monitoring-api-throttling-in-workloads/" target="_blank" rel="noopener">Managing and monitoring API throttling in your workloads</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/architecture/throttling-a-tiered-multi-tenant-rest-api-at-scale-using-api-gateway-part-1/" target="_blank" rel="noopener">Throttling a tiered, multi-tenant REST API at scale using API Gateway</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/apn/enabling-tiering-and-throttling-in-a-multi-tenant-amazon-eks-saas-solution-using-amazon-api-gateway/" target="_blank" rel="noopener">Enabling tiering and throttling in a multi-tenant Amazon EKS SaaS solution using Amazon API Gateway</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/architecture/application-integration-using-queues-and-messages/" target="_blank" rel="noopener">Application integration using queues and messages</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/autoscaling/" target="_blank" rel="noopener">AWS Auto Scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/api-gateway/" target="_blank" rel="noopener">Amazon API Gateway</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/sqs/" target="_blank" rel="noopener">Amazon Simple Queue Service</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/kinesis/" target="_blank" rel="noopener">Amazon Kinesis</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="COST08-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>COST08-BP01 ワークロードの需要を分析する</span></a>
+            <a class="up" href="COST08.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST08 一覧へ</span></a>
+            <a class="next" href="COST08-BP03.html"><span><small>次へ</small>COST08-BP03 リソースを動的にデプロイする</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

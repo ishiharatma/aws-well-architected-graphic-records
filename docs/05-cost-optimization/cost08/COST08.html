@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドの支出はプロビジョニングした容量に従うため、プロビジョニングした容量と消費した容量の差はすべて無駄です。供給を需要に合わせることでその差を縮め、需要が増えれば性能を保ち、減れば容量を解放して、ピーク向けの容量に24時間支払う必要がなくなります。この能力は、ビジネスサイクル全体での需要の振る舞いの把握から始まる、リソースを実際のニーズに合わせるプラクティスを扱います。">
+    <title>COST08 需要と供給のリソースを管理する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST08 需要と供給のリソースを管理する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-scale-unbalanced header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST08</span></div>
+        <h1>需要と供給のリソースを管理する</h1>
+        <p class="title-en">Manage demand and supply resources</p>
+        <div class="header-description"><p>クラウドの支出はプロビジョニングした容量に従うため、プロビジョニングした容量と消費した容量の差はすべて無駄です。供給を需要に合わせることでその差を縮め、需要が増えれば性能を保ち、減れば容量を解放して、ピーク向けの容量に24時間支払う必要がなくなります。この能力は、ビジネスサイクル全体での需要の振る舞いの把握から始まる、リソースを実際のニーズに合わせるプラクティスを扱います。</p><p>需要が一定の速度で来ることはまれで、適切な対応はその形によって異なります。予測可能な時間ベースのパターンと、鋭く変動する急増では異なるアプローチが必要です。バッファリングやスロットリングで入口の需要を平準化できれば、容量はピークではなく平均需要に追随できます。できない場合は、プロビジョニングを需要に合わせて自動調整する必要があります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost08.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST08)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>季節的・周期的なピークを含むビジネスサイクル全体で需要を把握し、需要の変動が最も大きい高価値のワークロードに分析の労力を集中している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>必要な応答時間に対する測定済みの需要からプロビジョニングを判断し、恒常的な過剰プロビジョニングなしに性能目標を満たしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>バッファリングやスロットリングで受信リクエストの速度を平準化し、短い急増をピークではなく平均に近い容量で処理している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>容量が自動的に需要に合わせて調整され、予測可能なパターンにはスケジュールや予測によるプロビジョニング、変動する需要にはリアクティブなスケーリングで対応している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>需要が収まるとアイドル容量を解放し、非本番環境を使用時間外にフル容量で動かしていない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ピーク需要向けに容量をプロビジョニングして常時動かし、ピーク間はほとんどアイドルなのにコストはピークを反映する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>季節的なピークを捉えるには短すぎる期間で需要をサンプリングし、予測可能な急増を見逃してチームが恒常的な余裕で補う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>安定した低コストのワークロードを深く分析し、変動の大きい高価値のワークロードを放置するため、労力の割に成果が少なく最大の節約が手つかずになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>クライアントやワークロードの優先度の違いを無視して全トラフィックに一律のバッファリングやスロットリングを適用し、重要なリクエストも低優先度のものと一緒に遅延させる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>時間で予測できる需要にリアクティブなスケーリングを使い、ピークで性能が劣化した後に容量が届く。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>停止の担当者がいないため非本番環境を業務時間外もフル容量で動かし、使用に見合わないコストを加える。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST08-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-column lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST08-BP01</div><h3>ワークロードの需要を分析する</h3></div>
+                </div>
+                <p class="lc-en">Perform an analysis on the workload demand</p>
+                <p class="lc-desc">ワークロードのリソースニーズは使用量とともに増減します。プロビジョニングする容量をその需要に合わせ、性能目標を満たしつつコストを管理します。需要の変動が最も大きく、コストが最も高いワークロードに分析を集中します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST08-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-hourglass-half lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST08-BP02</div><h3>バッファまたはスロットルを実装して需要を管理する</h3></div>
+                </div>
+                <p class="lc-en">Implement a buffer or throttle to manage demand</p>
+                <p class="lc-desc">需要が一定の速度で来ることはまれです。すべてのピークに合わせて容量をプロビジョニングすると、その容量はピーク間でアイドルになり、平均需要が低くてもピーク分を支払います。バッファリングとスロットリングは受信速度を平準化し、ワークロードを平均需要に近い容量で動かします。バッファリングは後で処理するためにリクエストを蓄え、スロットリングはクライアントに速度を落として再試行するよう求めます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST08-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-up-down lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST08-BP03</div><h3>リソースを動的にデプロイする</h3></div>
+                </div>
+                <p class="lc-en">Deploy resources dynamically</p>
+                <p class="lc-desc">固定容量では、ピーク需要分を24時間支払うか、需要がプロビジョニング量を超えたときに障害になるかのどちらかです。リソースを動的にデプロイすれば、需要の変化に合わせて容量を調整し、両方の問題を避けられます。需要には時間帯や曜日で予測できるものと、リアルタイムの状況で変動するものがあります。プロビジョニングの方法を需要の種類に合わせます。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

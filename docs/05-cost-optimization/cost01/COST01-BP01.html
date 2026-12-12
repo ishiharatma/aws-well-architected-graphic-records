@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドの支出は使用量で変わるため、予算策定・予測・財務計画を変動する使用量ベースのコストに適応させます。過去の使用傾向とビジネスイベントを組み合わせて将来の支出を予測します。">
+    <title>COST01-BP01 クラウドの予算と予測を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST01.html">COST01 クラウド財務管理を実践する</a></li><li aria-current="page">COST01-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-chart-line header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST01-BP01</span></div>
+        <h1>クラウドの予算と予測を確立する</h1>
+        <p class="title-en">Establish cloud budgets and forecasts</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> クラウドの支出は使用量で変わるため、予算策定・予測・財務計画を変動する使用量ベースのコストに適応させます。過去の使用傾向とビジネスイベントを組み合わせて将来の支出を予測します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST01-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予測が傾向分析とビジネスドライバーの入力を組み合わせ、ローンチやキャンペーンなどの計画イベントが予想支出に反映されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予算に定義済みのしきい値と自動アラートがあり、計画超過の前に適切な関係者へ通知される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織全体の合計だけでなく、アカウント・環境・チーム・製品など組織に合った粒度で予測している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>財務とテクノロジーのチームが共通のコスト用語を共有し、定期的に予測精度をレビューしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>弾力的な使用量ベースの支出を考慮せず、固定の年次IT予算プロセスをクラウドに適用する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>マーケティングイベント・地域展開・製品ローンチなどのビジネスドライバーを無視し、過去データだけで予測する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>監視やアラートなしに予算を設定し、超過が請求書到着後に発覚する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アカウント・環境・チームの内訳なしに組織レベルでしか予測しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>財務とエンジニアリングのチームにクラウドコストを議論する共通のプロセスや用語がない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>予測が使用傾向と計画されたビジネスの変化の両方を反映するため、支出が変動しても財務の予測可能性が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>しきい値ベースのアラートにより、超過を事後ではなく早期に捉えられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コストを所有する単位まで予測を分解するため、支出がビジネス目標と整合する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自分たちの所有レベルでコストが見えるため、リソースを作るチームの説明責任が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>財務とテクノロジーの関係者が共通のメトリクスから迅速にデータに基づく判断ができる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>共通のコスト用語と予測の粒度を確立する</li><li>傾向ベースの予測を作成する</li><li>ビジネスドライバーベースの予測を加える</li><li>しきい値とアラート付きの予算を設定する</li><li>異常検知を有効にする</li><li>定期的に予測精度をレビューする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Cost Explorer</span><span class="keyword-tag">AWS Budgets</span><span class="keyword-tag">AWS Cost Anomaly Detection</span><span class="keyword-tag">AWS Data Exports</span><span class="keyword-tag">AWS Cost Explorer forecasting</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html" target="_blank" rel="noopener">AWS Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-forecast.html" target="_blank" rel="noopener">Forecasting with Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html" target="_blank" rel="noopener">AWS Data Exports and Cost and Usage Report 2.0</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html" target="_blank" rel="noopener">AWS Cost Anomaly Detection</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" rel="noopener">Managing your costs with AWS Budgets</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/quick/latest/userguide/forecasts-and-whatifs.html" target="_blank" rel="noopener">Forecasting and creating what-if scenarios with AWS Quick Sight</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/video/watch/3d4c8571417/" target="_blank" rel="noopener">AWS Budgets Tutorial: Setup Billing Alerts</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/understand-and-build-driver-based-forecasting/" target="_blank" rel="noopener">Understand and build driver-based forecasting</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/how-to-establish-and-drive-a-forecasting-culture/" target="_blank" rel="noopener">How to establish and drive a forecasting culture</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/forecasting-blog-series-1-3-ways-to-more-effectively-forecast-cloud-spend/" target="_blank" rel="noopener">How to improve your cloud cost forecasting</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="COST01.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST01 一覧へ</span></a>
+            <a class="next" href="COST01-BP02.html"><span><small>次へ</small>COST01-BP02 目標とターゲットを設定する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

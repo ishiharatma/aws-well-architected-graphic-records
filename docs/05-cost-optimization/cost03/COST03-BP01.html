@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="プロビジョニングから廃止まで各リソースを追跡し、目的が終わったときに廃止できるようにします。一貫した追跡により、片付けを自動化できるルーティンにします。">
+    <title>COST03-BP01 リソースをそのライフタイム全体で追跡する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST03.html">COST03 リソースのライフサイクルを管理する</a></li><li aria-current="page">COST03-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-route header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST03-BP01</span></div>
+        <h1>リソースをそのライフタイム全体で追跡する</h1>
+        <p class="title-en">Track resources over their lifetime</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> プロビジョニングから廃止まで各リソースを追跡し、目的が終わったときに廃止できるようにします。一貫した追跡により、片付けを自動化できるルーティンにします。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost03-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST03-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロード内のすべてのリソースの目的・所有者・環境・終了予定日が分かっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースの使用率を監視し、アイドルや放置されたリソースが手作業の調査なしに表面化する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>追跡データだけで、廃止の準備ができたリソースを特定できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>一時的なリソースやプログラムで作成されたリソースにも、長期のリソースと同じ追跡がある。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>本番だけにリソースの追跡を付け、開発・テストのリソースを追跡しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リソースタイプごとにタグの規約が異なり、別のキーを使うリソースがレポートから漏れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リソースのメタデータが何であるかを記録しても、いつ廃止するかを記録しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>手作業で作成したリソースだけを監視し、自動化がプロビジョニングしたリソースを無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>一時的なリソースが追跡戦略の対象外になり、タスク終了後も残り続ける。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>目的を失ったリソースを見つけて削除することでコストが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>使用率のデータを各リソースに結び付けると、最適化の機会が見える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべてのリソースにライフサイクルのメタデータがあると、ライフサイクルポリシーをより確実に適用できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>追跡データが片付けと廃止を駆動するため、それらが再現可能になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>必須のライフサイクルタグを定義する</li><li>ガバナンス制御でタグ付けを強制する</li><li>リソースの使用率を監視する</li><li>依存関係と構成状態を追跡する</li><li>期限切れリソースの検出を自動化する</li><li>ライフサイクルイベントを報告・通知する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Organizations tag policies</span><span class="keyword-tag">AWS Config</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS Cost Optimization Hub</span><span class="keyword-tag">AWS Resource Groups</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Config rules</span><span class="keyword-tag">Amazon CloudWatch metrics</span><span class="keyword-tag">AWS Trusted Advisor cost optimization checks</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/building-your-tagging-strategy.html" target="_blank" rel="noopener">Building your tagging strategy</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html" target="_blank" rel="noopener">Identifying opportunities with Cost Optimization Hub</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html" target="_blank" rel="noopener">AWS Trusted Advisor cost optimization checks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-stack-drift.html" target="_blank" rel="noopener">Detecting unmanaged configuration changes in stacks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html" target="_blank" rel="noopener">Publishing custom metrics</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=VoLLNL5j9NA" target="_blank" rel="noopener">AWS re:Invent 2023 - Manage resource lifecycle events at scale with AWS Health (SUP309)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://repost.aws/knowledge-center/resource-groups" target="_blank" rel="noopener">Organizing AWS resources</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/systems-manager/" target="_blank" rel="noopener">AWS Systems Manager</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/config/" target="_blank" rel="noopener">AWS Config</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/servicecatalog/" target="_blank" rel="noopener">Service Catalog</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="COST03.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST03 一覧へ</span></a>
+            <a class="next" href="COST03-BP02.html"><span><small>次へ</small>COST03-BP02 効率的なリソースライフサイクル管理を実装する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

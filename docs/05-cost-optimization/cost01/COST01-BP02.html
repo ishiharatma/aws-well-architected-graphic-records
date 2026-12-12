@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="組織が期待する成果を示す目標を設定し、各目標を具体的・測定可能・期限付きにするターゲットを設定します。チームは進捗を追跡し、自ら説明責任を果たせるようになります。">
+    <title>COST01-BP02 目標とターゲットを設定する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST01.html">COST01 クラウド財務管理を実践する</a></li><li aria-current="page">COST01-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-bullseye header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST01-BP02</span></div>
+        <h1>目標とターゲットを設定する</h1>
+        <p class="title-en">Implement goals and targets</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 組織が期待する成果を示す目標を設定し、各目標を具体的・測定可能・期限付きにするターゲットを設定します。チームは進捗を追跡し、自ら説明責任を果たせるようになります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST01-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織が期待する方向性を、ビジネスが理解できる言葉で示すコストと使用量の目標がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各目標に、具体的・測定可能・割り当て可能・現実的・期限付き（SMART）のターゲットが少なくとも1つある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ターゲットが絶対額だけでなく、ビジネス成果あたりのコストなどの効率を追跡している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コストと使用量のKPIが、説明責任を共有する財務・エンジニアリング・ビジネスの関係者に見えている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>定期的にターゲットに対する進捗をレビューし、ビジネス状況の変化に応じて目標を調整している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>測定できない目標を設定し、組織が前進しているか誰にも分からない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ターゲットを伴わない目標を定義し、期待される規模と期限が不明確なままになる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>絶対額だけを唯一のメトリクスとし、効率が改善しても成長を罰する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>どのビジネス成果にもつながらないインフラのメトリクスを測定する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>財務・エンジニアリング・ビジネスの意見を聞かずに1つのチーム内で目標を設定する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>どのコスト成果が重要かが分かり、ターゲットを動かす作業を優先できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ターゲットが生の支出ではなくビジネスの産出に対するコストを測るため、時間とともに効率が見える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>共有された測定可能なターゲットが技術的判断をビジネス目標と整合させる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>進捗レビューにより、目標未達が予算問題になる前にずれを捉えられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コストを意識した判断が、定期的な財務作業ではなくエンジニアリング文化の一部になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>想定する使用量レベルを定義する</li><li>各使用量レベルのリソースとコストを定量化する</li><li>使用量とコストの目標を設定する</li><li>各目標にSMARTなターゲットを設定する</li><li>KPIとベンチマークを選ぶ</li><li>進捗を追跡し定期的にレビューする</li></ol>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/what-is-a-unit-metric/" target="_blank" rel="noopener">What is a unit metric?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/coh-cost-efficiency.html" target="_blank" rel="noopener">Understanding your cost efficiency metric</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/the-aws-state-of-cost-efficiency-report/" target="_blank" rel="noopener">The AWS State of Cost Efficiency Report</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/introducing-target-coverage-in-savings-plans-purchase-analyzer/" target="_blank" rel="noopener">Introducing Target Coverage in Savings Plans Purchase Analyzer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/dashboards.html" target="_blank" rel="noopener">Visualizing and analyzing cost and usage data using Dashboards</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=4Tt4Wx5lHKs" target="_blank" rel="noopener">Maximize Cost Effectiveness of generative AI workloads</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/cudos-cid-kpi.html" target="_blank" rel="noopener">KPI dashboard from the Cloud Intelligence Dashboards</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.workshops.aws/awscff/" target="_blank" rel="noopener">CFM Technical Implementation Playbooks (CFM TIPs): Foundations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.workshops.aws/awscid" target="_blank" rel="noopener">Cloud Intelligence Dashboards</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="COST01-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>COST01-BP01 クラウドの予算と予測を確立する</span></a>
+            <a class="up" href="COST01.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST01 一覧へ</span></a>
+            <a class="next" href="COST01-BP03.html"><span><small>次へ</small>COST01-BP03 プロジェクトのライフサイクルを追跡する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

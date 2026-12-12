@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="サービス選択時のコスト評価とは、各サービスとコンポーネントを総コストと適合性で選ぶことです。総所有コスト（TCO）には、運用のオーバーヘッド、ライセンス、データ転送、コンポーネントの管理・保守の労力が含まれます。表示価格だけの比較は判断を誤らせます。この能力は、サービス選択を意図的でコストを意識した判断にするプラクティスを扱います。">
+    <title>COST05 サービス選択時にコストを評価する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST05 サービス選択時にコストを評価する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-list-check header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST05</span></div>
+        <h1>サービス選択時にコストを評価する</h1>
+        <p class="title-en">Evaluate cost when selecting services</p>
+        <div class="header-description"><p>サービス選択時のコスト評価とは、各サービスとコンポーネントを総コストと適合性で選ぶことです。総所有コスト（TCO）には、運用のオーバーヘッド、ライセンス、データ転送、コンポーネントの管理・保守の労力が含まれます。表示価格だけの比較は判断を誤らせます。この能力は、サービス選択を意図的でコストを意識した判断にするプラクティスを扱います。</p><p>良い選択は包括的で、データに基づき、釣り合いがとれています。すべてのコンポーネントと依存関係を比較し、実績と予測の使用量に基づき、各分析の労力を得られる節約に見合わせます。また、技術・財務・ビジネスの関係者がトレードオフを共有する協調的なものであり、ワークロードや利用可能なサービスの変化に応じて選択を見直す継続的なものです。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">6</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスとコンポーネントの選択を、表示価格だけでなく運用やライセンスのオーバーヘッドを含むTCOで評価している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ビジネスの優先順位と、コスト・性能・信頼性・提供スピードのトレードオフを、製品・エンジニアリング・財務・ビジネスの関係者間で文書化し合意している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのすべてのコンポーネントを分析し、各レビューの深さを現実的に得られる節約に合わせている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コストが使用量やビジネス成果に応じて増えるライセンスを選び、標準的な機能にはオープンソースの選択肢も検討している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各コンポーネントが支えるビジネス価値を満たしつつコストが下がる場合、マネージド・サーバーレス・イベント駆動の設計を優先している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予測・監視・定期的な再評価を通じてコスト分析を継続し、使用量の変化や新しいサービスの選択肢に追随している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>表示価格の最安でサービスを選び、運用のオーバーヘッド・ライセンス・データ転送のコストが後から現れ、当初の節約を大きく上回る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>最大の項目だけを分析し、誰も見ていない小さなコンポーネントの長いテールが無視できない支出に積み上がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>現在の量だけでコンポーネントを選び、初期段階に適したサービスが使用量の増加でコストの要因となり、後の切り替えには移行の労力がかかる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インフラ価格だけを比較し、パッチ適用・スケーリング・運用の人件費を省くため、TCOでは負けるのにセルフマネージドの方が安く見える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>プロセッサーコア数など固定的な属性に結び付いたライセンスを疑わずに受け入れ、容量がアイドルでもコストが増える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サービス選択をローンチ時の判断とみなして見直さず、安い選択肢が出た後も高い構成で動かし続ける。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST05-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clipboard-list lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST05-BP01</div><h3>コストに関するワークロード要件を特定する</h3></div>
+                </div>
+                <p class="lc-en">Identify workload requirements for cost</p>
+                <p class="lc-desc">コストは性能・信頼性・提供スピード・チームの習熟度と競合し、適切なバランスはワークロードごとに異なります。サービスを選ぶ前にこれらの優先順位とトレードオフを把握し、ビジネスの変化に合わせて見直します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST05-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-puzzle-piece lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST05-BP02</div><h3>ワークロードのすべてのコンポーネントを分析する</h3></div>
+                </div>
+                <p class="lc-en">Analyze all components of the workload</p>
+                <p class="lc-desc">ワークロードには多くのコンポーネントがあり、小さなものも使用量の増加とともに積み上がります。すべてのコンポーネントを見直し、レビューの深さを見込まれる節約に合わせます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST05-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-calculator lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST05-BP03</div><h3>各コンポーネントの総所有コストを分析する</h3></div>
+                </div>
+                <p class="lc-en">Analyze the total cost of ownership of each component</p>
+                <p class="lc-desc">コンポーネントの総コストは表示価格だけではありません。自ら運用すると、パッチ適用・スケーリング・監視・インシデント対応と、それを行う人員の工数という運用作業が加わります。マネージドとセルフマネージドの選択肢を比較するときはこうした隠れたコストも数え、比較が実際の総額を反映するようにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST05-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-contract lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST05-BP04</div><h3>コスト効率の高いライセンスのソフトウェアを選ぶ</h3></div>
+                </div>
+                <p class="lc-en">Select software with cost-effective licensing</p>
+                <p class="lc-desc">ソフトウェアライセンスは、ワークロードのコストに占める割合でインフラに匹敵することがあります。プロセッサーコア数など固定的な属性に結び付いたライセンスは、価値を生むかどうかに関係なく容量に支払うため、クラウドの弾力性を損ないます。オープンソースの選択肢や、使用量・ビジネス成果で価格が決まるライセンスを優先し、ライセンスコストがソフトウェアの提供価値に応じて増えるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST05-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-cubes lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST05-BP05</div><h3>ビジネス価値主導のコスト最適化のためにコンポーネントを選ぶ</h3></div>
+                </div>
+                <p class="lc-en">Select components for business-value-driven cost optimization</p>
+                <p class="lc-desc">マネージドやサーバーレスの選択肢はアイドル容量と運用のオーバーヘッドを取り除き、イベント駆動の設計は必要なときだけ処理し、オープンソースソフトウェアはライセンス料を避けられます。これらの選択を、各コンポーネントが提供するビジネス価値と比較衡量します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST05-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-area lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST05-BP06</div><h3>継続的なコスト分析を行う</h3></div>
+                </div>
+                <p class="lc-en">Perform continuous cost analysis</p>
+                <p class="lc-desc">使用パターンは変わり、ワークロードは成長し、新しいサービスの選択肢が登場するため、一度きりのレビューは古くなります。予測・継続的な監視・定期的なレビューを組み合わせ、コスト分析を継続的なプラクティスとして扱います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

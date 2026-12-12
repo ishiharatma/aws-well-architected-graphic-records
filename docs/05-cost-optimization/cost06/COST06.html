@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードに適切なリソースを選ぶことは、クラウドのコスト効率の基本です。この能力は、リソースタイプの選択、技術要件に合わせた各リソースのサイズ設定、最低コストでの適切な数のリソースの運用を扱います。このプラクティスは「適正サイズ化（ライトサイジング）」と呼ばれ、ピーク負荷の見積もりではなく、ワークロードの特性・性能要件・使用パターンに基づきます。">
+    <title>COST06 適切なリソースのタイプ・サイズ・数を選択する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST06 適切なリソースのタイプ・サイズ・数を選択する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-up-right-and-down-left-from-center header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST06</span></div>
+        <h1>適切なリソースのタイプ・サイズ・数を選択する</h1>
+        <p class="title-en">Select the correct resource type, size, and number</p>
+        <div class="header-description"><p>ワークロードに適切なリソースを選ぶことは、クラウドのコスト効率の基本です。この能力は、リソースタイプの選択、技術要件に合わせた各リソースのサイズ設定、最低コストでの適切な数のリソースの運用を扱います。このプラクティスは「適正サイズ化（ライトサイジング）」と呼ばれ、ピーク負荷の見積もりではなく、ワークロードの特性・性能要件・使用パターンに基づきます。</p><p>適正サイズ化は初期の設計判断であると同時に、継続的な規律でもあります。ローンチ時に適合したリソースも、需要の周期・データの経年・使用量の増加でずれていきます。ワークロードの稼働中に選択を見直し、労力はワークロードのコスト影響に合わせ、高コストのリソースほど深く分析します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>構成を確定する前に、ワークロードをコンポーネント単位に分解し、インフラ料金だけでなくTCOを比較衡量するコストモデルに基づいてリソースを判断している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンピューティング・メモリ・ストレージ・ネットワークにわたる測定済みのワークロード特性からリソースのタイプ・サイズ・数を選び、慎重すぎる過大見積もりではなく制約となる軸に容量を合わせている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ライブのメトリクスを読むフィードバックループで容量が需要に追随し、常にピーク容量を保持せず自動でリサイズ・階層変更する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>利用率を上げコストを下げられる場合、共通の支援機能を共有リソースで動かし、共有の支出を消費するチームに配分している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>適正サイズ化を定期的に見直す継続的なプラクティスとして扱い、分析の深さを各ワークロードが請求に占める割合に合わせている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>データではなく勘でリソースをサイズ設定し、大きめに見積もる方が安全に感じるため、ワークロードがすべてのインスタンスで毎月過剰プロビジョニングされ続ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>CPUなど単一の軸でサイズを決め、メモリやネットワークが制約となるワークロードが誤ったリソースファミリーに配置され、性能不足か払いすぎになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>スケールできるワークロードを固定容量のままにし、ピーク向けに用意して谷間で無駄にするか、平均向けに用意して急増時に失敗するかの二択を強いられる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>適正サイズ化の推奨事項を生成しても実行せず、特定した節約が理論上のものにとどまり、使われていないリソースが動き続ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>監視・バックアップ・接続などの共通機能を各アカウントやワークロードで作り直し、チーム間でほとんど違いが不要な機能のコストが倍増する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コストを配分せずに共有リソースを提供し、どのチームも支出を所有せず気付かれないまま増える。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST06-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-calculator lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST06-BP01</div><h3>コストモデリングを行う</h3></div>
+                </div>
+                <p class="lc-en">Perform cost modeling</p>
+                <p class="lc-desc">コストモデリングでは、構成を確定する前に、想定負荷のもとでのワークロードと各コンポーネントのコストを見積もります。最もコストやリスクの大きいコンポーネントから先にモデル化し、労力を見込まれる効果に見合わせます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST06-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-database lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST06-BP02</div><h3>データに基づいてリソースのタイプ・サイズ・数を選択する</h3></div>
+                </div>
+                <p class="lc-en">Select resource type, size, and number based on data</p>
+                <p class="lc-desc">リソースのタイプ・サイズ・数を、ワークロードのコンピューティング・メモリ・スループット・ストレージの需要の証拠に基づいて決めます。その証拠は、ワークロードの以前のバージョン、ベンダーのドキュメント、公開ベンチマーク、コストモデルから得ます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST06-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sliders lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST06-BP03</div><h3>メトリクスに基づいてリソースのタイプ・サイズ・数を自動で選択する</h3></div>
+                </div>
+                <p class="lc-en">Select resource type, size, and number automatically based on metrics</p>
+                <p class="lc-desc">稼働中のワークロードのメトリクスを使い、条件の変化に合わせてリソースのタイプ・サイズ・数を調整します。こうした調整は、マネージドの自動スケーリング、自動ストレージ階層化、ワークロード内のカスタムコードなどのフィードバックループで駆動します。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST06-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-share-nodes lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST06-BP04</div><h3>共有リソースの利用を検討する</h3></div>
+                </div>
+                <p class="lc-en">Consider using shared resources</p>
+                <p class="lc-desc">チームごとに重複した共通機能は、価値を加えずにコストを倍増させます。監視・バックアップ・ディレクトリサービス・接続など、複数の事業部門が同じ機能を必要とする場合、共有リソースは利用率を上げTCOを下げます。統合が報われるのは、共有コストを消費するチームに配分した場合だけです。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

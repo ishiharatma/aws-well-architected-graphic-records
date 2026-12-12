@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="コスト最適化は可視性から始まります。この能力は、月次の合計を、チームが行動できるコストデータに変えるプラクティスを扱います。支出を所有するチーム・製品・環境に帰属させ、コストを生み出すビジネス成果に対して表現し、変化が起きたときに捉えられるよう監視します。">
+    <title>COST02 コストと使用状況を監視する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST02 コストと使用状況を監視する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-magnifying-glass-dollar header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST02</span></div>
+        <h1>コストと使用状況を監視する</h1>
+        <p class="title-en">Monitor cost and usage</p>
+        <div class="header-description"><p>コスト最適化は可視性から始まります。この能力は、月次の合計を、チームが行動できるコストデータに変えるプラクティスを扱います。支出を所有するチーム・製品・環境に帰属させ、コストを生み出すビジネス成果に対して表現し、変化が起きたときに捉えられるよう監視します。</p><p>コストの可視性は共同責任です。リソースのプロビジョニングと運用というエンジニアリングの判断が支出を生むため、コストデータはエンジニアが使える形で届く必要があります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>一貫して適用された単一のタグ付け標準により、コストと使用量が組織全体の合計に埋もれず、所有するチーム・製品・環境まで追跡できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>共有の支出やタグ付けできない支出を定義済みの配分ルールで帰属させ、追跡できないコストを意味のある割合で残さない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>支出をビジネス成果あたりのコストで表し、成長で総コストが増えても効率が見える。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>定義したサイクルでコストと使用量をレビューし、データが財務だけでなく支出を生むチームに見えている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>既知の上限にはしきい値アラート、予期しない逸脱には統計的検知を使い、想定外の支出を発生直後に検知している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>タグのカバレッジと配分の正確さを測定し、ずれを定期的に検知して是正している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>タグの適用が一貫しない、またはリソース作成後に付けるため、同じ概念がアカウントごとに異なるキーになり、コストデータを組織の構造どおりに集計できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コスト配分タグの有効化が遅れ、有効化は遡及しないため、それ以前の支出が永久に帰属できないままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共有インフラやタグ付けできない項目を配分モデルから外し、所有者のいないコストが増え、効率の数値が実態より良く見える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>成功を総支出で測り、健全な成長と本当の無駄が同じに見え、それを分ける単位コストのメトリクスがない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>月次明細が届いたときだけコストを見直し、非効率が数週間続く。またしきい値アラートだけに頼り、誰も上限を設定していない問題を見逃す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コストデータが財務にとどまり判断する技術者に届かない。低すぎる・広く送りすぎるアラートがノイズになり無視される。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-tags lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST02-BP01</div><h3>ワークロードのコスト配分のためにきめ細かなリソースタグ付けを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement granular resource tagging for workload cost allocation</p>
+                <p class="lc-desc">各リソースに一貫したタグのセットを付け、コストを所有するチーム・製品・環境まで追跡できるようにします。タグがなければ、支出はどのチームも行動できないサービス別・アカウント別の合計にまとまってしまいます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-scale-balanced lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST02-BP02</div><h3>ワークロードのメトリクスとビジネス成果に基づいてコストを配分する</h3></div>
+                </div>
+                <p class="lc-en">Allocate costs based on workload metrics and business outcomes</p>
+                <p class="lc-desc">ワークロードの効率を測るには、注文・レポート・アクティブユーザーなどのビジネス成果に支出を結び付けます。成果あたりのコストを見れば、ワークロードが成長につれて安くなっているか高くなっているかが分かります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST02-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-binoculars lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST02-BP03</div><h3>コストをプロアクティブに監視する</h3></div>
+                </div>
+                <p class="lc-en">Monitor cost proactively</p>
+                <p class="lc-desc">月次の請求書を待つということは、誰かが気付く前に非効率が数週間続いているということです。プロアクティブな監視では、定期的にコストと使用量を見直し、変化が起きたときに表面化させます。支払うチームだけでなく、支出を生むチームにも支出を見えるようにすることが目的です。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

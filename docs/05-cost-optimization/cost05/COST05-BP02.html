@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードには多くのコンポーネントがあり、小さなものも使用量の増加とともに積み上がります。すべてのコンポーネントを見直し、レビューの深さを見込まれる節約に合わせます。">
+    <title>COST05-BP02 ワークロードのすべてのコンポーネントを分析する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST05.html">COST05 サービス選択時にコストを評価する</a></li><li aria-current="page">COST05-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-puzzle-piece header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST05-BP02</span></div>
+        <h1>ワークロードのすべてのコンポーネントを分析する</h1>
+        <p class="title-en">Analyze all components of the workload</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ワークロードには多くのコンポーネントがあり、小さなものも使用量の増加とともに積み上がります。すべてのコンポーネントを見直し、レビューの深さを見込まれる節約に合わせます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST05-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのすべてのコンポーネントを、コスト・使用パターン・ビジネスの文脈とともに棚卸ししている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>分析の労力を各コンポーネントで得られる節約に見合ったものに保っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各コンポーネントのコストと価値の関係を理解し記録している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>最適化の機会を偶然ではなく一貫して見つけている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>高コストのコンポーネントだけを分析し、小さなコンポーネントの長いテールを無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コンポーネントの分析で予測される成長を無視し、今は低コストのコンポーネントが後にコストの要因になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>分析の判断とその根拠を文書化しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>支えるビジネス価値と関係なくコンポーネントのコストを評価する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>最大の部分だけでなく、ワークロード全体でコスト効率が改善する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべてのコンポーネントをビジネス価値に照らして測るため、リソース配分が価値に追随する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コンポーネントを維持・置換・変更する判断がデータに基づく。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>成長を分析に織り込むため、将来のコストがより予測可能になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>想定外のコスト上昇のリスクが下がる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>コンポーネントの棚卸しとベースラインを作る</li><li>分析のフレームワークを定義する</li><li>監視と分析のツールを整える</li><li>定期的にレビューを実施する</li><li>発見を文書化し対処する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Cost Explorer</span><span class="keyword-tag">AWS Data Exports</span><span class="keyword-tag">Amazon CloudWatch Logs</span><span class="keyword-tag">Amazon S3 Storage Lens</span><span class="keyword-tag">AWS Budgets</span><span class="keyword-tag">AWS Cost Anomaly Detection</span><span class="keyword-tag">AWS Pricing Calculator</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/" target="_blank" rel="noopener">AWS Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://calculator.aws/#/" target="_blank" rel="noopener">AWS Pricing Calculator</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/cost-optimization-hub/" target="_blank" rel="noopener">AWS Cost Optimization Hub</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.thefrugalarchitect.com/" target="_blank" rel="noopener">Werner Vogels - The Frugal Architect</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/" target="_blank" rel="noopener">Generative AI Lens - Cost Optimization</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/cost-optimization.html" target="_blank" rel="noopener">Machine Learning Lens - Cost Optimization</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/cost-optimization.html" target="_blank" rel="noopener">Agentic AI Lens - Cost Optimization</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="COST05-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>COST05-BP01 コストに関するワークロード要件を特定する</span></a>
+            <a class="up" href="COST05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST05 一覧へ</span></a>
+            <a class="next" href="COST05-BP03.html"><span><small>次へ</small>COST05-BP03 各コンポーネントの総所有コストを分析する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

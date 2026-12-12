@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドのサービス・料金モデル・アーキテクチャのパターンは変わります。昨年コスト最適化されていたワークロードが今日も最適とは限らず、一度の最適化では追いつけません。再現可能なレビュープロセスにより、各ワークロードのコストと重要度に合ったサイクルで節約を見つけます。">
+    <title>COST09-BP01 ワークロードのレビュープロセスを策定する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST09.html">COST09 継続的に最適化する</a></li><li aria-current="page">COST09-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-clipboard-check header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST09-BP01</span></div>
+        <h1>ワークロードのレビュープロセスを策定する</h1>
+        <p class="title-en">Develop a workload review process</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> クラウドのサービス・料金モデル・アーキテクチャのパターンは変わります。昨年コスト最適化されていたワークロードが今日も最適とは限らず、一度の最適化では追いつけません。再現可能なレビュープロセスにより、各ワークロードのコストと重要度に合ったサイクルで節約を見つけます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost09-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST09-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各ワークロードをいつ・どのようにコスト最適化の観点で評価するかを定めた、文書化された再現可能なプロセスがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レビューの頻度と深さを、各ワークロードのコスト・ビジネス上の重要度・変更に必要な労力に比例させている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レビューでリソースコストだけでなく、運用・保守・ライセンスのコストを含むTCOを評価している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レビューで新サービス・機能・料金モデルを改善候補として評価している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>特定した機会を、通常の開発サイクルにつながる優先順位付きバックログに追加している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コストが急増したときや年次予算計画のときだけワークロードをレビューする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>請求に占める割合にかかわらず、すべてのワークロードに同じ頻度と深さでレビューする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>レビューでリソースコストを調べても、運用・保守・ライセンスのコストを無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>長期的なコストを評価しないため、レガシーなコンポーネントが残り続ける。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>新しいサービス機能や料金モデルをレビューの対象にせず、ワークロードがより費用対効果の高い選択肢から離れていく。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コスト最適化の機会が超過後ではなく事前に見つかる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>サイクルがコスト影響に追随するため、レビューの労力が最も節約を生む場所に集中する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ワークロードや優先順位が変わっても、支出がビジネス価値と整合し続ける。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>古いコンポーネントによる技術的負債を、そのコストが膨らむ前に特定できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コストを削減する新サービスや料金モデルにワークロードが追随できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ワークロードを分解しコンポーネントのコストを見積もる</li><li>各コンポーネントにレビューのサイクルを割り当てる</li><li>コンポーネントごとにレビューの基準と深さを定義する</li><li>標準テンプレートで発見を文書化する</li><li>最適化のフィードバックループを構築する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Cost Categories</span><span class="keyword-tag">AWS Cost Explorer</span><span class="keyword-tag">Amazon RDS</span><span class="keyword-tag">Amazon Aurora Serverless</span><span class="keyword-tag">Amazon RDS Performance Insights</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS Compute Optimizer</span><span class="keyword-tag">Amazon S3 Storage Class Analysis</span><span class="keyword-tag">AWS Systems Manager</span><span class="keyword-tag">AWS Data Exports</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tags-for-cost-allocation-and-financial-management.html" target="_blank" rel="noopener">Tags for cost allocation and financial management</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/" target="_blank" rel="noopener">AWS Cloud Financial Management</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=1DUIwJfNvKg" target="_blank" rel="noopener">AWS re:Invent 2024 - Building an optimized cloud workload with AWS (SUP201)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=UXtZCoE9qfQ" target="_blank" rel="noopener">AWS re:Invent 2023 - Scaling AWS Well-Architected best practices across your organization (ARC216)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html" target="_blank" rel="noopener">Consolidate optimization recommendations in Cost Optimization Hub</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.workshops.aws/awscff/" target="_blank" rel="noopener">CFM Technical Implementation Playbooks (CFM TIPs)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/" target="_blank" rel="noopener">AWS Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-cost-categories/" target="_blank" rel="noopener">AWS Cost Categories</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-data-exports/" target="_blank" rel="noopener">AWS Data Exports</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="COST09.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST09 一覧へ</span></a>
+            <a class="next" href="COST09-BP02.html"><span><small>次へ</small>COST09-BP02 ワークロードを継続的にレビューし最適化する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

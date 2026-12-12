@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウド財務管理は、組織のクラウド支出を計画・追跡・最適化するプラクティスです。クラウドの支出は使用量に従うため、財務統制には変動を前提としたプロセスが必要です。この能力は、使用量ベースのコストの予算と予測、測定可能な目標とターゲットの設定、プロジェクトライフサイクルを通じたリソースの追跡、新サービスと値下げへの追随を扱います。">
+    <title>COST01 クラウド財務管理を実践する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST01 クラウド財務管理を実践する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-piggy-bank header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST01</span></div>
+        <h1>クラウド財務管理を実践する</h1>
+        <p class="title-en">Practice cloud financial management</p>
+        <div class="header-description"><p>クラウド財務管理は、組織のクラウド支出を計画・追跡・最適化するプラクティスです。クラウドの支出は使用量に従うため、財務統制には変動を前提としたプロセスが必要です。この能力は、使用量ベースのコストの予算と予測、測定可能な目標とターゲットの設定、プロジェクトライフサイクルを通じたリソースの追跡、新サービスと値下げへの追随を扱います。</p><p>コストは財務・エンジニアリング・ビジネスの各チームの共同責任です。共通の用語、単一のコストメトリクスの情報源、定期的なレビューのサイクルが必要です。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>使用傾向と需要を生むビジネスイベントを組み合わせた予測で支出を計画し、予算には計画超過の前に担当者へ通知するしきい値がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コスト最適化に明確な目標と測定可能で期限付きのターゲットがあり、絶対額だけでなくビジネス成果あたりのコストなどの効率で追跡している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>財務・エンジニアリング・ビジネスのチームが共通のコスト用語と単一のメトリクス情報源を共有し、定期的に進捗をレビューしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースをプロジェクトライフサイクルを通じて追跡し、もはや必要のない環境は放置せずリサイズまたは廃止している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>新サービス・機能・値下げを把握し、経済性が変わったときに先送りした判断を見直している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>弾力的なクラウド支出に固定の年次IT予算を適用し、予算は毎月ずれ、超過は請求書が届いて初めて判明する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>過去の傾向だけで予測し、ローンチ・キャンペーン・地域展開などビジネスの意図的な変化を必ず取りこぼす。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>成功を絶対額で測るため、成長が失敗に見え、単位コストのメトリクスがないため本当の効率改善が見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>測定可能で期限付きのターゲットや担当者なしに目標を設定し、コスト最適化がレビューで評価できない意図にとどまる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>廃止の担当者がいないためリソースが作成元のプロジェクトより長生きし、業務時間しか使わない非本番環境が24時間稼働している。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>新サービスや値下げの監視が誰の仕事でもなく、安い選択肢が出た後も習慣で高い構成を使い続ける。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST01-BP01</div><h3>クラウドの予算と予測を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish cloud budgets and forecasts</p>
+                <p class="lc-desc">クラウドの支出は使用量で変わるため、予算策定・予測・財務計画を変動する使用量ベースのコストに適応させます。過去の使用傾向とビジネスイベントを組み合わせて将来の支出を予測します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bullseye lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST01-BP02</div><h3>目標とターゲットを設定する</h3></div>
+                </div>
+                <p class="lc-en">Implement goals and targets</p>
+                <p class="lc-desc">組織が期待する成果を示す目標を設定し、各目標を具体的・測定可能・期限付きにするターゲットを設定します。チームは進捗を追跡し、自ら説明責任を果たせるようになります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-timeline lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST01-BP03</div><h3>プロジェクトのライフサイクルを追跡する</h3></div>
+                </div>
+                <p class="lc-en">Track project lifecycle</p>
+                <p class="lc-desc">プロジェクトが終わり、ワークロードが本番に移り、実験が終了しても、その背後の環境は動き続けコストを生みます。プロジェクト・チーム・環境のライフサイクルを追跡し、もはや必要のないリソースを廃止またはリサイズします。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST01-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bullhorn lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST01-BP04</div><h3>新しいサービスリリースに追随する</h3></div>
+                </div>
+                <p class="lc-en">Keep up-to-date with new service releases</p>
+                <p class="lc-desc">クラウドプロバイダーは新サービス・機能・値下げを絶えずリリースしています。各リリースはアーキテクチャの一部を安くでき、各値下げは数か月前の判断を変えうるものです。自らの監視と、プロバイダーを追う専門家を通じて最新を保つことで、こうした変化を継続的な節約に変えます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

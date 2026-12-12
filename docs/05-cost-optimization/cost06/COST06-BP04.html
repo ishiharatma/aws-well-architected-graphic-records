@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="チームごとに重複した共通機能は、価値を加えずにコストを倍増させます。監視・バックアップ・ディレクトリサービス・接続など、複数の事業部門が同じ機能を必要とする場合、共有リソースは利用率を上げTCOを下げます。統合が報われるのは、共有コストを消費するチームに配分した場合だけです。">
+    <title>COST06-BP04 共有リソースの利用を検討する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST06.html">COST06 適切なリソースのタイプ・サイズ・数を選択する</a></li><li aria-current="page">COST06-BP04</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-share-nodes header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST06-BP04</span></div>
+        <h1>共有リソースの利用を検討する</h1>
+        <p class="title-en">Consider using shared resources</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> チームごとに重複した共通機能は、価値を加えずにコストを倍増させます。監視・バックアップ・ディレクトリサービス・接続など、複数の事業部門が同じ機能を必要とする場合、共有リソースは利用率を上げTCOを下げます。統合が報われるのは、共有コストを消費するチームに配分した場合だけです。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost06-bp04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST06-BP04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>共通機能を各ワークロードやアカウントで重複させず、共有リソースから提供している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ショーバックやチャージバックで共有コストを消費するチームに配分している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要なワークロードには専用リソースを確保し、重要度の低いものはリソースを共有している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>共有リソースにタグを付け、コストを未配分のまま放置せず帰属させている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>複数のチームで共有できる支援機能のために、低利用のリソースを動かす。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>同じ機能に対して、アカウントやワークロードごとに別々のソリューションをデプロイする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コストを配分せずにリソースを共有し、どのチームも支出を所有しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>要件の違いを考慮せず、重要なワークロードとそうでないものを同じリソースで共有する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>重複した機能を統合し、コストを減らし残ったリソースの利用率を高められる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>共有ソリューションへの標準化でアーキテクチャが簡素化し、運用の労力が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>統合された使用量のメトリクスで、共有容量の消費状況の可視性が高まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コスト配分により、チームが使用する共有容量に説明責任を持つ。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>既存リソースの再利用を評価する</li><li>ワークロードを重要度で分類する</li><li>アカウント間でリソースを安全に共有する</li><li>共有コストにタグを付け配分する</li><li>ショーバックとチャージバックのために共有の消費量を測定する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Resource Access Manager (AWS RAM)</span><span class="keyword-tag">AWS RAM</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/ram/latest/userguide/what-is.html" target="_blank" rel="noopener">What is AWS Resource Access Manager</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/ram/latest/userguide/shareable.html" target="_blank" rel="noopener">Shareable AWS resources</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services_list.html" target="_blank" rel="noopener">AWS services that you can use with AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cur/latest/userguide/split-cost-allocation-data.html" target="_blank" rel="noopener">Split cost allocation data</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/centralize-access-using-vpc-interface-endpoints/" target="_blank" rel="noopener">Centralize access using VPC interface endpoints</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=X3HskbPqR2s" target="_blank" rel="noopener">AWS Resource Access Manager - granular access control with managed permissions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/gs-chargeback-shared-services-an-aws-transit-gateway-example/" target="_blank" rel="noopener">Chargeback shared services: an AWS Transit Gateway example</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/how-to-build-a-chargeback-showback-model-for-savings-plans-using-the-cur/" target="_blank" rel="noopener">Build a chargeback and showback model for Savings Plans using the CUR</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/improve-cost-visibility-of-amazon-eks-with-aws-split-cost-allocation-data/" target="_blank" rel="noopener">Improve cost visibility of Amazon EKS with AWS split cost allocation data</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/configure-fine-grained-access-to-your-resources-shared-using-aws-resource-access-manager/" target="_blank" rel="noopener">Configure fine-grained access to resources shared using AWS Resource Access Manager</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="COST06-BP03.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>COST06-BP03 メトリクスに基づいてリソースのタイプ・サイズ・数を自動で選択する</span></a>
+            <a class="up" href="COST06.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST06 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="コストは性能・信頼性・提供スピード・チームの習熟度と競合し、適切なバランスはワークロードごとに異なります。サービスを選ぶ前にこれらの優先順位とトレードオフを把握し、ビジネスの変化に合わせて見直します。">
+    <title>COST05-BP01 コストに関するワークロード要件を特定する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST05.html">COST05 サービス選択時にコストを評価する</a></li><li aria-current="page">COST05-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-clipboard-list header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST05-BP01</span></div>
+        <h1>コストに関するワークロード要件を特定する</h1>
+        <p class="title-en">Identify workload requirements for cost</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> コストは性能・信頼性・提供スピード・チームの習熟度と競合し、適切なバランスはワークロードごとに異なります。サービスを選ぶ前にこれらの優先順位とトレードオフを把握し、ビジネスの変化に合わせて見直します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost05-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST05-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コスト・性能・信頼性などのビジネスの優先順位を、チームが合意した明確な重み付けとともに文書化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コスト最適化のターゲットと許容できるトレードオフについて、製品・エンジニアリング・財務・ビジネスの関係者間で合意がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レビューのサイクルにより、ビジネスニーズや外部条件の変化に合わせてコストの優先順位を最新に保っている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アーキテクチャやビジネス目標から切り離してコストの判断をする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コストを他の要件と比較衡量するプロセスがなく、トレードオフが暗黙のままになる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>トレードオフの判断とその根拠を文書化せず、なぜその選択をしたか追跡できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>財務・製品・事業部門の関係者をコストの議論から外す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コスト要件を固定とみなし、見直さない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コスト最適化の取り組みが、ビジネス目標と逆行せず整合する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リソース配分が個人の好みではなく合意された優先順位に従う。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>財務とテクノロジーのチームがトレードオフの共通理解に基づいて協力できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>各判断の理由が記録されるため、トレードオフの判断を追跡できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>部門横断のコストチームを編成する</li><li>優先順位付けのフレームワークを定義する</li><li>現状と要件を文書化する</li><li>レビューと調整のプロセスを確立する</li><li>コミュニケーションの仕組みを整える</li></ol>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://calculator.aws/#/" target="_blank" rel="noopener">AWS Pricing Calculator</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://awslabs.github.io/mcp/servers/aws-pricing-mcp-server" target="_blank" rel="noopener">AWS Pricing MCP Server</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="COST05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST05 一覧へ</span></a>
+            <a class="next" href="COST05-BP02.html"><span><small>次へ</small>COST05-BP02 ワークロードのすべてのコンポーネントを分析する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

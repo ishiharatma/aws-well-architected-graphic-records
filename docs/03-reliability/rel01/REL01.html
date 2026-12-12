@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドサービスには、プロビジョニングできるリソース数や操作を呼び出せる速度に上限があります。サービスクォータ（サービス制限）は意図しない過剰なプロビジョニングを防ぎ、共有サービスを悪用から守ります。リソース制約はネットワークリンクのスループットやメッセージの最大サイズなど、物理的・設計上の上限です。">
+    <title>REL01 サービスクォータと制約を管理する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL01 サービスクォータと制約を管理する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-gauge-simple-high header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL01</span></div>
+        <h1>サービスクォータと制約を管理する</h1>
+        <p class="title-en">Manage service quotas and constraints</p>
+        <div class="header-description"><p>クラウドサービスには、プロビジョニングできるリソース数や操作を呼び出せる速度に上限があります。サービスクォータ（サービス制限）は意図しない過剰なプロビジョニングを防ぎ、共有サービスを悪用から守ります。リソース制約はネットワークリンクのスループットやメッセージの最大サイズなど、物理的・設計上の上限です。</p><p>クォータには申請で引き上げられるものと、リソース自体で固定されているものがあります。どちらかを把握していないワークロードは、事実ではなく推測で容量を計画することになります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">6</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが使用するすべてのサービスについて、調整可能なクォータと固定の制約がアカウント別・リージョン別に棚卸しされている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各クォータに対する使用量が追跡され、引き上げを申請して受け取る時間が残っているうちに適切なチームへアラートが届く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>固定の制約は設計段階で特定されてアーキテクチャで吸収されており、スケールした後に初めて気付くことがない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アカウントとリージョン間でクォータが整合しており、フェイルオーバー後もセカンダリ拠点でピーク負荷を処理できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クォータの監視と引き上げ申請は可能な範囲で自動化され、AZやリージョンの障害をクォータ内で吸収できる余裕が確保されている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>固定の制約を交渉可能なものとして扱い、引き上げられない上限に設計が到達してスケールの道が断たれる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>クォータをプライマリリージョンでしか設定しておらず、フェイルオーバー先はデフォルト値のままで引き継いだ負荷を処理できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>クォータに到達する前ではなく到達時にアラートが出るため、サポートの審査が必要な引き上げ申請が間に合わない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アラートは出るが対応の担当者がおらず、警告があったのにクォータに到達してしまう。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アクセスできなくなったリソースも終了するまでクォータに計上されることを見落とし、フェイルオーバー時に代替リソースを起動できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>クォータの追跡をスプレッドシートで行っており、アカウントやリージョンの増加とともに情報が古くなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clipboard-list lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01-BP01</div><h3>サービスクォータと制約を把握する</h3></div>
+                </div>
+                <p class="lc-en">Aware of service quotas and constraints</p>
+                <p class="lc-desc">クラウドサービスには、プロビジョニングできるリソース数や操作の呼び出し速度にクォータがあります。申請で引き上げられるものもあれば、リソース自体で固定され変更できないものもあります。容量を計画するには、どのクォータがワークロードに適用され、使用量がどこまで近づいているかを追跡します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-earth-americas lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01-BP02</div><h3>アカウントとリージョンをまたいでサービスクォータを管理する</h3></div>
+                </div>
+                <p class="lc-en">Manage service quotas across accounts and regions</p>
+                <p class="lc-desc">複数のアカウントやリージョンにまたがるワークロードは、それぞれの場所で別々のクォータ値を持ちます。セカンダリ拠点へフェイルオーバーする設計では、その拠点に移ってきた負荷を吸収できるクォータが必要です。本番トラフィックが流れる、またはフェイルオーバー後に流れうるすべての環境でクォータを申請し、整合させます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-ruler-combined lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01-BP03</div><h3>固定のサービスクォータと制約をアーキテクチャで吸収する</h3></div>
+                </div>
+                <p class="lc-en">Accommodate fixed service quotas and constraints through architecture</p>
+                <p class="lc-desc">固定のクォータや物理的なリソース制約を超えて成長できる前提の設計は、スケールしたときに対処の手段がないまま失敗します。最初から固定のクォータを前提に設計し、通常時もピーク時もワークロードが性能を発揮できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL01-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01-BP04</div><h3>クォータを監視・管理する</h3></div>
+                </div>
+                <p class="lc-en">Monitor and manage quotas</p>
+                <p class="lc-desc">クォータの使用量はワークロードの成長とともに変化し、引き上げ申請の承認には時間がかかります。各クォータに対する消費を監視し、計画的な成長を支えるために需要に先回りしてクォータを引き上げます。監視がなければ、余裕がなくなった最初のサインは本番での操作失敗になります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL01-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01-BP05</div><h3>クォータ管理を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate quota management</p>
+                <p class="lc-desc">手作業のクォータ追跡は、ワークロードが成長し複数のアカウントやリージョンに広がるにつれて古くなります。クォータに対する使用量の監視を自動化し、引き上げ申請の自動化も検討します。自動化によってクォータ値が実際の需要と整合し、上限に気付いてから行動するまでの人による遅れがなくなります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL01-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-left-right-to-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL01-BP06</div><h3>フェイルオーバーに対応できるよう、現在のクォータと最大使用量の間に十分な差を確保する</h3></div>
+                </div>
+                <p class="lc-en">Verify that a sufficient gap exists between the current quotas and the maximum usage to accommodate failover</p>
+                <p class="lc-desc">フェイルオーバーでは、古いリソースがクォータの計上から外れる前に新しいリソースが作成されます。クォータにこの重複分の余裕がなければ代替リソースを起動できず、復旧に失敗します。AZ・ネットワーク・リージョンのフェイルオーバーがクォータ内に収まるよう、クォータと通常の使用量の間に意図的な差を確保します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

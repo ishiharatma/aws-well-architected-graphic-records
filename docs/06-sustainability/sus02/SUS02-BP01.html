@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="需要が変動する、または予測できないワークロードでは、サーバーレスと自動スケーリングで弾力性を実装し、インフラが実需要に動的に合わせられるようにします。リソースは必要なときだけ消費され、低稼働時には自動で縮小されるため、アイドル容量と無駄が大きく減ります。イベント駆動アーキテクチャはさらに一歩進み、作業を検知するためにコンポーネントを常時動かすのではなく、イベントの到着が処理するリソースを起動します。これにより、まだ来ていない作業を確認するポーリングループと、同期的なリクエストの連鎖での待機という、自動スケーリングだけでは解決できない2つの無駄がなくなります。プロデューサーとコンシューマーが疎結合になるため、それぞれが自らの需要シグナルでスケールできます。">
+    <title>SUS02-BP01 変動するワークロードに弾力性を実装する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sus">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../06-sustainability.html">持続可能性の柱</a></li><li><a href="SUS02.html">SUS02 リソースのプロビジョニングを最適化する</a></li><li aria-current="page">SUS02-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrows-up-down header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SUS02-BP01</span></div>
+        <h1>変動するワークロードに弾力性を実装する</h1>
+        <p class="title-en">Implement elasticity for variable workloads</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 需要が変動する、または予測できないワークロードでは、サーバーレスと自動スケーリングで弾力性を実装し、インフラが実需要に動的に合わせられるようにします。リソースは必要なときだけ消費され、低稼働時には自動で縮小されるため、アイドル容量と無駄が大きく減ります。イベント駆動アーキテクチャはさらに一歩進み、作業を検知するためにコンポーネントを常時動かすのではなく、イベントの到着が処理するリソースを起動します。これにより、まだ来ていない作業を確認するポーリングループと、同期的なリクエストの連鎖での待機という、自動スケーリングだけでは解決できない2つの無駄がなくなります。プロデューサーとコンシューマーが疎結合になるため、それぞれが自らの需要シグナルでスケールできます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sus02-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SUS02-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>実需要に応じてスケールアップ・ダウンするインフラを動かし、性能を保ちつつリソースの無駄を最小化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースがアイドルではなくワークロードを処理し続け、使用率が上がりクラウド環境全体の環境影響が下がっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>作業をポーリングで発見せずイベントで起動し、処理対象があるときだけコンポーネントがリソースを消費する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>変動するワークロードを静的にプロビジョニングし、低需要時にアイドルや低使用率のリソースが生じる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>需要の変化に応じて手作業でリソースをスケーリングする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>自動スケーリングを自己修復のためだけに使う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>まれにしか発生しないピーク負荷に対応するため過剰プロビジョニングする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>固有の需要パターンにかかわらず、すべてのコンポーネントに同じスケーリング方法を使う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>適切な監視やスケーリングパラメータの調整なしに自動スケーリングを実装する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>作業の到着に関係なく固定スケジュールでキュー・テーブル・パートナーのエンドポイントをポーリングし、一定の速度でリソースを消費する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>断続的に来る作業のために常時稼働のリスナーや長時間実行のプロセスを維持する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コンポーネントを同期的に連鎖させ、各コンポーネントが下流の応答を待つ間コンピューティングを保持する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>イベントルーターやキューを追加しても、コンシューマーがイベント数やキューの深さのメトリクスでスケールしないため、疎結合がホップを増やすだけでアイドル容量が減らない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>供給を実需要に密接に合わせ、アイドルや低使用率のリソースを最小化できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>使用率が上がり、環境影響が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動スケーリングにより需要急増時のワークロードの性能が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>変動するワークロードの手作業による容量管理の必要性が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ワークロードが十分にスケールしていても残る、ポーリングと待機のリソースコストがなくなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>プロデューサーとコンシューマーを疎結合にし、各コンポーネントがリクエストの連鎖全体のピークではなく自らの需要に合わせてプロビジョニングされる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>実際に消費したリソースだけに支払うため、運用コストが下がる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ワークロードの需要パターンを分析する</li><li>ワークロードに適した弾力的なサービスを選ぶ</li><li>ポーリングと待機をイベント駆動の呼び出しに置き換える</li><li>EC2ベースのワークロードでは自動スケーリングの仕組みを設定する</li><li>予測可能なパターンのワークロードに予測スケーリングを実装する</li><li>スケーリングの挙動をテストし構成を最適化する</li><li>ストレージを適切なサイズにする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Step Functions</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/get-started-with-ec2-auto-scaling.html" target="_blank" rel="noopener">Get started with Amazon EC2 Auto Scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/serverless/" target="_blank" rel="noopener">Serverless on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/compute/introducing-native-support-for-predictive-scaling-with-amazon-ec2-auto-scaling/" target="_blank" rel="noopener">Introducing Native Support for Predictive Scaling with Amazon EC2 Auto Scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/storage/automating-amazon-ebs-volume-resizing-with-aws-step-functions-and-aws-systems-manager/" target="_blank" rel="noopener">Automating Amazon EBS volume resizing with AWS Step Functions and AWS Systems Manager</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/event-driven-architecture/" target="_blank" rel="noopener">What is an Event-Driven Architecture?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html" target="_blank" rel="noopener">What Is Amazon EventBridge?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html" target="_blank" rel="noopener">Amazon SQS short and long polling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html" target="_blank" rel="noopener">Scaling policy based on Amazon SQS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/containers/maximize-amazon-eks-efficiency-how-auto-mode-graviton-and-spot-work-together/" target="_blank" rel="noopener">Maximize Amazon EKS efficiency: How Auto Mode, Graviton, and Spot work together</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/events/approved/reinvent-2025/reinvent/2024/slides/cmp/CMP408_Amazon-EC2-flex-instances-Deliver-performance-at-lower-cost.pdf" target="_blank" rel="noopener">AWS re:Invent 2024 - Amazon EC2 Flex instances: Deliver performance at lower costs</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="SUS02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SUS02 一覧へ</span></a>
+            <a class="next" href="SUS02-BP02.html"><span><small>次へ</small>SUS02-BP02 開発・ビルド・テストのリソースを動的にプロビジョニングする</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

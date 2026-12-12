@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="効率的なデータ管理と処理は、不要なストレージと計算の要件を減らすことで持続可能性に影響します。データライフサイクルポリシーを実装して冗長または旧式のデータを排除し、機能を保ちつつストレージを最小化するファイル形式と圧縮技術を選びます。分散システムは、処理をデータの近くに置き、アーキテクチャ全体でリソースの使用を最適化するよう慎重に設計します。">
+    <title>SUS04 データと処理を最適化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sus">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../06-sustainability.html">持続可能性の柱</a></li><li aria-current="page">SUS04 データと処理を最適化する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-database header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SUS04</span></div>
+        <h1>データと処理を最適化する</h1>
+        <p class="title-en">Optimize data and processing</p>
+        <div class="header-description"><p>効率的なデータ管理と処理は、不要なストレージと計算の要件を減らすことで持続可能性に影響します。データライフサイクルポリシーを実装して冗長または旧式のデータを排除し、機能を保ちつつストレージを最小化するファイル形式と圧縮技術を選びます。分散システムは、処理をデータの近くに置き、アーキテクチャ全体でリソースの使用を最適化するよう慎重に設計します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sus04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SUS04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>現在のビジネス目的に役立つデータだけを保持し、すべてのデータセットに所有者と保持期間を割り当て、ライフサイクルルールで古くなったデータをアーカイブまたは削除している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ファイル形式と圧縮がアクセスパターンに合い、トランザクション・分析・アーカイブの各データのストレージ・転送・処理に必要最小限のリソースしか使わない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>処理コードが効率的なアルゴリズムとライブラリを優先し、デフォルトですべてをスキャンせず、問いに必要なデータだけを処理する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>分散システムがコンポーネントを使用するデータの近くに配置し、必要以上に頻繁な通信をせず、ワークロードが本当に必要とする程度にだけ分散している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ネットワークトポロジーがデータフローを反映し、アベイラビリティーゾーン間やリージョン間のトラフィックを最小化している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>所有者も目的もないままデータを無期限に保存し、冗長・旧式・些末・ダーク（存在が把握されていない）なデータが気付かれずに蓄積し、レプリケーションやバックアップにも広がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>保持期間をビジネス価値や規制のニーズではなく慣習で設定し、自動化なしの一度きりの削除では数か月で無駄が戻る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>CSVやJSONなどの汎用形式をすべてのデータに使い、分析クエリが行全体をスキャンし、構造化データが必要以上に冗長な形でネットワークを移動する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>1つの圧縮アルゴリズムをすべてに適用し、コールドデータでストレージを無駄にするか、ホットデータの読み取りのたびに解凍でプロセッサーサイクルを無駄にする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>シンプルまたは少量のワークロードを凝った分散設計で動かし、ネットワーク呼び出し・シリアル化・協調のコストが分散による節約を上回る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>計算をデータのもとへ移さず大量のデータを中央の処理系に移動し、非同期パターンなら待機をなくせる場面で同期的に通信する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SUS04-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-trash-can lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS04-BP01</div><h3>不要なデータを排除する</h3></div>
+                </div>
+                <p class="lc-en">Eliminate unnecessary data</p>
+                <p class="lc-desc">冗長・旧式・些末、あるいは単に正体不明なものなど、もはやビジネス目的に役立たないデータを排除し、ワークロードのストレージ要件と関連する環境影響を減らします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS04-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-zipper lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS04-BP02</div><h3>適切なファイル形式・圧縮・ソフトウェア実装を選ぶ</h3></div>
+                </div>
+                <p class="lc-en">Select appropriate file formats, compression, and software implementation</p>
+                <p class="lc-desc">必要な機能を保ちながら、ワークロードが消費するストレージと処理のリソースを最小化するファイル形式・エンコーディング・圧縮技術・ソフトウェア実装を選びます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS04-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-circle-nodes lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS04-BP03</div><h3>分散システムを適切に実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement distributed systems appropriately</p>
+                <p class="lc-desc">効率的な分散システムの設計では、どのコンポーネントを分散させるか、どこに配置するかの両方を慎重に検討する必要があります。適切に設計された分散システムは、処理をデータの近くに置き、データの移動を最小化し、コンポーネント間の通信パターンを最適化することで、リソース消費を大きく減らせます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../06-sustainability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>持続可能性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

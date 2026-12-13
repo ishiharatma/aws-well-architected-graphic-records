@@ -4,6 +4,8 @@ _*/
 
 # 集計Python
 *.py
+# ただし、ページ生成ツールは管理対象にする
+!tools/wa_build/*.py
 
 # Ignore AWS CLI v2 files
 .aws/config

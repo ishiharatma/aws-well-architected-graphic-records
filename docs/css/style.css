@@ -110,6 +110,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--orange);
   margin-bottom: 14px;
   display: block;
+  width: fit-content;   /* 幅いっぱいにしない(拡大・バウンドの基準点がずれて、アイコンが左へ動くのを防ぐ) */
 }
 .header h1 {
   font-family: var(--font-hand);

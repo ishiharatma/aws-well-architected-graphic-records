@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZW4YZ13LS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HZW4YZ13LS');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="需要が変動する、または予測できないワークロードでは、サーバーレスと自動スケーリングで弾力性を実装し、インフラが実需要に動的に合わせられるようにします。リソースは必要なときだけ消費され、低稼働時には自動で縮小されるため、アイドル容量と無駄が大きく減ります。イベント駆動アーキテクチャはさらに一歩進み、作業を検知するためにコンポーネントを常時動かすのではなく、イベントの到着が処理するリソースを起動します。これにより、まだ来ていない作業を確認するポーリングループと、同期的なリクエストの連鎖での待機という、自動スケーリングだけでは解決できない2つの無駄がなくなります。プロデューサーとコンシューマーが疎結合になるため、それぞれが自らの需要シグナルでスケールできます。">

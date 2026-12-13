@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZW4YZ13LS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HZW4YZ13LS');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="再試行は一時的な障害から回復しますが、制御されていない再試行は小さな不具合を大きな障害に変えます。指数バックオフで間隔を徐々に延ばし、ジッターで間隔をランダム化し、試行回数の合計に上限を設けます。制御された再試行はリソースを解放し、苦しんでいるシステムに回復の時間を与えます。">

@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZW4YZ13LS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HZW4YZ13LS');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="タイムアウトのない呼び出しは永遠に待ち続け、依存先が不調な間リソースを占有します。プロセス境界を越えるすべての呼び出しに接続タイムアウトとリクエストタイムアウトの両方を設定・検証し、フレームワークのデフォルトに頼らないようにします。デフォルトはワークロードを反映しておらず、無限だったりサービス目標よりはるかに長かったりします。">

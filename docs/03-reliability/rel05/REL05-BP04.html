@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZW4YZ13LS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HZW4YZ13LS');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="サービスが正常に応答できないとき、フェイルファストはリクエストに紐づくリソースを解放し、負荷のかかったサービスの回復を助けます。通常は成功するが急増時に遅れるサービスでは、キューでリクエストをバッファリングしクライアントが先に進めるようにします。どちらも信頼性を高めますが、古いリクエストを処理しないようキューの滞留を管理した場合に限ります。">

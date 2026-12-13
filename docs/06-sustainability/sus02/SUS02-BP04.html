@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZW4YZ13LS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HZW4YZ13LS');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="多くのワークロードは、常時動く定常状態のベースロードと、その上で増減する変動需要の2種類の需要を組み合わせています。変動需要は弾力性（SUS02-BP01）で扱います。過大なベースラインには毎日毎時間支払うため、同じ割合の無駄でも、短時間しか動かないコンポーネントよりベースロードの方が年間ではるかに多くのリソースになります。ベースロードを特定すると、適正サイズ化の効果が最も大きい場所と、コミットできるほど安定した需要の量が分かります。ベースラインを理解し適正サイズにしたら、ワークロードの進化を制約せずに支払う料金を下げるコミットメントでカバーします。Compute Savings Plansはインスタンスファミリー・サイズ・OS・テナンシー・リージョンに関係なく適用され、AWS FargateとAWS Lambdaにも及ぶため、後でより効率的なインスタンス世代・AWS Graviton・サーバーレスに移行できます。2つの判断は分けて考えます。コミットメントは使用料金を下げ、キャパシティ予約は特定のアベイラビリティーゾーンで容量を確保しますが、それ自体に割引はありません。多くの定常ワークロードに必要なのはコミットメントだけであり、キャパシティ予約は確実性が必要な場合にのみ作成します。">

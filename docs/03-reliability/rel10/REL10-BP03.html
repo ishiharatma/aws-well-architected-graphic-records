@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HZW4YZ13LS"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HZW4YZ13LS');
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="共有コンポーネントの障害は、ワークロードが処理するすべてのリクエストに広がる可能性があります。バルクヘッドアーキテクチャ（セルベースアーキテクチャ）は、ワークロードをそれぞれがリクエストの一部を処理する独立したインスタンスに分割します。インスタンスは状態を共有しないため、障害はその1つに限定され、ほとんどのリクエストは影響を受けずに処理され続けます。この封じ込めは、他の方法では分離しにくい障害にも有効です。">

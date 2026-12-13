@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="レジリエンスを考慮して設計したワークロードと、レジリエンスが実証されたワークロードは同じではありません。潜在的なバグ、性能のボトルネック、テストされていない復旧経路は、実際の負荷や障害で露呈するまで隠れたままで、たいていコストが最も高い本番で表面化します。テストは、設計したレジリエンスと実際のレジリエンスの差を埋めます。">
+    <title>REL12 信頼性をテストする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL12 信頼性をテストする</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-flask header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL12</span></div>
+        <h1>信頼性をテストする</h1>
+        <p class="title-en">Test reliability</p>
+        <div class="header-description"><p>レジリエンスを考慮して設計したワークロードと、レジリエンスが実証されたワークロードは同じではありません。潜在的なバグ、性能のボトルネック、テストされていない復旧経路は、実際の負荷や障害で露呈するまで隠れたままで、たいていコストが最も高い本番で表面化します。テストは、設計したレジリエンスと実際のレジリエンスの差を埋めます。</p><p>この能力は、調査用プレイブックの文書化、構造化された分析によるインシデントからの学習、測定可能な目標に対するスケーリングと性能の検証、想定外の障害モードを明らかにする統制されたフォールトインジェクション、定期的なゲームデイでの障害対応のリハーサルを扱います。ワークロードは変化し昨日の証拠は失効するため、これらのテストを頻繁に実行します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel12.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL12)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>既知の障害シナリオには、対応者を導く文書化された生きたプレイブックがあり、次第に自動化として実行されるようになっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>顧客に影響したすべてのイベントについて、非難しない構造化された分析を行い、根本原因を見つけて是正措置を完了まで推進する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>スケーリングと性能の目標が測定可能な目標として表され、顧客が限界に達する前に、ピーク・スパイク・ストレスの負荷で検証されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レジリエンスは想定ではなく、本番に近い環境で実行する統制されたフォールトインジェクション実験で実証されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>チームは定期的に障害対応をリハーサルし、その教訓を設計・ランブック・標準に反映している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデントが起きるまで調査方法を文書化せず、対応がオンコール担当者次第になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデント後のレビューが最初のきっかけで止まったり非難の場になったりして、根本原因が残り同じ障害が再発する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>規模の小さい環境や目標を定めずに負荷テストを実行し、結果が本番を予測せず合否の判定もできない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>停止条件や定常状態のメトリクスなしにフォールトインジェクション実験を実行し、統制された実験がインシデントになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>復旧手順を書いても一度もリハーサルせず、実際のイベントで初めて必要になったときに失敗する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>テストを繰り返す実践ではなく一度きりのゲートとして扱い、ワークロードの変化とともに証拠が古くなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL12-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book-open-reader lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL12-BP01</div><h3>プレイブックを使用して障害を調査する</h3></div>
+                </div>
+                <p class="lc-en">Use playbooks to investigate failures</p>
+                <p class="lc-desc">プレイブックは、障害シナリオの検知・分析・封じ込め・解決を通じて対応者を導きます。プレイブックによりインシデントの診断時間が短くなり、調査を再現可能にできます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL12-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-person-chalkboard lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL12-BP02</div><h3>インシデント後の分析を実施する</h3></div>
+                </div>
+                <p class="lc-en">Perform post-incident analysis</p>
+                <p class="lc-desc">インシデント後の分析は、顧客に影響したイベントを構造的にレビューし、寄与要因を見つけて再発を防ぐものです。うまく行えば、同じ設計を共有するすべてのワークロードに持続的な改善をもたらし、インシデントの繰り返しを避けられます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL12-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gauge-high lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL12-BP03</div><h3>スケーラビリティと性能の要件をテストする</h3></div>
+                </div>
+                <p class="lc-en">Test scalability and performance requirements</p>
+                <p class="lc-desc">スケーラビリティと性能のテストは、顧客が限界に達する前に、現実的な負荷の下でワークロードがスループット・レイテンシー・スケーリングの目標を満たすことを検証します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL12-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-burst lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL12-BP04</div><h3>カオスエンジニアリングを使用してレジリエンスをテストする</h3></div>
+                </div>
+                <p class="lc-en">Test resilience using chaos engineering</p>
+                <p class="lc-desc">カオスエンジニアリングは、統制された障害をシステムに注入し、現実の中断に耐えて回復できることを検証します。本番または本番に近い環境でこれらの実験を定期的に実行することで、復旧の仕組みが機能するという確信を築きます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL12-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chess lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL12-BP05</div><h3>ゲームデイを定期的に実施する</h3></div>
+                </div>
+                <p class="lc-en">Conduct game days regularly</p>
+                <p class="lc-desc">ゲームデイは、実際のイベントと同じ人員と手順を使い、本番に似た環境でシミュレートした障害にチームが対応する計画的な演習です。このような練習により、インシデント対応が日常的な活動になります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="火災・洪水・停電・ネットワーク障害・人為的ミスは、データセンターや地域全体を停止させる可能性があります。ワークロードのコンピューティングとデータを複数の分離された拠点に分散すると、この単一障害点がなくなり、1拠点が故障してもワークロードは利用可能なままです。適切な拠点数は、ビジネスが許容できるダウンタイムとデータ損失によって決まります。">
+    <title>REL10-BP01 ワークロードを複数の拠点にデプロイする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL10.html">REL10 障害分離を使用してワークロードを保護する</a></li><li aria-current="page">REL10-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-map-location-dot header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL10-BP01</span></div>
+        <h1>ワークロードを複数の拠点にデプロイする</h1>
+        <p class="title-en">Deploy the workload to multiple locations</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 火災・洪水・停電・ネットワーク障害・人為的ミスは、データセンターや地域全体を停止させる可能性があります。ワークロードのコンピューティングとデータを複数の分離された拠点に分散すると、この単一障害点がなくなり、1拠点が故障してもワークロードは利用可能なままです。適切な拠点数は、ビジネスが許容できるダウンタイムとデータ損失によって決まります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel10-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL10-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>本番ワークロードが少なくとも2つの分離された拠点で稼働し、1拠点の障害でワークロードが停止しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データがそれらの拠点間でレプリケートされ、書き込み先とレプリケーションにかかる時間を把握している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>拠点戦略が、最も複雑な選択肢を既定とするのではなくワークロードのレジリエンス要件に合っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>1拠点が不調になると、トラフィックが自動で正常な拠点へ切り替わる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>本番ワークロードを単一のAZで実行する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>マルチAZ設計で要件を満たせるのにマルチリージョン構成を採用し、何の利益もなく追加のコストと複雑さを抱える。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>拠点間でデプロイとデータの同期がずれ、設定のドリフトやレプリケーション不足が生じる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>レジリエンス要件が異なるコンポーネント間の依存関係を無視し、1つの弱いコンポーネントがワークロード全体を損なう。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>あるリージョンのコンポーネントが別リージョンのコンポーネントに依存し、両者が結合して信頼性が弱まる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>単一拠点に影響する停電、環境制御の故障、自然災害、上流サービスの障害、ネットワークの問題にワークロードが耐えられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>同等のリソースがすでに別の場所で稼働しているため、拠点の長期障害後もサービスを復旧できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>より大きなキャパシティプールを利用できるため、コンピューティング起動時の容量不足エラーの可能性が下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>拠点戦略を要件に合わせることで、不要なレジリエンスにコストを払わずに済む。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>利用可能な拠点を決める</li><li>マルチAZとマルチリージョンのどちらにするかを選ぶ</li><li>コンピューティングを複数のAZに分散する</li><li>データを複数のAZにレプリケートする</li><li>リージョン内でDNSフェイルオーバーを設定する</li><li>コードとイメージをリージョン間でレプリケートする</li><li>各リージョンにコンピューティングと設定をデプロイする</li><li>リージョン間でデータをレプリケートしトラフィックをルーティングする</li><li>フォールトインジェクションでマルチAZ設計を検証する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon ECS</span><span class="keyword-tag">Amazon EKS</span><span class="keyword-tag">Amazon Route 53 health checks</span><span class="keyword-tag">AWS CloudFormation StackSets</span><span class="keyword-tag">Amazon DynamoDB global tables</span><span class="keyword-tag">AWS Fault Injection Service</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/about-aws/global-infrastructure" target="_blank" rel="noopener">AWS Global Infrastructure</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/availability-zones.html" target="_blank" rel="noopener">Availability Zones</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/disaster-recovery-resiliency.html" target="_blank" rel="noopener">Resilience in Amazon EC2 Auto Scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/ec2/userguide/auto-scaling-benefits.html#arch-AutoScalingMultiAZ" target="_blank" rel="noopener">Auto Scaling benefits for application architecture</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/imagebuilder/latest/userguide/how-image-builder-works.html#image-builder-distribution" target="_blank" rel="noopener">How EC2 Image Builder works - EC2 Image Builder</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-placement.html" target="_blank" rel="noopener">How Amazon ECS places tasks on container instances</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/security-resilience.html" target="_blank" rel="noopener">Resilience in AWS Lambda</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html" target="_blank" rel="noopener">Replicating objects within and across Regions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication.html" target="_blank" rel="noopener">Private image replication in Amazon ECR</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html" target="_blank" rel="noopener">Global tables - multi-active, multi-Region replication</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="REL10.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL10 一覧へ</span></a>
+            <a class="next" href="REL10-BP02.html"><span><small>次へ</small>REL10-BP02 単一の拠点に制約されるコンポーネントの復旧を自動化する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

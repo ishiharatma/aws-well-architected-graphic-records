@@ -3,73 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>パフォーマンス効率性の柱 - AWS Well-Architected Framework</title>
-    <link rel="stylesheet" type="text/css" href="../css/style.css">
+    <meta name="description" content="パフォーマンス効率の柱は、要件を満たすためにコンピューティングリソースを効率的に使用し、需要の変化や技術の進化に合わせてその効率を維持することを扱います。オンプレミスでは容量が購入時に固定され変更に時間がかかるため、性能を維持し続けることは困難です。クラウドはその制約を取り除き、この柱のプラクティスは高性能なアーキテクチャを構築し、ワークロードと利用可能な技術の変化に合わせてそれを維持するのに役立ちます。">
+    <title>パフォーマンス効率の柱 - AWS Well-Architected グラレコ</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../css/style.css">
 </head>
-<body>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../index.html">トップ</a></li><li aria-current="page">パフォーマンス効率の柱</li></ol></nav>
     <header class="header">
-        <div class="header-content">
-            <h1>
-                <i class="fa-solid fa-gauge-high fa-6x" style="color: #1B6C8C;" aria-hidden="true"></i>
-                パフォーマンス効率性の柱
-            </h1>
-            <p class="header-subtitle">Performance Efficiency Pillar</p>
-            <p class="header-date">最終更新: 2025年9月6日</p>
-        </div>
+        <i class="fa-solid fa-gauge-high header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <h1>パフォーマンス効率の柱</h1>
+        <p class="title-en">Performance efficiency</p>
+        <div class="header-description"><p>パフォーマンス効率の柱は、要件を満たすためにコンピューティングリソースを効率的に使用し、需要の変化や技術の進化に合わせてその効率を維持することを扱います。オンプレミスでは容量が購入時に固定され変更に時間がかかるため、性能を維持し続けることは困難です。クラウドはその制約を取り除き、この柱のプラクティスは高性能なアーキテクチャを構築し、ワークロードと利用可能な技術の変化に合わせてそれを維持するのに役立ちます。</p><p>この柱は5つの能力（カテゴリ）で構成され、それぞれにベストプラクティスがあります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
     </header>
 
-    <main class="main-content">
-        <div class="coming-soon-container">
-            <div class="coming-soon-card">
-                <div class="mega-icon-container">
-                    <i class="fa-solid fa-hammer fa-5x" style="color: #BF8136;" aria-hidden="true"></i>
-                    <h2>準備中</h2>
-                </div>
-                
-                <div class="card-content">
-                    <p>パフォーマンス効率性の柱のコンテンツを準備中です。</p>
-                    <p>しばらくお待ちください。</p>
-                </div>
+    <main id="main" class="main-content">
 
-                <div class="speech-bubble">
-                    <span class="handwritten">
-                        <i class="fa-solid fa-clock fa-lg" style="color: #BF8136;"></i>
-                        コンテンツ作成中です！
-                        <br>
-                        もう少しお待ちください
-                    </span>
-                </div>
-            </div>
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">カテゴリ</span></div>
+            <div class="stat"><span class="num">26</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">13</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">10</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：低</span></div>
         </div>
+        <h2 class="section-title"><i class="fa-solid fa-compass" aria-hidden="true"></i> 設計原則 <small style="font-size:15px;color:#777;font-style:italic;">Design principles</small></h2>
+        <div class="section-layout">
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-handshake-angle fa-5x" aria-hidden="true"></i>
+                    <h2>マネージドサービスで運用の複雑さを減らす</h2>
+                    <p class="card-sub">Use managed services to reduce operational complexity</p>
+                </div>
+                <div class="card-content"><p>複雑なタスクをクラウドベンダーに委ね、高度な技術の導入にかかる労力を減らします。NoSQLデータベース、メディアのトランスコード、機械学習など専門知識が必要な技術も、AWSでは最適化・性能調整されたサービスとして利用できます。チームはリソースのプロビジョニングと管理ではなく製品開発に集中でき、継続的に改善される性能とスケーラビリティの恩恵を受けられます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-location-dot fa-5x" aria-hidden="true"></i>
+                    <h2>顧客の近くにワークロードをデプロイする</h2>
+                    <p class="card-sub">Deploy workloads closer to your customers</p>
+                </div>
+                <div class="card-content"><p>世界中の複数のAWSリージョンにワークロードをデプロイすることで、数分でグローバルに展開できます。最小限のコストで、顧客に低いレイテンシーとより良い体験を提供できます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center fa-5x" aria-hidden="true"></i>
+                    <h2>スケーラブルなアーキテクチャを構築する</h2>
+                    <p class="card-sub">Build scalable architectures</p>
+                </div>
+                <div class="card-content"><p>多くのワークロードはアクセスパターンが変動します。クラウドでは数分でスケールアップ・ダウンできます。たとえばサーバーレスサービスを使えば、ワークロードの要件に応じてスケールし、差別化につながらない重労働を取り除けます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-flask fa-5x" aria-hidden="true"></i>
+                    <h2>より頻繁に実験する</h2>
+                    <p class="card-sub">Experiment more often</p>
+                </div>
+                <div class="card-content"><p>仮想的で自動化可能なリソースにより、異なるインスタンス・ストレージ・構成で比較テストをすばやく実行できます。実験から得た教訓を記録し、ワークロード要件の変化に合わせてアーキテクチャを継続的に微調整します。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-gears fa-5x" aria-hidden="true"></i>
+                    <h2>メカニカルシンパシーを考慮する</h2>
+                    <p class="card-sub">Consider mechanical sympathy</p>
+                </div>
+                <div class="card-content"><p>目標に最も合った技術アプローチを使います。データベースやストレージを選ぶ際はデータアクセスパターンを考慮し、ビジネスKPIに基づいて計算ニーズに合ったコンピューティングとインスタンスタイプを選びます。データの移動とアクセスにも同じ考え方を適用し、キャッシュでデータ層への不要な往復を避けます。</p></div>
+            </section>
+            <section class="section-card reveal">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shuffle fa-5x" aria-hidden="true"></i>
+                    <h2>変化と変動する需要に備えて設計する</h2>
+                    <p class="card-sub">Design for change and variable demand</p>
+                </div>
+                <div class="card-content"><p>疎結合の分散アーキテクチャを構築し、目的別のコンポーネントが独立してスケールできるようにし、各コンポーネントの性能ニーズに応じてサーバーレスとコンテナを組み合わせます。動的スケーリング、スロットリング、ジッター付きバックオフ、ロードシェディング、サーキットブレーカーなどの手法で、トラフィックの急増と部分的な障害に耐え、リソースを効率的に使いながら一貫した性能を維持します。</p></div>
+            </section>
+        </div>
+        <div class="section-divider"></div>
+
+        <h2 class="section-title"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> 性能要件 <small style="font-size:15px;color:#777;font-style:italic;">Performance requirements</small></h2>
+        <p class="section-lead">ビジネスニーズを反映した性能要件とKPIを設定し、性能の低下を示す許容範囲とアラートを定義します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="perf01/PERF01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clipboard-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF01</div><h3>ワークロードの性能要件を検証する</h3></div>
+                </div>
+                <p class="lc-en">Validate workload performance requirements</p>
+                <p class="lc-desc">パフォーマンス効率は、ビジネスがワークロードに実際に何を求めているかを知ることから始まります。性能要件を検証することで、技術チームとビジネス関係者が共通の言葉と目標を持ち、あらゆるレベルの判断で性能が適切に重視されるようになります。要件が曖昧だったり推測だったりすると、チームは誤ったものを最適化し、見返りの少ないところに労力を費やします。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 4 BP（高 3 / 中 1 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> リソースの選択と設定 <small style="font-size:15px;color:#777;font-style:italic;">Resource selection and configuration</small></h2>
+        <p class="section-lead">ワークロードに最も合ったコンピューティングとハードウェアアクセラレーター、目的別のデータストアとキャッシュ戦略、レイテンシーとスループットの要件を満たすネットワーク機能を選択・設定します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="perf02/PERF02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-microchip lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF02</div><h3>コンピューティングとハードウェア</h3></div>
+                </div>
+                <p class="lc-en">Compute and hardware</p>
+                <p class="lc-desc">ワークロードが動くコンピューティングは、性能・コスト・必要な運用労力の上限を決めます。適切な選択は、トラフィックの到着の仕方、処理の実行時間、保持する状態の量、需要変動の激しさなど、ワークロードの実際の挙動によって決まります。証拠ではなく習慣で選んだコンピューティングは性能を取りこぼし、本番に入ると元に戻すのに大きなコストがかかります。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 3 / 中 2 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="perf03/PERF03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-database lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF03</div><h3>データ管理</h3></div>
+                </div>
+                <p class="lc-en">Data management</p>
+                <p class="lc-desc">ワークロードに適したデータ管理ソリューションは、データの形とワークロードの使い方、つまりデータの種類、ランダムかシーケンシャルかというアクセス、求められるスループットとレイテンシー、読み取りと更新の頻度、必要な耐久性と可用性によって決まります。これらすべてにうまく対応できる単一のストレージ技術はないため、画一的な選択は性能を落としコストを上げるトレードオフを強います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 2 / 中 3 / 低 0）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="perf04/PERF04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-tower-broadcast lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04</div><h3>ネットワークとコンテンツ配信</h3></div>
+                </div>
+                <p class="lc-en">Networking and content delivery</p>
+                <p class="lc-desc">ネットワークは分散ワークロードのあらゆる部分の間にあるため、ネットワークの判断がユーザーの体験するレイテンシー・スループット・信頼性を決めます。適切なネットワークソリューションは、レイテンシー・帯域幅・スループット・ジッターのうちワークロードが何に敏感かで決まります。ユーザー・データ・リソース間の物理的な距離は、どんなチューニングでも消せないレイテンシーの下限を作りますが、エッジロケーションと慎重な配置で相殺できます。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 7 BP（高 4 / 中 2 / 低 1）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> 監視・テスト・改善 <small style="font-size:15px;color:#777;font-style:italic;">Monitor, test, and improve</small></h2>
+        <p class="section-lead">データに基づくアプローチで高性能なアーキテクチャを構築します。最も重要な箇所で性能を監視し、ワークロードをテスト・評価し、ユーザーに影響する前に問題を修正します。</p>
+        <div class="link-grid">
+            <a class="link-card reveal" href="perf05/PERF05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-spin lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF05</div><h3>ワークロードの性能を監視・テスト・改善する</h3></div>
+                </div>
+                <p class="lc-en">Monitor, test, and improve workload performance</p>
+                <p class="lc-desc">ワークロードの性能要件を一度満たすことと、長期にわたって満たし続けることは同じではありません。トラフィックは増え、依存先は変わり、ワークロードの下のインフラも進化します。この能力は、重要な経路の計装、代表的な条件でのワークロード全体のテスト、選択したインシデントの調査、ガードレール付きの修復の自動化、コンポーネントの最新化、メトリクスとアラームの見直しという、構築から運用・最適化までの性能のライフサイクルを扱います。</p>
+                <div class="lc-foot"><span><i class="fa-solid fa-list-check" aria-hidden="true"></i> 5 BP（高 1 / 中 2 / 低 2）</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../index.html"><i class="fa-solid fa-house" aria-hidden="true"></i><span>トップへ戻る</span></a>
+            <span></span>
+        </nav>
     </main>
-
-    <style>
-        .coming-soon-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 60vh;
-            padding: 20px;
-        }
-
-        .coming-soon-card {
-            background-color: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 500px;
-        }
-
-        .coming-soon-card .card-content p {
-            font-size: 18px;
-            margin: 10px 0;
-            color: #333;
-        }
-    </style>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../js/main.js"></script>
 </body>
 </html>

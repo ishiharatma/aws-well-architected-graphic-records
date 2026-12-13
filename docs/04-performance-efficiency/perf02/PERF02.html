@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードが動くコンピューティングは、性能・コスト・必要な運用労力の上限を決めます。適切な選択は、トラフィックの到着の仕方、処理の実行時間、保持する状態の量、需要変動の激しさなど、ワークロードの実際の挙動によって決まります。証拠ではなく習慣で選んだコンピューティングは性能を取りこぼし、本番に入ると元に戻すのに大きなコストがかかります。">
+    <title>PERF02 コンピューティングとハードウェア - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li aria-current="page">PERF02 コンピューティングとハードウェア</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-microchip header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF02</span></div>
+        <h1>コンピューティングとハードウェア</h1>
+        <p class="title-en">Compute and hardware</p>
+        <div class="header-description"><p>ワークロードが動くコンピューティングは、性能・コスト・必要な運用労力の上限を決めます。適切な選択は、トラフィックの到着の仕方、処理の実行時間、保持する状態の量、需要変動の激しさなど、ワークロードの実際の挙動によって決まります。証拠ではなく習慣で選んだコンピューティングは性能を取りこぼし、本番に入ると元に戻すのに大きなコストがかかります。</p><p>この能力は、各コンポーネントのコンピューティングモデルとハードウェアの選択、リソースの稼働状況とアイドル状況を示すメトリクスの収集、実際の負荷に追従する適正サイズ化とスケーリング、適した処理の専用アクセラレーターへのオフロードを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各コンポーネントは、その挙動にトレードオフが合ったコンピューティングモデルで動作し、より適合する場合は複数のモデルを使い分けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンピューティングの判断が、習慣や慣れではなく、リソース使用率とアプリケーションの挙動の両方を含む測定されたワークロード特性と継続的なメトリクスに基づいている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロビジョニングした容量が実際の需要と一致し、アイドルな過剰プロビジョニングも性能を制限する不足も続かない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>負荷の変化に応じて容量が自動調整され、ピーク容量に常時コストを払わずにピーク時の性能を保つ。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>並列ハードウェアの恩恵を受ける処理は、稼働率を保ちアイドル時には解放されるアクセラレーターで実行し、CPUに適した処理は汎用コンピューティングに残す。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>需要の変化や新しい選択肢の登場に応じて、コンピューティングの選択・サイズ・スケーリングポリシーを見直し、長期にわたって効率を保つ。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>習慣やオンプレミスからの持ち越しでコンピューティングを選び、トラフィックパターンに合い安価なクラウドネイティブの選択肢を見逃す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>管理の簡素化のために単一のインスタンスファミリーやサービスを全ワークロードで標準化し、合わない構成を強いて、より新しくコスト効率の良い世代を使えなくする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>デフォルトのメトリクスだけを収集し、メモリなどのゲスト内シグナルやキューの深さなどのワークロード固有のシグナルが、障害を起こすまで見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>容量を一度決めたまま放置し、過剰なリソースが費用を無駄にし、不足したリソースが顧客体験を劣化させる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>実際の負荷を追跡しないメトリクスでスケールしたり、スケールアウトだけをテストしたりして、容量が振動したり解放されなかったり、スケールイン時に処理中の作業を失ったりする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ベンチマークや使用率の監視なしにアクセラレーテッドハードウェアを運用し、高価な容量がアイドルになったり、汎用プロセッサの方が効率的な処理を担ったりする。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="PERF02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-server lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF02-BP01</div><h3>ワークロードに最適なコンピューティングの選択肢を選ぶ</h3></div>
+                </div>
+                <p class="lc-en">Select the best compute options for your workload</p>
+                <p class="lc-desc">選択するコンピューティングモデルが、ワークロードの性能・コスト・運用労力を決めます。常時稼働するもの、イベントに反応するもの、大量のバッチを処理するものなど、ワークロードの形はさまざまです。コンピューティングモデルをその形に合わせることで、容量や運用者の時間を無駄にせずに高い性能を発揮できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-column lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF02-BP02</div><h3>コンピューティング関連のメトリクスを収集する</h3></div>
+                </div>
+                <p class="lc-en">Collect compute-related metrics</p>
+                <p class="lc-desc">コンピューティングのメトリクスは、リソースがどれだけ稼働し、どこで停滞しているかを示します。継続的に収集し、ユーザーや予算に影響する前にボトルネックとアイドル容量を見つけます。適正サイズ化とスケーリングの判断はこれらのメトリクスに依存します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF02-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-ruler lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF02-BP03</div><h3>コンピューティングリソースを設定し適正サイズにする</h3></div>
+                </div>
+                <p class="lc-en">Configure and right-size compute resources</p>
+                <p class="lc-desc">適正サイズ化は、コンピューティングの種類と量をワークロードの実際の使用量に合わせることです。多すぎればアイドル容量に費用を払い、少なすぎれば性能が劣化しユーザーが影響を受けます。需要とインスタンスの選択肢は変わるため、定期的に適正サイズ化を見直して性能とコストを改善します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF02-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-up-down lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF02-BP04</div><h3>コンピューティングリソースを動的にスケールする</h3></div>
+                </div>
+                <p class="lc-en">Scale your compute resources dynamically</p>
+                <p class="lc-desc">動的スケーリングは負荷の変化に応じてコンピューティングを自動で増減し、ピーク容量に常時コストを払わずにピーク時の性能を保ちます。スケーリングが性能を保てるのは、実際の負荷を反映するメトリクスを追跡し、作業を失わずにスケールアウトとスケールインの両方を処理できる場合だけです。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF02-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bolt lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF02-BP05</div><h3>最適化されたハードウェアベースのコンピューティングアクセラレーターを使用する</h3></div>
+                </div>
+                <p class="lc-en">Use optimized hardware-based compute accelerators</p>
+                <p class="lc-desc">汎用プロセッサよりも専用ハードウェアではるかに速く動くワークロードもあります。GPUや専用チップなどのアクセラレーターは、モデルのトレーニングやメディア処理などの大規模並列処理を、CPUでは及ばないスループットで処理します。汎用プロセッサより高価なため、アプリケーションが処理をオフロードして稼働率を保つ場合にのみ見合います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../04-performance-efficiency.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>パフォーマンス効率の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

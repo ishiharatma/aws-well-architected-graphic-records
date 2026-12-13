@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ネットワーク保護とは、ワークロードのどのコンポーネントが互いに到達でき、どのトラフィックがその間を通過できるかを制御する方法です。多層防御の一部としてアイデンティティとアクセスの制御を補完します。アイデンティティは誰がアクションを呼び出せるかを決め、ネットワークはどのコンポーネントがそもそも通信できるかを決めます。すべてのリソースが互いに到達できるフラットなネットワークは封じ込めを提供せず、1つの不正アクセスがその背後のすべてを露出させます。">
+    <title>SEC05 ネットワークの保護 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC05 ネットワークの保護</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-network-wired header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC05</span></div>
+        <h1>ネットワークの保護</h1>
+        <p class="title-en">Protecting networks</p>
+        <div class="header-description"><p>ネットワーク保護とは、ワークロードのどのコンポーネントが互いに到達でき、どのトラフィックがその間を通過できるかを制御する方法です。多層防御の一部としてアイデンティティとアクセスの制御を補完します。アイデンティティは誰がアクションを呼び出せるかを決め、ネットワークはどのコンポーネントがそもそも通信できるかを決めます。すべてのリソースが互いに到達できるフラットなネットワークは封じ込めを提供せず、1つの不正アクセスがその背後のすべてを露出させます。</p><p>効果的なネットワーク保護では、ネットワークを単一の境界ではなく境界の集合として扱います。コンポーネントを機能・扱うデータの機密度・振る舞いでグループ化し、各境界に制御を置いて認可されたフローだけを通します。トラフィックは期待されるパターンに照らして検査され、機密データに近づくほど保護が厳しくなります。これらの制御は多くのアカウントにまたがり時間とともに変わるため、手作業で設定するのではなく、コードとして表し自動化でデプロイするのが最も信頼できます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのコンポーネントを、機能・データの機密度・振る舞いを反映した分離されたネットワーク層にグループ化し、すべての境界に制御ポイントを置いている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インターネットに面したコンポーネントを内部のものから分離し、公開の入口に到達した者が機密システムへ自由に移動できないようにしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが実際に必要とするフローだけを双方向で許可し、層内と層間のネットワーク経路に最小権限を適用している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>層をまたぐトラフィックを、明示的なルール・最新の脅威インテリジェンス・通常の振る舞いのベースラインに照らして検査し、最も機密性の高いデータの近くで保護を厳しくしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ネットワーク保護をバージョン管理されたテンプレートとして定義し、デプロイ前に検証し、自動化されたパイプラインでアカウントをまたいで一貫して展開している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>制御の所有権を中央チームとワークロードチームの間で意図的に分担し、保護が標準化されつつワークロード固有のニーズにも対応できている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>リソースが内部境界のない単一のフラットなネットワークを共有し、1つのコンポーネントへの不正アクセスが他のすべてのコンポーネントへの明確な経路になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>公開の入口とプライベートなリソースを分ける境界がないため、内部コンポーネントがインターネットに直接露出する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>内部にあるトラフィックはすでに信頼できるという前提で、層の境界だけに制御を適用し内部のフローを制限しない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>制御がイングレスだけをカバーしエグレスをカバーしないため、不正に制御されたコンポーネントが妨げられずにデータを外部へ送ったり外部のコマンドチャネルに到達したりできる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>トラフィックをポートとプロトコルだけでフィルタリングし、不正なトラフィックが許可された経路を再利用して紛れ込み、通常のトラフィックのベースラインがないため異常に気付かない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ワークロードごとに手作業でネットワーク保護を設定し、環境間でずれ、意図しない変更が誰にも気付かれずに保護を弱める。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC05-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-layer-group lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC05-BP01</div><h3>ネットワーク層を作成する</h3></div>
+                </div>
+                <p class="lc-en">Create network layers</p>
+                <p class="lc-desc">データの機密度とアクセスのニーズに基づいて、ワークロードのコンポーネントをネットワーク層にグループ化します。公開ウェブエンドポイントなどインターネットからのトラフィックを受け入れる必要があるコンポーネントを、データベースなど内部でしか通信しないものから分離します。このグループ化で境界が生まれ、そこに制御を置いて、権限のないユーザーが機密システムへ向かう経路を制限します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC05-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-traffic-light lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC05-BP02</div><h3>ネットワーク層内のトラフィックフローを制御する</h3></div>
+                </div>
+                <p class="lc-en">Control traffic flow within your network layers</p>
+                <p class="lc-desc">各ネットワーク層内でトラフィックをセグメント化し、ワークロードが必要とするフローだけを許可します。まず環境とインターネットや他の外部システムとの間のトラフィックから始め、次に内部コンポーネント間のフローを制御します。ネットワーク経路に最小権限を適用し、インシデントの拡大範囲を限定します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC05-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC05-BP03</div><h3>検査ベースの保護を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement inspection-based protection</p>
+                <p class="lc-desc">ネットワーク層間のトラフィックを検査し、期待されるパターンに合っていることを確認します。フロー・メタデータ・振る舞いを分析してイベントを検出し対応します。トラフィックが機密データに近づくほど保護を厳しくします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC05-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC05-BP04</div><h3>ネットワーク保護を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate network protection</p>
+                <p class="lc-desc">Infrastructure as CodeとCI/CDパイプラインで、ネットワーク保護のデプロイを自動化します。自動化により、ネットワークの変更をバージョン管理し、より速くデプロイし、意図した構成からのずれを検出し、チームとアカウントをまたいで保護を再現可能にできます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

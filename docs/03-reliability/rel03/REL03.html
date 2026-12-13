@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードをどのようにサービスに分割するかで、障害の起き方・スケールの仕方・変化の仕方が決まります。モノリスはすべての機能を1つのデプロイ単位にまとめ、SOAはビジネス機能に沿った粗いサービスに、マイクロサービスはさらに細かく1つの機能ごとに分けます。小さなサービスは必要な可用性を個別に設定できますが、ワークロードは調整と障害のコストを伴う分散システムになります。">
+    <title>REL03 ワークロードのサービスアーキテクチャを設計する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL03 ワークロードのサービスアーキテクチャを設計する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-sitemap header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL03</span></div>
+        <h1>ワークロードのサービスアーキテクチャを設計する</h1>
+        <p class="title-en">Design your workload service architecture</p>
+        <div class="header-description"><p>ワークロードをどのようにサービスに分割するかで、障害の起き方・スケールの仕方・変化の仕方が決まります。モノリスはすべての機能を1つのデプロイ単位にまとめ、SOAはビジネス機能に沿った粗いサービスに、マイクロサービスはさらに細かく1つの機能ごとに分けます。小さなサービスは必要な可用性を個別に設定できますが、ワークロードは調整と障害のコストを伴う分散システムになります。</p><p>この能力は、分割レベルを意図的に選び、ビジネスドメインに沿ってサービス境界を引き、サービス間に機械可読な契約を定義することを扱います。これによりコンポーネントが独立してスケール・復旧・リリースでき、障害をワークロードの一部に封じ込められます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが、信頼性要件・チームの所有範囲・運用負荷の許容度に合った境界でコンポーネントに分割されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービス境界がビジネスドメインに沿っており、各サービスが一貫した機能を所有し、独自の信頼性要件を設定している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンポーネントは機能が許す限り疎結合かつステートレスで、独立してスケール・復旧できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのAPIがバージョニング戦略付きの文書化された機械可読な契約を公開し、提供側と利用側が互いを壊さずに変更できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>全面的な書き直しを必要とせず、利用拡大に合わせてより細かい分割へとアーキテクチャを進化させられる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>内部のモジュール性がないモノリスを作り、成長に合わせて分解する道がない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サービス同士が強く依存し、1つの障害がすべてに連鎖して、分散のコストを抱えたままモノリスの脆さを再現する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>初回リリースを急ぐプロダクトでマイクロサービスを採用し、必要になる前に分散システムのコストを払う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ユーザーインターフェースやデータベースなどの技術レイヤーで境界を引き、1つのビジネス変更が多くのチームに波及する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共有ドメインライブラリがサービスを結合させ、あるドメインの変更が他のドメインの変更と再デプロイを強いる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>型付きスキーマやバージョニング戦略なしにAPIを公開し、利用側が足並みをそろえて更新しなければならず、統合エラーが本番で初めて現れる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-puzzle-piece lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL03-BP01</div><h3>ワークロードの分割方法を選択する</h3></div>
+                </div>
+                <p class="lc-en">Choose how to segment your workload</p>
+                <p class="lc-desc">ワークロードの分割（セグメンテーション）は、チームが作業する範囲と障害を封じ込める範囲の境界を決めます。細かく分割すると俊敏性が上がり障害の影響範囲が限定されますが、分散システムの複雑さが加わります。適切なレベルは、信頼性要件・チーム構成・吸収できる運用負荷によって決まります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-briefcase lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL03-BP02</div><h3>特定のビジネスドメインと機能に焦点を当てたサービスを構築する</h3></div>
+                </div>
+                <p class="lc-en">Build services focused on specific business domains and functionality</p>
+                <p class="lc-desc">サービス境界をどこに引くかで、チームとサービスがどれだけ独立して動けるかが決まります。ビジネスドメインに沿った境界なら、各チームが一貫した機能のまとまりを所有し、独自の信頼性要件を設定できます。UIやデータベースなどの技術レイヤーで引いた境界では、1つの変更に多くのチームの調整が必要になります。ビジネス機能に合わせることで、障害と更新を1つのドメイン内に封じ込められます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-contract lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL03-BP03</div><h3>APIごとにサービス契約を提供する</h3></div>
+                </div>
+                <p class="lc-en">Provide service contracts per API</p>
+                <p class="lc-desc">サービス契約は、APIの提供側と利用側の間で文書化された機械可読な合意です。双方が依存する操作・データ型・フィールドを定義し、互いを壊さずに実装を変更できるようにします。バージョニング戦略があれば、利用側は現行APIを使い続けて自分のペースで移行でき、提供側は準備ができ次第デプロイでき、各チームは適した技術スタックを選べます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="従業員と契約者などの従業員アイデンティティには、アイデンティティを1か所で管理できる ID プロバイダーを使います。アクセスの作成・割り当て・管理・取り消し・監査を1か所で行うため、複数のアプリケーションやシステムへのアクセスを単一の場所から管理できます。">
+    <title>FND02-BP03 集中型の ID プロバイダーを利用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND02.html">FND02 アイデンティティとアクセス管理</a></li><li aria-current="page">FND02-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-users-gear header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND02-BP03</span></div>
+        <h1>集中型の ID プロバイダーを利用する</h1>
+        <p class="title-en">Employ a centralized identity provider</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 従業員と契約者などの従業員アイデンティティには、アイデンティティを1か所で管理できる ID プロバイダーを使います。アクセスの作成・割り当て・管理・取り消し・監査を1か所で行うため、複数のアプリケーションやシステムへのアクセスを単一の場所から管理できます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND02-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>従業員ユーザー、認証ポリシー（多要素認証（MFA）の要求など）、システムやアプリケーションへの認可（グループメンバーシップや属性に基づくアクセス割り当てなど）を集中管理する ID プロバイダーを持っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>従業員ユーザーは中央の ID プロバイダーにサインインし、社内外のアプリケーションにフェデレーション（シングルサインオン）するため、複数の認証情報を覚える必要がない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ID プロバイダーが人事（HR）システムと統合され、人事異動が自動的に同期される。ユーザーが組織を離れると、AWS を含むフェデレーション先のアプリケーションやシステムへのアクセスが自動で取り消される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ID プロバイダーで詳細な監査ログを有効にし、異常なユーザーの振る舞いを監視している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>従業員ユーザーがフェデレーションとシングルサインオンを使わず、複数のアプリケーションで個別のアカウントと認証情報を作る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>従業員ユーザーのアイデンティティライフサイクルが HR システムとの統合で自動化されておらず、役割変更や退職のたびに複数のアプリケーションとシステムを手動で更新する必要がある。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>権限セットをグループではなく個々のユーザーに割り当て、管理負担と不整合を生む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>フェデレーション導入後も AWS アカウントに IAM ユーザーが残り、集中統制を迂回する並行した認証経路が生まれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>従業員ユーザーのアイデンティティとポリシーを1か所で管理でき、ユーザーやグループ単位でアプリケーションへのアクセスを割り当て、サインイン活動を監視できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>HR システムから自動同期される役割変更により、手作業なしで割り当て済みのアプリケーションと権限が更新される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ユーザーが組織を離れると、中央のプロバイダーでアイデンティティを無効にするだけでフェデレーション先のアプリケーションとシステムへのアクセスが自動で取り消される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>アカウントごとに管理するのではなく、AWS アカウント全体で一貫した認証ポリシー（MFA、パスワードの複雑さ、セッション時間）が適用される。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>アイデンティティフェデレーションのアプローチを選ぶ</li><li>IAM Identity Center を有効にする（推奨アプローチ）</li><li>外部の ID プロバイダーを接続する</li><li>権限セットを作成し割り当てる</li><li>AWS アクセスポータルをセットアップする</li><li>CLI と SDK のアクセスを設定する</li><li>IAM の直接フェデレーションを実装する（代替アプローチ）</li><li>既存の IAM ユーザーを特定し監査する</li><li>不要な IAM ユーザーとグループを削除する</li><li>予防的統制でフェデレーションを強制する</li><li>フェデレーションの活動を監視し監査する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">AWS CLI v2</span><span class="keyword-tag">AWS STS AssumeRoleWithSAML</span><span class="keyword-tag">AWS SRA identity management guidance</span><span class="keyword-tag">AWS Region</span><span class="keyword-tag">AWS access portal</span><span class="keyword-tag">AWS IAM Access Analyzer</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/identity/federation/" target="_blank" rel="noopener">Identity federation in AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#bp-users-federation-idp" target="_blank" rel="noopener">Security best practices in IAM - Require human users to use federation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/iam/resources/best-practices/" target="_blank" rel="noopener">AWS Identity and Access Management best practices</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/delegating-permission-set-management-and-account-assignment-in-aws-iam-identity-center/" target="_blank" rel="noopener">Delegating permission set management and account assignment in IAM Identity Center</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/sdkref/latest/guide/feature-sso-credentials.html" target="_blank" rel="noopener">AWS CLI v2: IAM Identity Center credential provider</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=3HejqmJcDoQ" target="_blank" rel="noopener">AWS re:Invent 2023 - Dive deep into IAM Identity Center</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=N82s9TF_b9w" target="_blank" rel="noopener">AWS re:Inforce 2024 - Securing human access to AWS at scale</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.us-east-1.prod.workshops.aws/workshops/590f8439-42c7-46a1-8e70-28ee41498b3a/en-US" target="_blank" rel="noopener">Workshop: Using IAM Identity Center to achieve strong identity management</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/security/partner-solutions/" target="_blank" rel="noopener">AWS Security Competency Partners</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/iam/identity-center/" target="_blank" rel="noopener">IAM Identity Center</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND02-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND02-BP02 強力なサインインメカニズムを使う</span></a>
+            <a class="up" href="FND02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND02 一覧へ</span></a>
+            <a class="next" href="FND02-BP04.html"><span><small>次へ</small>FND02-BP04 ライフサイクルに基づいてアクセスを管理する統制を確立する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

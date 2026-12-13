@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クロスリージョンのレプリケーションとフェイルオーバーは、高可用性や災害対策の要件を持つワークロードが依存する技術的な能力です。中央のパターンがないと、ワークロードチームは独自にレプリケーションのアプローチとフェイルオーバーの仕組みを設計し、最初の本当のイベントで、重要な要素（キー、ルート、クォータ、状態）がセカンダリリージョンに欠けていることに気付きます。レプリケーションとフェイルオーバーの中央基盤により、ワークロードチームは仕組みを作り直さずに、テスト済みの基本機能でレジリエンス要件を満たせます。">
+    <title>FND04-BP07 クロスリージョンのレプリケーションとフェイルオーバーの能力を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND04.html">FND04 リソースとインベントリ管理</a></li><li aria-current="page">FND04-BP07</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-earth-americas header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND04-BP07</span></div>
+        <h1>クロスリージョンのレプリケーションとフェイルオーバーの能力を確立する</h1>
+        <p class="title-en">Establish cross-Region replication and failover capabilities</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> クロスリージョンのレプリケーションとフェイルオーバーは、高可用性や災害対策の要件を持つワークロードが依存する技術的な能力です。中央のパターンがないと、ワークロードチームは独自にレプリケーションのアプローチとフェイルオーバーの仕組みを設計し、最初の本当のイベントで、重要な要素（キー、ルート、クォータ、状態）がセカンダリリージョンに欠けていることに気付きます。レプリケーションとフェイルオーバーの中央基盤により、ワークロードチームは仕組みを作り直さずに、テスト済みの基本機能でレジリエンス要件を満たせます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd04-bp07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND04-BP07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基盤チームが、共有サービスと一般的なデータストアのクロスリージョンレプリケーションの標準パターンを、再利用可能な Infrastructure as Code モジュールとして提供している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要な共有サービス（アイデンティティ、DNS、鍵管理、中央ロギング）がセカンダリリージョンでも利用でき、ワークロードのフェイルオーバーがプライマリリージョンへの到達性に依存しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>フェイルオーバーの制御が Amazon Application Recovery Controller（ARC）などで中央管理され、組織にリージョンのフェイルオーバーを開始・監査する単一の場所がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードチームが、どのデータ階層にどのレプリケーションパターンが合うかの明確なガイダンスを持ち、基盤となるインフラストラクチャ（マルチリージョンキー、クロスリージョンネットワーク、DNS フェイルオーバー）を自分で作らずに受け継いでいる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クロスリージョンの能力を定期的に演習し、必要なときにセカンダリリージョンが実際に機能するようにしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>中央のパターンなしにワークロードごとにクロスリージョンレプリケーションを設計し、チームごとに異なるトレードオフを選び、組織にフェイルオーバーの共通経路がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>共有サービス（アイデンティティ、DNS、KMS キー、中央ロギング）をプライマリリージョンだけで運用し、すべてのワークロードの災害対策計画が、定義上劣化しているリージョンに依存する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>フェイルオーバーの起動方法、DNS の切り替え方法、移行先リージョンでのシークレットと証明書へのアクセス方法といったコントロールプレーンの依存関係を計画せず、災害対策をデータを別リージョンにコピーすることだと決めてかかる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リージョンごとに別の KMS キーを使い、レプリケーション時のカスタム再暗号化に頼った結果、フェイルオーバー時に移行先リージョンのデータが読めないと判明する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>セカンダリリージョンを一度も演習せず、最初の本番フェイルオーバーがぶっつけ本番になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>セカンダリリージョンのサービスクォータをフェイルオーバー時の負荷に合わせて設定せず、切り替え時に移行先リージョンが本番トラフィックを吸収できない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>共有サービスとレプリケーションパターンがインシデント中に組み立てるのではなく既に整備・演習されているため、フェイルオーバーが速く確実になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>よくある失敗要因（キー・ルート・DNS エントリ・クォータの欠落）をワークロードごとに繰り返し対処するのではなく基盤レベルで一度対処するため、フェイルオーバーの失敗が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ワークロードチームが同じよく理解されたパターンを利用するため、組織全体でレプリケーションの態勢が一貫する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>マルチリージョンキー、共有ネットワーク、中央のフェイルオーバー制御を一度構築して再利用するため、運用コストが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>フェイルオーバーの制御とレプリケーションの状況を中央から確認できるため、監査とコンプライアンスの立場が明確になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>共有サービスのリージョン戦略を定義する</li><li>アイデンティティと中央のセキュリティサービスをセカンダリリージョンに展開する</li><li>レプリケーションするデータにマルチリージョン KMS キーを使う</li><li>一般的なデータストアのレプリケーションパターンを公開する</li><li>重要なワークロードに Amazon Application Recovery Controller を導入する</li><li>セカンダリリージョンのクォータをフェイルオーバー時のトラフィックに合わせて設定する</li><li>シークレットと証明書をセカンダリリージョンにレプリケーションする</li><li>ワークロードの準備状況のための依存関係チェックリストを公開する</li><li>クロスリージョンのフェイルオーバーを定期的に演習する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon Route 53</span><span class="keyword-tag">AWS KMS multi-Region keys</span><span class="keyword-tag">AWS Backup cross-Region copies</span><span class="keyword-tag">Amazon Application Recovery Controller (ARC)</span><span class="keyword-tag">Amazon Application Recovery Controller</span><span class="keyword-tag">AWS Secrets Manager secret replication</span><span class="keyword-tag">AWS Certificate Manager</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/r53recovery/latest/dg/" target="_blank" rel="noopener">Amazon Application Recovery Controller</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html" target="_blank" rel="noopener">Multi-Region keys in AWS KMS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html" target="_blank" rel="noopener">AWS Backup cross-Region backup</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html" target="_blank" rel="noopener">DynamoDB Global Tables</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html" target="_blank" rel="noopener">Aurora Global Database</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/" target="_blank" rel="noopener">IAM Identity Center automatic Region replication</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-multi-region-fundamentals/" target="_blank" rel="noopener">AWS Multi-Region Fundamentals</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/creating-disaster-recovery-mechanisms-using-amazon-route-53/" target="_blank" rel="noopener">Creating disaster recovery mechanisms using Amazon Route 53</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/compute/building-resilient-multi-region-serverless-applications-on-aws/" target="_blank" rel="noopener">Building a multi-Region serverless application</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/application-recovery-controller/" target="_blank" rel="noopener">Amazon Application Recovery Controller</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND04-BP06.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND04-BP06 集中バックアップの標準と仕組みを確立する</span></a>
+            <a class="up" href="FND04.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND04 一覧へ</span></a>
+            <a class="next" href="FND04-BP08.html"><span><small>次へ</small>FND04-BP08 レジリエンステストのツールを確立する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

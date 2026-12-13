@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="コンピューティングリソースはワークロードの背後のコードを実行し、種類ごとに固有のリスクがあります。インスタンス・コンテナ・関数は、構築・アクセス・置き換えの方法が異なりますが、安全を保つ戦略は共通です。攻撃対象領域を減らし、脆弱なものを把握して修正し、稼働中のリソースに触れられる人を限定し、承認されたソフトウェアだけが動くことを確認します。">
+    <title>SEC06 コンピューティングの保護 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC06 コンピューティングの保護</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-server header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC06</span></div>
+        <h1>コンピューティングの保護</h1>
+        <p class="title-en">Protecting compute</p>
+        <div class="header-description"><p>コンピューティングリソースはワークロードの背後のコードを実行し、種類ごとに固有のリスクがあります。インスタンス・コンテナ・関数は、構築・アクセス・置き換えの方法が異なりますが、安全を保つ戦略は共通です。攻撃対象領域を減らし、脆弱なものを把握して修正し、稼働中のリソースに触れられる人を限定し、承認されたソフトウェアだけが動くことを確認します。</p><p>持続する保護は、一時点ではなくリソースのライフサイクルに依存します。リソースが何から構築され、起動後にどう変更され、新たに開示された欠陥にどれだけ早く対処するかが、一度適用した個々の制御よりも重要です。リソースをインプレースで変更せず新しいイメージから置き換えるイミュータブルなパターンは、ずれの多くの種類をなくし、露出期間を縮めます。</p><p>この能力は、既知の安全なベースラインからのコンピューティングの構築、実行前のソフトウェアの完全性と出所の検証、ワークロードのリスクに応じた脆弱性の発見と修復、手作業の管理と対話型アクセスの削減、これらの保護の自動化を扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンピューティングリソースが、認められた標準に合わせて設定され、ワークロードに必要なものだけを含む強化されたベースラインから起動する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>成果物を発行者の署名で確認し、内部で構築したコードは実行前に署名・検証するため、完全性と出所が検証されたソフトウェアだけが動く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パイプラインと稼働環境全体で脆弱性を継続的に発見し、修復の優先順位を深刻度だけでなくデータの機密度・露出・ビジネスへの影響で決めている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースを対話型ログインではなく自動化で管理し、直接アクセスは記録される緊急時専用のセッションに限定している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>変更への標準の対応がイミュータブルな置き換えであり、コンポーネントが許す限り、インプレースでパッチを当てるのではなく更新したイメージから再構築する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>スキャン・パッチ適用・検証・修復が自動で実行され、要件の変化中に運用者が制御を一時停止できる手動のオーバーライドがある。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>未使用のパッケージ・サービス・開いたポートが残った汎用のベースイメージからコンピューティングを起動し、ワークロードが動く前から攻撃対象領域が広がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>完全性チェックがハッシュだけに頼り、ファイルが変更されていないことは証明しても出所については何も示さないため、公開ハッシュが一致する改変された成果物が検証を通過する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>脆弱性を深刻度スコアで一律に緊急扱いし、修復の労力がワークロードへの実際のリスクを決めるデータの機密度と露出を無視する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>運用者が日常的にSSHやRDPで稼働中のリソースに対話的にアクセスし、リモートアクセスのポートを開いたままにして、手作業のミスと共有の認証情報を招く。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>更新したイメージから置き換えずにインプレースのパッチ適用を続け、承認した例外を見直さないため、ずれが蓄積し、例外の理由がなくなった後もパッチ未適用の経路が残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>自動修復がオーバーライドなしに実行され、正当な変更を元に戻し、それを行う必要がある運用者と衝突する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC06-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bug lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC06-BP01</div><h3>脆弱性管理を行う</h3></div>
+                </div>
+                <p class="lc-en">Perform vulnerability management</p>
+                <p class="lc-desc">研究者がOS・ライブラリ・依存関係の欠陥を見つけるにつれ、ソフトウェアには既知の脆弱性が蓄積します。脆弱性管理は、これらの弱点を見つけ、ワークロードへのリスクを判断し、不正アクセスに使われる前に修復する継続的なプラクティスです。修正の優先順位は、データの機密度と影響を受けるコンポーネントのビジネスへの影響で決めます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC06-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-compact-disc lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC06-BP02</div><h3>強化されたイメージからコンピューティングをプロビジョニングする</h3></div>
+                </div>
+                <p class="lc-en">Provision compute from hardened images</p>
+                <p class="lc-desc">強化されたイメージとは、ワークロードに必要なものだけに絞り込み、既知の安全な標準に合わせて設定したベースOS・コンテナ・依存関係のセットです。強化されたイメージからコンピューティングをプロビジョニングすると、不正利用の経路が減り、意図しないアクセスが起きた場合の影響も限定されます。ランタイムの依存関係は信頼できる情報源からのみ取得し、署名を検証し、承認したバージョンをビルドとデプロイのプロセスが参照できる場所に保存します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC06-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-terminal lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC06-BP03</div><h3>手作業の管理と対話型アクセスを減らす</h3></div>
+                </div>
+                <p class="lc-en">Reduce manual management and interactive access</p>
+                <p class="lc-desc">対話型ログインは、サーバーの設定・パッチ適用・トラブルシューティングの従来の方法です。待ち受けているリモートアクセスサービスは権限のないユーザーが狙える経路であり、手作業の手順は人的ミスと共有の認証情報を招きます。管理のアクションを自動化として記録し、直接アクセスを緊急時に限定することで、攻撃対象領域と意図しない変更の可能性を減らします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC06-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-signature lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC06-BP04</div><h3>ソフトウェアの完全性を検証する</h3></div>
+                </div>
+                <p class="lc-en">Validate software integrity</p>
+                <p class="lc-desc">ソフトウェアの成果物は、ベンダーが公開してからワークロードが実行するまでの間に改変される可能性があります。暗号署名を使い、成果物が改変されておらず、表示どおりの出所から来たことを確認します。自らのコードとイメージに署名し、コンピューティング環境が承認したものだけを実行するようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC06-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC06-BP05</div><h3>コンピューティングの保護を自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate compute protection</p>
+                <p class="lc-desc">手作業のセキュリティ運用は、コンピューティングリソースが変化し脆弱性が現れる速度に追いつけません。スキャン・パッチ適用・検証・修復を自動化することで、設定ミスが本番に届く可能性を減らし、検出から修復までの時間を短縮します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

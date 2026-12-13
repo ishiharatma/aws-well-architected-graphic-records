@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アイデンティティとアクセス管理は、クラウド環境全体で誰が何をできるかを定めます。強力なアイデンティティ統制はアカウントとリソースを保護しつつ、ビジネスが必要な速度で動けるようにします。この能力は、特権アカウントの保護、アイデンティティの集中化、最小権限の強制、組織の境界を守るデータペリメーターの確立、権限の継続的な調整のベストプラクティスを扱います。">
+    <title>FND02 アイデンティティとアクセス管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND02 アイデンティティとアクセス管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-id-card header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND02</span></div>
+        <h1>アイデンティティとアクセス管理</h1>
+        <p class="title-en">Identity and access management</p>
+        <div class="header-description"><p>アイデンティティとアクセス管理は、クラウド環境全体で誰が何をできるかを定めます。強力なアイデンティティ統制はアカウントとリソースを保護しつつ、ビジネスが必要な速度で動けるようにします。この能力は、特権アカウントの保護、アイデンティティの集中化、最小権限の強制、組織の境界を守るデータペリメーターの確立、権限の継続的な調整のベストプラクティスを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">10</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">7</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>従業員のアイデンティティが集中管理され、AWS へのアクセスは単一の信頼できる情報源からのフェデレーションで行われ、入社・異動・退職の変更が自動で同期される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アカウントのルートユーザーをはじめとする最高権限のアイデンティティが保護・監視され、例外的にのみ使われる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>権限はデフォルトで最小権限とし、実際に使われたアクセスに基づいて継続的に絞り込まれている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織全体のガードレールとデータペリメーター統制が個々の権限付与とは独立して働き、信頼できるアイデンティティ・リソース・ネットワークの範囲を保っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードとマシンはフェデレーションで短期の認証情報を取得し、残る長期の認証情報は棚卸し・所有者付け・決まったスケジュールでのローテーションが行われている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>フェデレーションが使えるのに、ワークロード・CI/CD パイプライン・オンプレミスシステムに長期の IAM アクセスキーが残り、ほとんどローテーションされず所有者も不明なシステムに認証情報が置かれたままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>AWS ルートユーザーの要件を超えて、特権を持つ ID プロバイダーのユーザーに MFA が強制されておらず、高リスクのアイデンティティがそれを守る統制よりも弱い保護しか受けていない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ブレークグラス（緊急アクセス）のプロセスが、回避すべき対象である ID プロバイダーやアカウント自体に依存しており、必要な瞬間にアクセス回復の手段が機能しない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>組織全体のガードレールが存在しない、ルート OU で過度に緩い、またはセキュリティ・監査アカウントに適用されていないため、不正アクセスを受けた管理者アカウントによって発見的統制が無効化され得る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>権限が過去のプロジェクトからコピーされ、監査時にしか見直されないため、ロールが現在の必要をはるかに超えるアクセスを蓄積し、見直しが削減ではなく作業のための作業になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP01</div><h3>アカウントのルートユーザーを保護し、代替連絡先を確立する</h3></div>
+                </div>
+                <p class="lc-en">Protect account root users, and establish alternate contacts</p>
+                <p class="lc-desc">ルートユーザーはあらゆるクラウドアカウントで最も強い権限を持つアイデンティティです。全リソースへの完全な管理アクセスを持ち、通常のセキュリティポリシーでは制限できません。ルートユーザーのアクセスを強く統制することで、認証情報の露出や不正なアカウントアクセスのリスクを減らせます。ルートユーザーの認証情報を保護し、連絡先を正確に保ち、発見的統制を追加し、ルートは例外的にのみ使います。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-key lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP02</div><h3>強力なサインインメカニズムを使う</h3></div>
+                </div>
+                <p class="lc-en">Use strong sign-in mechanisms</p>
+                <p class="lc-desc">サインインの認証情報は、あらゆるクラウド環境における重要なセキュリティ境界です。多要素の検証がない、推測可能なパスワードを使っている、不審な活動を検出できていないなど認証が弱いと、不正アクセスのリスクが高まります。強力なサインインメカニズムは、複数の検証手段と認証情報の品質の強制によってこのリスクを減らします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-users-gear lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP03</div><h3>集中型の ID プロバイダーを利用する</h3></div>
+                </div>
+                <p class="lc-en">Employ a centralized identity provider</p>
+                <p class="lc-desc">従業員と契約者などの従業員アイデンティティには、アイデンティティを1か所で管理できる ID プロバイダーを使います。アクセスの作成・割り当て・管理・取り消し・監査を1か所で行うため、複数のアプリケーションやシステムへのアクセスを単一の場所から管理できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-rotate lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP04</div><h3>ライフサイクルに基づいてアクセスを管理する統制を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish controls to manage access based on lifecycle</p>
+                <p class="lc-desc">プリンシパル（ユーザー、ロール、グループ）に付与した権限を、組織との関係の変化に応じて監視・調整します。人が役割を変えたらグループメンバーシップを更新し、組織を離れたらアクセスを削除します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-lock lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP05</div><h3>最小権限のアクセスを付与する</h3></div>
+                </div>
+                <p class="lc-en">Grant least privilege access</p>
+                <p class="lc-desc">プリンシパルには、定義された条件のもとで特定のリソースに対して特定の操作を行うのに必要なアクセスだけを付与します。個々のユーザーの権限を管理するのではなく、グループや属性のメンバーシップを使って大規模に権限を設定します。たとえば、開発者のグループに自分のプロジェクトのリソースへのアクセスだけを与えれば、開発者がプロジェクトを離れたとき、基盤となるポリシーを変えずにアクセスが自動で削除されます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-road-barrier lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP06</div><h3>組織の権限ガードレールを定義する</h3></div>
+                </div>
+                <p class="lc-en">Define permission guardrails for your organization</p>
+                <p class="lc-desc">権限ガードレールを使って、プリンシパルに付与できる権限の範囲を狭めます。認可時には、権限評価の連鎖がガードレールを適用してプリンシパルの実効権限を決定します。ガードレールはレイヤーベースのアプローチで定義し、組織全体に広く適用するものと、特定のアカウントや一時的なセッションに適用するものを分けます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-draw-polygon lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP07</div><h3>意図しないアクセスを防ぐデータペリメーター統制を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement data perimeter controls to help prevent unintended access</p>
+                <p class="lc-desc">データペリメーター統制は、信頼できるアイデンティティだけが、想定されたネットワークから、信頼できるリソースにアクセスしていることを確認します。これは常時有効な組織全体の権限ガードレールであり、きめ細かなアクセス制御を補完します。アイデンティティ・リソース・ネットワークにわたって一連のセキュリティ標準を強制することで、組織の信頼境界の外への意図しないデータの移動を防ぎます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP08.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-rotate lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP08</div><h3>認証情報を定期的に監査しローテーションする</h3></div>
+                </div>
+                <p class="lc-en">Audit and rotate credentials periodically</p>
+                <p class="lc-desc">認証情報を定期的なスケジュールで監査・ローテーションし、リソースへのアクセスに使える期間を限定します。可能な限り一時的な認証情報を使い、リスクのある長期の認証情報は定期的にローテーションします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP09.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-filter lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP09</div><h3>権限を継続的に見直し絞り込むプロセスを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish a process to continually review and refine permissions</p>
+                <p class="lc-desc">組織の変化するニーズに合わせて、権限を継続的に見直し絞り込みます。このプロセスにより、アイデンティティが必要なときに必要なアクセスだけを持つことを確認し、不正アクセスのリスクを減らします。体系的な権限レビューは、クラウド全体のセキュリティを強化し運用効率を高めます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND02-BP10.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND02-BP10</div><h3>ワークロードとマシンのアイデンティティフェデレーションを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish workload and machine identity federation</p>
+                <p class="lc-desc">ワークロードやマシンは人と同じかそれ以上の頻度で AWS リソースにアクセスする必要がありますが、独自の形のアイデンティティフェデレーションが必要です。CI/CD システム、コンテナ、オンプレミスサーバーに保存された長期のアクセスキーは、認証情報の露出の恒常的な原因になります。ワークロードのアイデンティティをフェデレーションし、信頼できるアイデンティティソースから短期の認証情報を受け取るようにすれば、それらのキーの発行・保存・ローテーションが不要になります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドリソースは作るのが速く忘れやすく、誰かが廃止するまでコストがかかり続けます。リソースのライフサイクル管理は、プロビジョニングから廃止まで、資産をビジネスが実際に使っているものに合わせ続けます。この能力は、目的と終了予定日に照らしたリソースの追跡、需要の変化に応じた調整と廃止、残されたデータへの保持ルールの適用を扱います。">
+    <title>COST03 リソースのライフサイクルを管理する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST03 リソースのライフサイクルを管理する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-recycle header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST03</span></div>
+        <h1>リソースのライフサイクルを管理する</h1>
+        <p class="title-en">Manage the lifecycle of resources</p>
+        <div class="header-description"><p>クラウドリソースは作るのが速く忘れやすく、誰かが廃止するまでコストがかかり続けます。リソースのライフサイクル管理は、プロビジョニングから廃止まで、資産をビジネスが実際に使っているものに合わせ続けます。この能力は、目的と終了予定日に照らしたリソースの追跡、需要の変化に応じた調整と廃止、残されたデータへの保持ルールの適用を扱います。</p><p>ワークロードの規模が大きくなるほど、自動化が作成・複製するリソースに手作業の片付けは追いつかなくなるため、ライフサイクル管理の重要性が増します。体系的な追跡、定期的なレビュー、自動化された保持により、片付けを継続的なルーティンにします。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのリソースに目的・所有者・環境・終了予定日の最新の文脈があり、廃止は調査ではなくデータに基づく判断になっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>資産全体の使用率を監視し、自動化がプロビジョニングしたものも含め、アイドルや低使用率のリソースが手作業の点検なしに表面化する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロビジョニングした容量が自動スケーリングで実需要に追随し、ワークロードはリソースの出現と消滅を通常のイベントとして許容するよう設計されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>旧式のリソースは、未使用の確認、再作成に必要なものの保全、削除前の猶予期間を含む標準化された低リスクの廃止プロセスで取り除かれる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データの保持はデータ分類ごとに設定した自動ポリシーで実行され、古いデータは予定どおり安価なストレージに移動または削除され、コンプライアンスと復旧の要件も満たされる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>追跡を本番にしか適用せず、追跡されない開発・テスト・一時的なリソースが最大の無駄の源になり、片付けの対象に上がらない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>リソースのメタデータが「何か」を記録しても「いつ廃止するか」を記録せず、廃止の判断のたびにほとんど行われない調査が必要になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ピーク需要に合わせて容量をプロビジョニングしたまま動かし続け、需要が低い長い期間もアイドルなリソースに支払う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アーキテクチャがリソースの永続を前提とし、廃止が依存コンポーネントを壊すため、チームが何も削除したがらなくなる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>支出に関係なくすべてのアカウントに均等にレビューの労力を割き、月数ドルのアカウントに節約のための時間を使ってしまう。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>オブジェクトストレージには保持を適用しても、データベースのスナップショット・バックアップ・ログを無視し、忘れられたデータが何年も蓄積する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-route lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST03-BP01</div><h3>リソースをそのライフタイム全体で追跡する</h3></div>
+                </div>
+                <p class="lc-en">Track resources over their lifetime</p>
+                <p class="lc-desc">プロビジョニングから廃止まで各リソースを追跡し、目的が終わったときに廃止できるようにします。一貫した追跡により、片付けを自動化できるルーティンにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-recycle lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST03-BP02</div><h3>効率的なリソースライフサイクル管理を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement efficient resource lifecycle management</p>
+                <p class="lc-desc">ワークロードが変わると、一部のリソースは過大・アイドル・旧式になり、誰かが対処するまで動き続けます。効率的なライフサイクル管理は、スケジュールやイベントで起動されるスケーリングと廃止によって、容量を実需要に合わせ、不要なリソースを廃止します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-box-archive lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST03-BP03</div><h3>データ保持ポリシーを適用する</h3></div>
+                </div>
+                <p class="lc-en">Enforce data retention policies</p>
+                <p class="lc-desc">保持するすべてのオブジェクト・バックアップ・スナップショット・ログは費用のかかるストレージを占め、その多くは有用性を超えて残ります。データ保持ポリシーは、データの種類ごとの保持期間と、安価なストレージへの移動や削除のタイミングを定義します。ポリシーを自動化することで、ストレージコストを抑え、保持要件への適合性を高めます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

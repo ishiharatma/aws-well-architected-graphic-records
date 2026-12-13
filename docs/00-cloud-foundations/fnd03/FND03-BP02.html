@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="中央のクロスアカウントオブザーバビリティは、環境内のすべてのアカウントのテレメトリを共有の場所に集めます。基盤・ワークロード・セキュリティの各チームは、各アカウントにサインインせずにそれを参照できます。このベストプラクティスは、マルチアカウント環境で単一の一貫した運用ビューを設計するために必要なアーキテクチャ、自動化、アクセスモデルを扱います。">
+    <title>FND03-BP02 中央のクロスアカウントオブザーバビリティ機能を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND03.html">FND03 中央オブザーバビリティ管理</a></li><li aria-current="page">FND03-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-satellite-dish header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND03-BP02</span></div>
+        <h1>中央のクロスアカウントオブザーバビリティ機能を確立する</h1>
+        <p class="title-en">Establish central, cross-account observability capabilities</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 中央のクロスアカウントオブザーバビリティは、環境内のすべてのアカウントのテレメトリを共有の場所に集めます。基盤・ワークロード・セキュリティの各チームは、各アカウントにサインインせずにそれを参照できます。このベストプラクティスは、マルチアカウント環境で単一の一貫した運用ビューを設計するために必要なアーキテクチャ、自動化、アクセスモデルを扱います。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd03-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND03-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基盤がすべてのアカウントにわたる中央のオブザーバビリティを提供している。基盤・ワークロード・セキュリティの各チームは、個々のワークロードアカウントに直接アクセスせずにテレメトリを参照できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>新しいアカウントとワークロードがオブザーバビリティを自動で継承する。テレメトリの収集・共有・ベースラインのモニタリングが手作業なしでセットアップされる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化された登録と強制により、ワークロードチームの運用負担を抑えつつ一貫したクロスアカウントのカバレッジを実現している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>各アカウント内で個別に収集したテレメトリに頼り、可視性が断片化・サイロ化する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>クロスアカウントの相関を行わず、対応者がばらばらのアカウントからインシデントのタイムラインをつなぎ合わせる羽目になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>不完全または一貫しないクロスアカウントのデータ共有の上に中央ダッシュボードを構築し、部分的なメトリクスしか得られない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>新しいアカウントをオブザーバビリティツールに手作業で登録する、または登録自体を省く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>オブザーバビリティのインフラストラクチャ自体を監視せず、中央のモニタリングコンポーネントの障害時に死角が生まれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>アカウントを切り替えずに、アカウント横断で基盤とワークロードのテレメトリを確認できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>インシデント対応と運用レポートが、1アカウントずつではなく環境全体をカバーする。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>新しいアカウントが手作業ではなく自動でオブザーバビリティツールに参加する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>アカウントとワークロードにわたるテレメトリの空白を見つけて埋められる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>統制された環境にテレメトリを集約することで、監査と規制のニーズを支えられる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>中央のモニタリングアカウントを確立する</li><li>ソースアカウントを中央のモニタリングアカウントにリンクする</li><li>アカウント間のテレメトリ共有を標準化する</li><li>中央のダッシュボードとアラートを実装する</li><li>クロスアカウントのオブザーバビリティへのアクセスを保護する</li><li>クロスアカウントのオブザーバビリティ登録を自動化する</li><li>オブザーバビリティのインフラストラクチャ自体を監視する</li><li>基盤の運用と統合する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon CloudWatch Observability Access Manager (OAM)</span><span class="keyword-tag">Amazon CloudWatch Omni</span><span class="keyword-tag">AWS multi-account strategy best practices</span><span class="keyword-tag">Amazon CloudWatch cross-account observability</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">Amazon CloudWatch dashboards</span><span class="keyword-tag">Amazon CloudWatch alarms</span><span class="keyword-tag">Amazon SNS</span><span class="keyword-tag">Amazon Q Developer in chat applications</span><span class="keyword-tag">AWS Identity and Access Management (IAM)</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html" target="_blank" rel="noopener">Amazon CloudWatch cross-account observability</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/OAM/latest/APIReference/Welcome.html" target="_blank" rel="noopener">CloudWatch Observability Access Manager API Reference</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OpenTelemetry-Sections.html" target="_blank" rel="noopener">Amazon CloudWatch native OpenTelemetry support</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Monitoring-Solutions.html" target="_blank" rel="noopener">CloudWatch observability solutions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html" target="_blank" rel="noopener">Best practices for the management account</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/chatbot/latest/adminguide/what-is.html" target="_blank" rel="noopener">What is Amazon Q Developer in chat applications?</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND03-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND03-BP01 オブザーバビリティの標準とポリシーを定義する</span></a>
+            <a class="up" href="FND03.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND03 一覧へ</span></a>
+            <a class="next" href="FND03-BP03.html"><span><small>次へ</small>FND03-BP03 イベントの集中モニタリングと対応を確立する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

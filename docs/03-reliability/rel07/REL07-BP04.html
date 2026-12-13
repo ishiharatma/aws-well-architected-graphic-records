@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="負荷テストは、何かが壊れるまで代表的なトラフィックをワークロードに流し、どこで容量が尽き、どのメトリクスが最初に警告するかを明らかにします。この証拠がなければ、実際のピークで限界を知ることになります。">
+    <title>REL07-BP04 ワークロードの負荷テストを実施する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL07.html">REL07 需要の変化に適応するようにワークロードを設計する</a></li><li aria-current="page">REL07-BP04</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-weight-hanging header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL07-BP04</span></div>
+        <h1>ワークロードの負荷テストを実施する</h1>
+        <p class="title-en">Load test your workload</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 負荷テストは、何かが壊れるまで代表的なトラフィックをワークロードに流し、どこで容量が尽き、どのメトリクスが最初に警告するかを明らかにします。この証拠がなければ、実際のピークで限界を知ることになります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07-bp04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL07-BP04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>負荷をかけたときにどのコンポーネントが最初に、どの需要レベルで故障するかを把握している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>対処が間に合うタイミングで上限への接近を示すメトリクスを特定している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>設定と規模が本番と一致する環境で負荷テストを実行している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>需要の増加に応じて再テストし、リリース時のプロファイルだけでなく現在と予測のトラフィックでワークロードを検証している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>本番の構成と一致しない環境で負荷テストを行う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>個々のコンポーネントを単独でテストし、ワークロード全体をテストしない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>実際のリクエストの代表的な組み合わせではなく、限られたリクエストでテストする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>想定負荷をわずかに超えたところでテストを止め、限界点を見つけない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>負荷テストをプロジェクト開始時に一度だけ行い、需要が増えても繰り返さない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>負荷が上限を超えたときにスループットが徐々に低下するのか崩壊するのかを確認しない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>顧客より先にアーキテクチャの故障点を知り、それを警告するメトリクスが分かる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>上限への接近が見えるため、到達後に反応するのではなく先手でスケーリングを判断できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>キャパシティ計画への信頼が、見積もりではなく測定された挙動に基づく。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>定期的なテストで、需要の増加に伴う将来の成長目標を満たせることを確認できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>リクエストの組み合わせを特定する</li><li>負荷生成ツールを実装する</li><li>まず小さな容量でテストする</li><li>本番規模でテストする</li><li>限界点まで負荷を上げる</li><li>需要の増加に応じて再テストする</li></ol>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/distributed-load-testing-on-aws/" target="_blank" rel="noopener">Distributed Load Testing on AWS: simulate thousands of connected users</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/load-testing/introduction.html" target="_blank" rel="noopener">AWS Prescriptive Guidance: load testing applications</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=TkFyZyxFRBM" target="_blank" rel="noopener">AWS re:Invent 2024 - How Netflix handles sudden load spikes in the cloud (NFX301)</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL07-BP03.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL07-BP03 ワークロードにより多くのリソースが必要と検知したときにリソースを取得する</span></a>
+            <a class="up" href="REL07.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL07 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

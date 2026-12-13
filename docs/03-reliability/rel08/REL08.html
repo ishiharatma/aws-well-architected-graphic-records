@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="統制された変更は、新しい機能をデプロイし、ワークロードが既知の適切にパッチ適用されたソフトウェアで動き続けるための方法です。変更が統制されていないと、リリースの影響を予測しにくく、発生した問題の原因を突き止めにくくなります。同じ手順でも手動では実行者によって結果が変わり、テストしたことのない切り戻しは能力ではなく単なる想定にすぎません。">
+    <title>REL08 変更を実装する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL08 変更を実装する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-code-branch header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL08</span></div>
+        <h1>変更を実装する</h1>
+        <p class="title-en">Implement change</p>
+        <div class="header-description"><p>統制された変更は、新しい機能をデプロイし、ワークロードが既知の適切にパッチ適用されたソフトウェアで動き続けるための方法です。変更が統制されていないと、リリースの影響を予測しにくく、発生した問題の原因を突き止めにくくなります。同じ手順でも手動では実行者によって結果が変わり、テストしたことのない切り戻しは能力ではなく単なる想定にすぎません。</p><p>この能力は、標準作業をバージョン管理されたランブックとして文書化すること、自動化された機能テストとレジリエンステストでリリースをゲートすること、インフラをその場で編集せずコードから置き換えること、テスト済みのロールバックを備えた自動化でデプロイとパッチ適用を行うことを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL08)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>デプロイなどの標準的な運用作業に、テスト済みのロールバックと検証チェックポイントを備えたバージョン管理されたランブックがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>機能テストがデプロイパイプラインで自動実行され、失敗すると顧客に届く前にリリースが止まる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レジリエンステストがデプロイの一環として障害を注入し復旧を測定し、本番前環境から本番での統制された実験へと進む。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>変更はイミュータブルインフラストラクチャでデプロイされ、リソースをその場で変更せずコードから置き換える。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リリースとパッチ適用は、本番前テスト・自動ロールバック・段階的な本番展開を備えた自動化で行われる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>本番環境に計画外の手動変更を直接加え、変更の影響を予測することも元に戻すことも難しくなる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ロールバック手順は文書化されているが一度も実行されておらず、最も必要なときに切り戻しが失敗する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>期限のプレッシャーでテストの失敗を無視したり、本番に似ていない環境でテストしたりする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>稼働中のリソースにその場でパッチ適用や再設定を行い、設定が定義された状態から乖離する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ベイク時間を置かずにデプロイを重ね、未検証の変更が積み重なって障害の原因を切り分けられない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>レジリエンスの弱点を見つけても文書化も緩和もせず、同じ障害が再発する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL08-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL08-BP01</div><h3>デプロイなどの標準作業にランブックを使用する</h3></div>
+                </div>
+                <p class="lc-en">Use runbooks for standard activities such as deployment</p>
+                <p class="lc-desc">ランブックは、定型的な運用で特定の予測可能な結果を生む文書化された手順です。デプロイ・パッチ適用・DNS変更などの標準作業を、人やチームが変わっても再現できるようにします。手順が書き留められ検証されていれば、結果は実行者や手順を覚えているかどうかに左右されなくなります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL08-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-vial-circle-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL08-BP02</div><h3>デプロイの一部として機能テストを統合する</h3></div>
+                </div>
+                <p class="lc-en">Integrate functional testing as part of your deployment</p>
+                <p class="lc-desc">機能テストは、コードが顧客に届く前に要件どおりに動作することを確認します。テストがデプロイパイプライン内で自動実行され、失敗するとリリースが止まるようにすれば、欠陥は本番に届く前に統制された環境で捕捉されます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL08-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bomb lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL08-BP03</div><h3>デプロイの一部としてレジリエンステストを統合する</h3></div>
+                </div>
+                <p class="lc-en">Integrate resilience testing as part of your deployment</p>
+                <p class="lc-desc">レジリエンステストは、障害を発生させて中断時のシステムの挙動を測定し、想定外の弱点を明らかにします。デプロイの一環として実行することで、現実の障害に耐え回復できるという証拠を積み上げます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL08-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-cube lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL08-BP04</div><h3>イミュータブルインフラストラクチャを使用してデプロイする</h3></div>
+                </div>
+                <p class="lc-en">Deploy using immutable infrastructure</p>
+                <p class="lc-desc">イミュータブルインフラストラクチャは、稼働中のリソースをその場で変更しないモデルです。変更ごとに変更を含む新しいインフラを構築して既存リソースと並行してデプロイし、新しいセットを検証してからトラフィックを移します。これにより、文書化されていないその場の変更で環境が不明な状態になることによる障害がなくなります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL08-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-rocket lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL08-BP05</div><h3>自動化で変更をデプロイする</h3></div>
+                </div>
+                <p class="lc-en">Deploy changes with automation</p>
+                <p class="lc-desc">本番環境への変更は、運用リスクの最大の原因の1つです。デプロイとパッチ適用を自動化してヒューマンエラーが入り込む手動の手順をなくし、すべての変更が同じテスト済みの経路をたどるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

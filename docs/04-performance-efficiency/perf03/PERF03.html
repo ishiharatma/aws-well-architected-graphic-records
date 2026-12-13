@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードに適したデータ管理ソリューションは、データの形とワークロードの使い方、つまりデータの種類、ランダムかシーケンシャルかというアクセス、求められるスループットとレイテンシー、読み取りと更新の頻度、必要な耐久性と可用性によって決まります。これらすべてにうまく対応できる単一のストレージ技術はないため、画一的な選択は性能を落としコストを上げるトレードオフを強います。">
+    <title>PERF03 データ管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li aria-current="page">PERF03 データ管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-database header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF03</span></div>
+        <h1>データ管理</h1>
+        <p class="title-en">Data management</p>
+        <div class="header-description"><p>ワークロードに適したデータ管理ソリューションは、データの形とワークロードの使い方、つまりデータの種類、ランダムかシーケンシャルかというアクセス、求められるスループットとレイテンシー、読み取りと更新の頻度、必要な耐久性と可用性によって決まります。これらすべてにうまく対応できる単一のストレージ技術はないため、画一的な選択は性能を落としコストを上げるトレードオフを強います。</p><p>この能力は、各データセットを目的別のストアに合わせること、アクセスパターンに合わせてストアの設定を調整すること、ベースラインに照らしてストアの挙動を測定すること、データ量と需要が増えてもクエリ最適化とキャッシュでデータを高速に保つことを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各データセットは、単一のデフォルトエンジンに押し込まれるのではなく、その構造・アクセスパターン・耐久性のニーズに合ったストアで動作する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ストアの設定はワークロードの読み取り・書き込み・一貫性の要件に合わせて調整され、本番トラフィックを担う前に代表的な負荷で検証されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>システムリソースとストアレベルのアクセスパターンの両方をカバーする既知のベースラインに照らして、データストアの挙動が継続的に測定されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>実行計画と定期的なメンテナンスに導かれたデータレイアウト・インデックス・クエリ構造により、データが増えてもストアが効率的に保たれる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>頻繁に読み取られるデータは読み手に近いキャッシュから提供され、鮮度とプライマリストアの負荷のバランスを取る無効化戦略がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データストアに関する判断は記録され、担当者がいて、アクセスパターンとデータ量の変化に応じて見直される。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>単一のデータベースエンジンがすべてのデータセットを担い、別のストアが必要なワークロードが使えない機能のためにレイテンシー・スループット・コストの代償を払う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>データストアをデフォルト設定で運用し、読み取りのオフロード・書き込みのスケーリング・階層化・接続処理が、負荷で露呈するまで未設定のままになる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>性能のベースラインがなく、現在のレイテンシーが正常か劣化しているかを判断できず、ユーザーの報告で初めて問題を診断する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>メトリクスがホストリソースだけをカバーしストアレベルのアクセスパターンを含まないため、ロック競合・遅いクエリ・ホットパーティションが正常に見えるCPUの陰に隠れる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>パーティション分割されていないデータ、欠けているインデックス、古い統計情報に対してクエリを実行し、フルスキャンと不適切な実行計画がデータ量とともに大きくなるボトルネックを生む。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>頻繁に変わるデータをキャッシュしたり、キャッシュを永続ストレージとして扱ったりして、ヒット率が低いままになり、削除や再起動でプライマリストアが過負荷になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="PERF03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-boxes-stacked lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF03-BP01</div><h3>データアクセスとストレージの要件を最もよく満たす目的別データストアを使用する</h3></div>
+                </div>
+                <p class="lc-en">Use a purpose-built data store that best supports your data access and storage requirements</p>
+                <p class="lc-desc">データセットは構造・アクセスパターン・耐久性がそれぞれ異なります。すべてのデータセットに1つのストレージ技術を使うと、性能を落としコストを上げるトレードオフが生じます。各データセットを、その特性に合わせて設計されたストアに合わせます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sliders lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF03-BP02</div><h3>データストアで利用可能な設定オプションを評価する</h3></div>
+                </div>
+                <p class="lc-en">Evaluate available configuration options for data store</p>
+                <p class="lc-desc">データストアのデフォルト設定が特定のワークロードに合うことはまれです。どのストアにも、コスト・容量・一貫性・速度のトレードオフを調整するオプションがあります。依存する前に設定を評価しテストします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-area lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF03-BP03</div><h3>データストアの性能メトリクスを収集・記録する</h3></div>
+                </div>
+                <p class="lc-en">Collect and record data store performance metrics</p>
+                <p class="lc-desc">メトリクスを記録していなければ、データストアの遅いクエリやリソースの逼迫は、ユーザーに影響するまで見えません。時系列で収集したメトリクスがデータに基づくチューニングを支え、ストアがワークロードの要件を満たしていることを確認します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF03-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass-chart lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF03-BP04</div><h3>データストアのクエリ性能を改善する戦略を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement strategies to improve query performance in data store</p>
+                <p class="lc-desc">需要が増えてもデータストアを効率的でスケーラブルに保つため、データレイアウトとクエリの実行の両方を最適化します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF03-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-memory lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF03-BP05</div><h3>キャッシュを活用するデータアクセスパターンを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement data access patterns that utilize caching</p>
+                <p class="lc-desc">頻繁にアクセスされるデータを、リクエストのたびにプライマリストアから取得する必要はありません。キャッシュは読み手の近くにコピーを保持し、繰り返しの読み取りを速くしてプライマリストアの負荷を減らします。キャッシュが役立つのは、アクセスパターンがそれに適している場合だけです。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../04-performance-efficiency.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>パフォーマンス効率の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

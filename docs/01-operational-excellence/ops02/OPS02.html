@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードの健全性は、推測ではなく観測によって保ちます。関連するメトリクス・ログ・トレースでワークロードの性能の包括的なビューを構築し、KPIから始めます。テレメトリを開発する前にKPIを定義し、ワークロードが達成すべきビジネス成果からそれを導き、収集したものをKPIに照らして分析します。">
+    <title>OPS02 本質的な洞察を導き出す - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li aria-current="page">OPS02 本質的な洞察を導き出す</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-lightbulb header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS02</span></div>
+        <h1>本質的な洞察を導き出す</h1>
+        <p class="title-en">Derive essential insights</p>
+        <div class="header-description"><p>ワークロードの健全性は、推測ではなく観測によって保ちます。関連するメトリクス・ログ・トレースでワークロードの性能の包括的なビューを構築し、KPIから始めます。テレメトリを開発する前にKPIを定義し、ワークロードが達成すべきビジネス成果からそれを導き、収集したものをKPIに照らして分析します。</p><p>オブザーバビリティは本質的に選択的です。目標はすべてを集めることではなく、ワークロードの挙動とビジネスへの影響を説明するシグナルに集中し、何も説明しないデータを捨てることです。収集したデータは、洞察になる前に解釈が必要です。主要なシグナルごとにベースラインを確立し、それに対してアラートのしきい値を設定し、逸脱を監視します。</p><p>Amazon CloudWatchは、これらのプラクティスの基盤となるメトリクス・ログ・ダッシュボード・アラームを提供します。CloudWatch Application Signalsを有効にすると、各サービスのREDメトリクス（レート・エラー・所要時間）とそれを追跡するSLOのサービスレベルのビューが加わり、Application Observability（APM）は個々のリクエストを追跡するトレースのバックエンドになります。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">6</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">5</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>KPIをビジネス成果から定義し、担当者・目標・しきい値と組み合わせ、該当する場合はSLOとして表している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ダッシュボードがビジネスKPIとその下にある技術的シグナルを並べて示し、定義された対象者に絞られ、コードとして維持されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>何かが壊れたときだけでなく、定常状態のベースラインに照らしてメトリクス・ログ・トレースを定期的に分析している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>分析でビジネスへの影響を優先し、複数のソースのシグナルを相関させて問題が形成されつつある場所を特定している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのレビューが担当者付きのアクションで終わり、洞察が読まれずに溜まるのではなく変化につながる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>テレメトリを収集しても洞察に変えず、ストレージが増えるだけで判断は勘のまま行われる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>KPIがビジネス成果とつながらない技術的な指標で、ダッシュボードが緑でも顧客は不満を抱えうる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ダッシュボードがすべてを表示しようとし、重要な少数のシグナルが誰も対処しないメトリクスに埋もれる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデント時にしか分析しないため、アラームを鳴らさない緩やかな劣化に気付かない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>レビューが担当者付きのアクションなしに終わり、同じ問題が次のレビューで再発見される。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="OPS02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bullseye lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02-BP01</div><h3>主要業績評価指標（KPI）を策定する</h3></div>
+                </div>
+                <p class="lc-en">Develop key performance indicators</p>
+                <p class="lc-desc">KPIはワークロードの挙動を、それが生み出すビジネス成果に結び付けます。各KPIをビジネス成果や優先事項から導き、目標に照らして分析し、ワークロードとビジネスの変化に応じて調整します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-table-columns lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02-BP02</div><h3>ダッシュボードで実用的な洞察を生み出す</h3></div>
+                </div>
+                <p class="lc-en">Create actionable insights with dashboards</p>
+                <p class="lc-desc">ダッシュボードを使い、運用者と関係者にシステムとビジネスの健全性の共有されたリアルタイムのビューを提供します。ダッシュボードはアラートを補完します。アラートは何かが壊れたときに知らせ、ダッシュボードは何が起きていてなぜなのかを示します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS02-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-area lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02-BP03</div><h3>ワークロードのメトリクスを定期的に分析する</h3></div>
+                </div>
+                <p class="lc-en">Regularly analyze workload metrics</p>
+                <p class="lc-desc">レイテンシー・エラー率・容量などのメトリクスは、システムの振る舞いを示します。それらを期待値とビジネス成果に照らして定期的にレビューすることで、何を調整し、何を調査し、何がすでにうまくいっているかを判断できます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS02-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-lines lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02-BP04</div><h3>ワークロードのログを定期的に分析する</h3></div>
+                </div>
+                <p class="lc-en">Regularly analyze workload logs</p>
+                <p class="lc-desc">ログはワークロードが生成する最も詳細なテレメトリで、すべてのリクエスト・エラー・コンポーネントの判断を記録します。本番の量では、誰もログを1行ずつ読んではいません。定期的なログ分析では、クエリと機械の支援を使ってその詳細からパターンと答えを引き出します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS02-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-route lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02-BP05</div><h3>ワークロードのトレースを定期的に分析する</h3></div>
+                </div>
+                <p class="lc-en">Regularly analyze workload traces</p>
+                <p class="lc-desc">トレースは、リクエストがワークロードを通る経路を示します。トレース分析は、アーキテクチャ全体の規模でこれらの経路を調べます。メトリクスは変化を定量化し、ログは各コンポーネントが何をしたかを記録しますが、トレースはワークロードの各部分が一緒にどう振る舞ったか（どのサービスがレイテンシーを加え、どの依存先がエラーを返し、どの相互作用のパターンがずれつつあるか）を示します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS02-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-wand-magic-sparkles lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS02-BP06</div><h3>AIアシスタントでオブザーバビリティを強化する</h3></div>
+                </div>
+                <p class="lc-en">Augment observability with AI assistants</p>
+                <p class="lc-desc">AIアシスタントは今やオブザーバビリティのあらゆる段階で機能します。アプリケーションの計装、クエリの作成、ダッシュボードの構築、目標とアラームの推奨、アラームが捉えたものの調査ができます。最も効果を発揮する場面で使います。例えば、アシスタントは大量のテレメトリを分析し、シグナル間の情報を人より速く相関させます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../01-operational-excellence.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>運用上の優秀性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

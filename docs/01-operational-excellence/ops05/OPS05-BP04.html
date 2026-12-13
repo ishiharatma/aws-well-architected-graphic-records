@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="運用準備状況レビュー（ORR）は、チームがワークロードを本番投入前と進化の過程で安全に運用できるかを確認する構造化されたチェックです。ベストプラクティスと過去のインシデントから作ったチェックリストを使い、修正コストが安いうちにギャップを明らかにします。">
+    <title>OPS05-BP04 運用準備状況を評価する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS05.html">OPS05 本番に向けたワークロードのサポート体制を確立する</a></li><li aria-current="page">OPS05-BP04</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-list-check header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS05-BP04</span></div>
+        <h1>運用準備状況を評価する</h1>
+        <p class="title-en">Assess operational readiness</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 運用準備状況レビュー（ORR）は、チームがワークロードを本番投入前と進化の過程で安全に運用できるかを確認する構造化されたチェックです。ベストプラクティスと過去のインシデントから作ったチェックリストを使い、修正コストが安いうちにギャップを明らかにします。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS05-BP04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織の運用上のベストプラクティスをまとめたORRのチェックリストがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードを一般提供（GA）する前にチームがORRを実施している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードのライフサイクル中にORRを定期的に再実施し、ずれを捉えている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>過去のインシデントの教訓をORRのチェックリストにフィードバックし、障害が再発しないようにしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>運用できることを確認せずにワークロードをローンチする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ガバナンスとセキュリティの要件をローンチの認定から外す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ローンチ後にワークロードを再評価しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>必要な運用手順を整えずにワークロードをローンチする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>同じ根本原因の障害が複数のワークロードに現れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>運用準備状況のチェックリストを、ローンチ前の一時点でゼロから記入する手作業の文書として扱い、ワークロードの進化に伴い古いまま放置する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>アーキテクチャ・プロセス・管理のベストプラクティスを整えた状態でワークロードをローンチできる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>サービス障害やその他の影響の大きいイベントからの教訓がレビュープロセスに反映される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ワークロードのローンチ前に必要な手順が揃う。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>レビューがローンチ時だけでなく、ワークロードのライフサイクル全体で続く。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>主要な関係者を集める</li><li>各関係者から要件を集める</li><li>要件をチェックリストにまとめる</li><li>最初にレビューするワークロードを選ぶ</li><li>チェックリストを実行し発見を振り分ける</li><li>時間をかけてチェックリストを改善・拡張する</li><li>ライブのシグナルからチェックリストの証拠を自動収集する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Config</span><span class="keyword-tag">AWS Security Hub CSPM</span><span class="keyword-tag">AWS Control Tower controls</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/operational-readiness-reviews/wa-operational-readiness-reviews.html" target="_blank" rel="noopener">Operational Readiness Reviews (ORR) whitepaper</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/controltower/latest/controlreference/controls.html" target="_blank" rel="noopener">Controls in AWS Control Tower</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/aws-samples/custom-lens-wa-hub/tree/main/ORR-Lens" target="_blank" rel="noopener">Sample operational readiness review (ORR) lens</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html" target="_blank" rel="noopener">AWS Config</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html" target="_blank" rel="noopener">AWS Control Tower</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html" target="_blank" rel="noopener">AWS Security Hub CSPM</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html" target="_blank" rel="noopener">AWS Well-Architected Tool</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS05-BP03.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS05-BP03 本番ワークロードのサポートプランを作成する</span></a>
+            <a class="up" href="OPS05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS05 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

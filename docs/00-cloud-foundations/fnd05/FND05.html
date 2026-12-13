@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="強固なセキュリティ態勢は、予防的・プロアクティブ・発見的・事後対応的な統制を組み合わせ、防げる問題は防ぎ、デプロイ前に捕捉し、稼働中のリソースで検出し、発生時に修復します。基盤レベルのセキュリティとコンプライアンスでは、緊急アクセス、標準化されたログとテレメトリの保存先、監査可能なインベントリ、脅威検出、脆弱性管理、専用のセキュリティツール、フォレンジックへの備え、シフトレフトのコンプライアンスチェック、組織全体の暗号化と鍵管理を整えます。この能力は、組織のリソースを守り、セキュリティチームがイベントを効果的に防止・検出・対応できるようにするベストプラクティスを扱います。">
+    <title>FND05 セキュリティとコンプライアンス - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND05 セキュリティとコンプライアンス</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-shield-halved header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND05</span></div>
+        <h1>セキュリティとコンプライアンス</h1>
+        <p class="title-en">Security and compliance</p>
+        <div class="header-description"><p>強固なセキュリティ態勢は、予防的・プロアクティブ・発見的・事後対応的な統制を組み合わせ、防げる問題は防ぎ、デプロイ前に捕捉し、稼働中のリソースで検出し、発生時に修復します。基盤レベルのセキュリティとコンプライアンスでは、緊急アクセス、標準化されたログとテレメトリの保存先、監査可能なインベントリ、脅威検出、脆弱性管理、専用のセキュリティツール、フォレンジックへの備え、シフトレフトのコンプライアンスチェック、組織全体の暗号化と鍵管理を整えます。この能力は、組織のリソースを守り、セキュリティチームがイベントを効果的に防止・検出・対応できるようにするベストプラクティスを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">11</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">7</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セキュリティサービスが、ワークロードから分離された専用のセキュリティツールアカウントとフォレンジックアカウントから運用され、インシデント前に用意されているため、チームがプレッシャーの中で能力を組み立てる必要がない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>監査ログ、トレース、メトリクス、リソースインベントリが、標準化され中央が所有する不変の場所に記録され、相関・調査・コンプライアンスの証跡・特定時点の再構成を支えている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンプライアンスルールを一度コード化し、パイプライン・プロビジョニング時・プロビジョニングサービス自体など、変更の発生源のできるだけ近くで強制し、可能な限り不準拠のリソースを存在する前にブロックしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>継続的な脅威検出、脆弱性スキャン、コンプライアンスチェックが組織規模で実行され、検出結果は放置されず、所有者と優先順位のある対応・修復ワークフローに流れる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>緊急アクセスが通常のアイデンティティ経路とは独立して機能し、悪用が厳しく監視され、本当の障害時に信頼できるだけの頻度で演習されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>暗号化キー、シークレット、証明書が、所有権・ローテーション・クロスアカウント共有のパターンが文書化された中央サービスで管理され、ワークロードは作り直さずにそれを利用している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>緊急アクセスのプロセスが、回避すべき対象である同じ ID プロバイダーに依存しており、最もアクセスが必要な瞬間に管理者が環境から締め出される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ログ・トレース・インベントリが保持期間とアクセス統制の一貫しないまま複数アカウントに分散しており、インシデント調査が停滞し、コンプライアンスの証跡を毎回手作業で集める。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コンプライアンスプログラムがほぼ発見的ツールだけで構成され、すべての設定ミスがプロビジョニング時に防がれず、チケット・修復作業・連絡の手間になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>脅威検出、脆弱性スキャン、コンプライアンスサービスを、明確な所有者・重大度のしきい値・修復の SLA なしに有効にし、行動ではなくアラート疲れと滞留するバックログを生む。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>セキュリティツールが汎用の管理アカウントに混在し、フォレンジック能力をインシデントの最中に設計するため、証拠保全の連鎖が弱まり、封じ込めに使うべき時間を浪費する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>暗号化キー・シークレット・証明書がワークロードごとに作られ中央のインベントリがなく、クロスリージョンでレプリケーションするデータにリージョンごとのキーを使い、認証情報を環境変数に保存しているため、フェイルオーバーが失敗し、ローテーションに再デプロイが必要になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND05-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrow-left lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP01</div><h3>プロアクティブな統制でコンプライアンスチェックをシフトレフトする</h3></div>
+                </div>
+                <p class="lc-en">Shift compliance checks left with proactive controls</p>
+                <p class="lc-desc">プロアクティブな統制は、リソースがプロビジョニングされる前にインフラストラクチャと設定を組織の標準に照らして評価し、不準拠のリソースをデプロイ時にブロックします。これらのチェックをパイプライン・テンプレート・プロビジョニングフローに移すことで、構築者へのフィードバックループが短くなり、発見的ツールが処理すべきバックログが縮小し、下流のチームに降りかかる修復作業の量が減ります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-door-open lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP02</div><h3>緊急アクセスの仕組みを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish emergency access mechanisms</p>
+                <p class="lc-desc">中央の ID プロバイダーが利用できない、または設定を誤った場合に、ワークロードへの緊急アクセスを提供するプロセスを確立します。フェデレーションが失敗したとき、承認された管理者には重大な問題を解決するためのクラウドリソースへの代替経路が必要です。特定の障害モードごとに緊急アクセスのプロセスを設計し、通常の統制を迂回する近道を作らずに、管理者が適切な手段を持てるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clipboard-list lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP03</div><h3>クラウド操作の監査ロギングを設定する</h3></div>
+                </div>
+                <p class="lc-en">Configure audit logging of cloud operations</p>
+                <p class="lc-desc">クラウド環境全体で監査ロギングを有効にし、実行された操作の完全で正確な記録が生成されることを確認します。これらのログを使って、インシデントを調査し、特定の操作や振る舞いの異常にアラートし、インシデントのタイムラインと範囲を再構成します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-folder-tree lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP04</div><h3>ログ・トレース・メトリクスの標準化された保存先を設定する</h3></div>
+                </div>
+                <p class="lc-en">Configure standardized locations for logs, traces, and metrics</p>
+                <p class="lc-desc">セキュリティチームは、不正な活動や意図しない変更を示す可能性のあるイベントを、ログと検出結果を使って分析します。運用チームは、ログ・分散トレース・メトリクスを使ってシステムの振る舞いを理解し、問題を早期に検出・緩和します。ログ・トレース・メトリクスを標準化された場所に記録することで、3種類のシグナルのデータを相関でき、ツールの統合も簡単になります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-file-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP05</div><h3>監査可能なクラウドインベントリの記録を維持する</h3></div>
+                </div>
+                <p class="lc-en">Maintain an auditable cloud inventory record</p>
+                <p class="lc-desc">監査可能なインベントリ記録は、どのリソースが存在し、どう設定され、時間とともにどう変化したかを捕捉します。完全性、履歴の不変性、証跡との整合性を重視します。適切に維持された監査対応のインベントリは、セキュリティ調査とフォレンジックによる再構成を改善します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-screwdriver-wrench lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP06</div><h3>不準拠のリソースを修復する</h3></div>
+                </div>
+                <p class="lc-en">Remediate non-compliant resources</p>
+                <p class="lc-desc">安全で効率的なインフラストラクチャを維持するため、クラウド環境内のすべてのリソースが組織のポリシーと標準に準拠していることを確認します。不準拠のリソースを特定したら修復します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-crosshairs lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP07</div><h3>脅威検出の仕組みを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement threat detection mechanisms</p>
+                <p class="lc-desc">セキュリティリスクが進化し続ける中で、環境内のセキュリティ問題、設定ミス、予期しない活動を特定する検出の仕組みを確立し、迅速に対応できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP08.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bug-slash lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP08</div><h3>脆弱性管理とパッチ管理の統制を採用する</h3></div>
+                </div>
+                <p class="lc-en">Employ vulnerability and patch management controls</p>
+                <p class="lc-desc">集中化された脆弱性管理とパッチ管理を確立し、組織がワークロード全体でセキュリティ上の弱点を一貫して特定・評価・修復できるようにします。共有の基盤により重複した取り組みが減り、明確な説明責任が生まれます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP09.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP09</div><h3>インシデント調査のためのセキュリティツールを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish security tooling for investigating incidents</p>
+                <p class="lc-desc">マルチアカウントのクラウド環境では、セキュリティサービスの運用、アカウントの監視、セキュリティアラートと対応の自動化のために専用のアカウントを用意します。これにより、セキュリティチームは統合された可視性を持ち、組織全体で一貫してインシデントを調査できます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP10.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-fingerprint lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP10</div><h3>フォレンジック能力を準備する</h3></div>
+                </div>
+                <p class="lc-en">Prepare forensic capabilities</p>
+                <p class="lc-desc">セキュリティインシデントに先立って、フォレンジック用のアカウント・ツール・文書化された手順を準備し、対応者が証拠をすばやく収集・分析し、証拠保全の連鎖（chain of custody）を維持できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND05-BP11.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-key lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND05-BP11</div><h3>暗号化と鍵管理の標準を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish encryption and key management standards</p>
+                <p class="lc-desc">暗号化と鍵管理は、すべてのワークロードが利用する基盤サービスです。中央の標準がないと、鍵をどこに保存するか、誰が使えるか、どうローテーションするか、アカウント間でどう共有するかを各チームが決めます。その結果、鍵の所有権が断片化し、ローテーションが一貫せず、あるアカウントが削除した鍵に別アカウントのワークロードが依存していて突然ロックアウトされるといった事態が起きます。中央の暗号化基盤により、ワークロードチームは鍵管理を自分で設計せずに信頼できる基本機能を利用できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

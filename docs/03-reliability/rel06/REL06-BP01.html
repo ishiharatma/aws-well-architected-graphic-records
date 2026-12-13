@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="各層からテレメトリを収集し、劣化を早期に検知して、ワークロードが意図したビジネス成果を提供していることを確認します。幅広い計装がなければ、障害はまず顧客の苦情として表面化します。">
+    <title>REL06-BP01 ワークロードのすべてのコンポーネントを監視する（生成） - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL06.html">REL06 ワークロードリソースを監視する</a></li><li aria-current="page">REL06-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-eye header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL06-BP01</span></div>
+        <h1>ワークロードのすべてのコンポーネントを監視する（生成）</h1>
+        <p class="title-en">Monitor all components for the workload (Generation)</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 各層からテレメトリを収集し、劣化を早期に検知して、ワークロードが意図したビジネス成果を提供していることを確認します。幅広い計装がなければ、障害はまず顧客の苦情として表面化します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel06-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL06-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>フロントエンド、ビジネスロジック、ストレージを含むワークロードのすべての層からメトリクスとログを収集している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>技術メトリクスとともに、1分あたりの処理注文数などのビジネス成果のメトリクスも監視している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ライブトラフィックがなくても顧客体験を検証できるよう、自分たちのコンポーネントとは独立して外部エンドポイントを監視している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要なシグナルにはアラームと復旧ワークフローを起動するしきい値が定義されている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードの外部インターフェースだけを監視し、内部コンポーネントの健全性が見えない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>AWSサービスが出力するデフォルトのメトリクスに頼り、ワークロード固有のメトリクスを生成しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>技術メトリクスだけを追跡し、ワークロードが支えるビジネス成果を無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>本番トラフィックと単純なヘルスチェックだけでワークロードの状態を判断する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべてのコンポーネントの健全性が見えるため、問題をより早く予測して解決できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>成果のメトリクスは技術メトリクスより先に動くことが多いため、ビジネスに影響する問題をより早く検知できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>合成モニタリングにより、顧客より先にエンドポイントの障害に気付ける。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>平均検知時間が短くなり、復旧までの道のりが短くなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>すべてのコンポーネントでログ記録を有効にする</li><li>デフォルトのメトリクスを確認し収集の不足を見つける</li><li>アラームに値するシグナルを選ぶ</li><li>アラームと復旧経路を定義する</li><li>外部エンドポイントに合成トランザクションを追加する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon CloudWatch anomaly detection</span><span class="keyword-tag">Amazon CloudWatch Synthetics</span><span class="keyword-tag">AWS X-Ray</span><span class="keyword-tag">AWS Health Dashboard</span><span class="keyword-tag">AWS services that publish CloudWatch metrics</span><span class="keyword-tag">Amazon CloudWatch alarms</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/health/latest/ug/getting-started-health-dashboard.html" target="_blank" rel="noopener">Getting started with your AWS Health Dashboard</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-services-cloudwatch-metrics.html" target="_blank" rel="noopener">AWS services that publish CloudWatch metrics</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html" target="_blank" rel="noopener">Access logs for your Application Load Balancer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/network/load-balancer-access-logs.html" target="_blank" rel="noopener">Access logs for your Network Load Balancer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html" target="_blank" rel="noopener">Sending Lambda function logs to CloudWatch Logs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html" target="_blank" rel="noopener">Logging requests with server access logging</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3Export.html" target="_blank" rel="noopener">Exporting log data to Amazon S3</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/install-CloudWatch-Agent-on-EC2-Instance.html" target="_blank" rel="noopener">Installing the CloudWatch agent</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/publishingMetrics.html" target="_blank" rel="noopener">Publish custom metrics (PutMetricData / EMF)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html" target="_blank" rel="noopener">Using Amazon CloudWatch dashboards</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="REL06.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL06 一覧へ</span></a>
+            <a class="next" href="REL06-BP02.html"><span><small>次へ</small>REL06-BP02 メトリクスを定義して計算する（集約）</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

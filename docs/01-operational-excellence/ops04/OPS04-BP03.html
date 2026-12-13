@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードは、セキュリティエージェントからサードパーティのライブラリまで、外部のソフトウェアに依存していることがよくあります。これらの依存関係の更新は自分たちの変更と同じくらい混乱を招きうるのに、ベンダーのスケジュールで届き、通常の制御を迂回することが少なくありません。外部の更新を自分たちが所有する変更として扱い、テストし、段階的に展開し、ロールバックできる能力を保つことで、検証されていない変更を直接本番に受け入れずにセキュリティ修正に追随します。">
+    <title>OPS04-BP03 外部依存関係の取り込みの展開を策定しテストする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS04.html">OPS04 デプロイのリスクを軽減する</a></li><li aria-current="page">OPS04-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-puzzle-piece header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS04-BP03</span></div>
+        <h1>外部依存関係の取り込みの展開を策定しテストする</h1>
+        <p class="title-en">Develop and test rollout for consuming external dependencies</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ワークロードは、セキュリティエージェントからサードパーティのライブラリまで、外部のソフトウェアに依存していることがよくあります。これらの依存関係の更新は自分たちの変更と同じくらい混乱を招きうるのに、ベンダーのスケジュールで届き、通常の制御を迂回することが少なくありません。外部の更新を自分たちが所有する変更として扱い、テストし、段階的に展開し、ロールバックできる能力を保つことで、検証されていない変更を直接本番に受け入れずにセキュリティ修正に追随します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops04-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS04-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>外部の依存関係を、障害が本番に与える影響で分類している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要な依存関係の更新が、すべての本番システムに届く前にテストと統制された展開を経る。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要な依存関係ごとに、失敗した更新を巻き戻すか封じ込める方法を含む文書化された復旧の仕組みがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サードパーティライブラリのバージョンをコードとビルド構成で明示的に固定し、更新を暗黙に受け入れるのではなくバックログで追跡する作業として管理している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>本番の問題を特定の依存関係の更新に帰属させるテレメトリがある。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>検証や段階的な展開なしに、すべてのベンダーの更新を自動で受け入れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>セキュリティソフトウェアの更新を変更管理の対象外にし、テストされずに本番に届く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>更新をすべての本番システムに一度にデプロイし、不具合のある更新が障害を引き起こす。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>本番前にベンダーの更新をテストする下位環境がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>失敗した外部の更新に対するロールバックや復旧の手順がない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>展開が段階的なため、不具合のある更新がフリート全体ではなく限られたシステムにしか影響しない。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>重要な依存関係ごとにテスト済みのロールバックや封じ込めの経路があるため、復旧が速くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>運用の安定性を犠牲にせずにセキュリティ更新に追随できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>変更データにより、どの依存関係の更新が問題を起こしたかが明確に分かる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>外部の依存関係を評価し分類する</li><li>変更の取り消しポリシーを文書化する</li><li>テストと検証の手順を確立する</li><li>統制された展開手順を設計する</li><li>復旧の仕組みを確立する</li><li>監視と可視性を整える</li></ol>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments" target="_blank" rel="noopener">Ensuring rollback safety during deployments</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/learn/topics/builders-library" target="_blank" rel="noopener">Amazon&#x27;s approach to high-availability deployment</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/compute/aws-integrated-application-test-kit/" target="_blank" rel="noopener">Introducing the AWS Integrated Application Test Kit (IATK)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://repost.aws/knowledge-center/ec2-instance-crowdstrike-agent" target="_blank" rel="noopener">How do I recover AWS resources that were affected by the CrowdStrike Falcon agent?</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS04-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS04-BP02 テストとロールバックを自動化する</span></a>
+            <a class="up" href="OPS04.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS04 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

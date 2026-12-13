@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="この能力は、ワークロードの効率を高めるベストプラクティスを扱います。クラウドは本質的に柔軟で、必要に応じてリソースをプロビジョニングできます。AWSのサービス・リソース・機能の選択と使い方を意図的に行い、設計上の判断を継続的に評価して、効率を最大化し未使用のリソースを廃止する機会を探ることが重要です。">
+    <title>SUS03 ワークロードの効率を高める - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sus">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../06-sustainability.html">持続可能性の柱</a></li><li aria-current="page">SUS03 ワークロードの効率を高める</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-gauge-high header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SUS03</span></div>
+        <h1>ワークロードの効率を高める</h1>
+        <p class="title-en">Enhance workload efficiency</p>
+        <div class="header-description"><p>この能力は、ワークロードの効率を高めるベストプラクティスを扱います。クラウドは本質的に柔軟で、必要に応じてリソースをプロビジョニングできます。AWSのサービス・リソース・機能の選択と使い方を意図的に行い、設計上の判断を継続的に評価して、効率を最大化し未使用のリソースを廃止する機会を探ることが重要です。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sus03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SUS03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>容量を実需要に合わせて適正サイズにし、未使用のリソースを廃止して、必要最小限のリソースでビジネス要件を満たしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンピューティング・ストレージ・ネットワークにわたってリソース使用効率を継続的に測定し、各最適化をベースラインに照らして検証している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>バッファリング・バッチ処理・スロットリングでアーキテクチャが需要を整形し、ピーク間でアイドルになるのではなく、より小さく安定したリソース群が高い使用率で動く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>計算のアプローチとリソースが、問題の実際の複雑さ（または単純さ）に合っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各コンポーネントが、コンピューティング・メモリ・ネットワークなど固有のリソース需要の組み合わせに適したサービスで動き、ソフトウェアスタックが対応する場合はエネルギー効率の高いプロセッサーや専用アクセラレーターを使っている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>汎用のサービスを選び、デフォルト設定のままにする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>観測した需要ではなく、まれなピークや理論上の要件に合わせて過剰プロビジョニングし、使用率を測定しない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>最適化を終了日のあるプロジェクトとして扱い、需要や機能の変化で効果が失われる。適正サイズ化で検証を省く。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>効率化の作業がコンピューティングだけに集中し、ストレージとネットワークが検討されない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>よりリソース消費の少ない手法や小さな機械学習モデルで解決できる問題に、AIや機械学習を多用する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SUS03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gauge-high lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS03-BP01</div><h3>リソース使用効率が高くなるようワークロードを最適化する</h3></div>
+                </div>
+                <p class="lc-en">Optimize workloads for high resource usage efficiency</p>
+                <p class="lc-desc">リソースを効率的に使い無駄をなくすようワークロードを最適化することは、持続可能なクラウド運用の基本です。測定・最適化・検証のサイクルを実施することで、アイドルなリソース、過剰プロビジョニング、非効率なプロセスなどの非効率を特定し排除できます。目標は消費リソースあたりのビジネス価値を最大化し、環境影響と運用コストの両方を減らすことです。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-water lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS03-BP02</div><h3>需要のピークを平準化して一貫して高いリソース使用率を保つ</h3></div>
+                </div>
+                <p class="lc-en">Flatten demand peaks for consistently high resource utilization</p>
+                <p class="lc-desc">需要が予測できず急増する場合は、ピーク負荷を満たす十分な容量をプロビジョニングする必要があります。バッファリングやスロットリングなどの手法で負荷を平準化し、一貫して高いリソース使用率を保つことで、ピーク対応の余剰容量を減らし全体の効率を高めます。急増するパターンをより安定した予測可能なものに変えることで、ほとんどの時間で高い使用率と効率で動くリソースをプロビジョニングできます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-brain lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS03-BP03</div><h3>最もリソース効率の高い計算アプローチを使う</h3></div>
+                </div>
+                <p class="lc-en">Use the most resource-efficient computational approach</p>
+                <p class="lc-desc">シンプルなコードからエージェント型AIまで、計算アプローチの選択はワークロードのリソース効率に影響します。エージェント型AIは複雑な問題に強力な能力を発揮しますが、ルールを明示的に定義できる問題ではより効率的な従来のアルゴリズムよりも多くの計算リソースを必要とすることがよくあります。問題の性質・データの可用性・リソースへの影響に基づき、機械学習と従来のアルゴリズムのどちらを使うかを判断します。ユースケースごとに最適なアプローチを選び、望む成果を得ながら不要なリソース消費を最小化します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS03-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-microchip lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS03-BP04</div><h3>ワークロードに合わせた専用設計でエネルギー効率の高いハードウェアを使う</h3></div>
+                </div>
+                <p class="lc-en">Use purpose-built, energy efficient hardware tailored to your workload</p>
+                <p class="lc-desc">基盤のハードウェアがワークロードに合っていなければ、ソフトウェアの最適化の効果は逓減します。AWSは、ワークロードの処理ニーズに合わせて基盤のハードウェアを調整できるマネージドサービスの機能とAmazon EC2インスタンスタイプを提供しています。例えば、複数のCPUアーキテクチャ、機械学習向けの専用シリコン、インスタンスストレージの選択肢、ネットワークアダプターの機能を選べます。ワークロードに適した機能を選ぶことで、コンピューティング・ストレージ・ネットワークが制約となるワークロードのリソースとエネルギーの使用を最適化し環境影響を下げると同時に、性能を高めコストを削減できます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../06-sustainability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>持続可能性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

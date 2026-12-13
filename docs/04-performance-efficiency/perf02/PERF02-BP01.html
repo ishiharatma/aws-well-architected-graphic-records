@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="選択するコンピューティングモデルが、ワークロードの性能・コスト・運用労力を決めます。常時稼働するもの、イベントに反応するもの、大量のバッチを処理するものなど、ワークロードの形はさまざまです。コンピューティングモデルをその形に合わせることで、容量や運用者の時間を無駄にせずに高い性能を発揮できます。">
+    <title>PERF02-BP01 ワークロードに最適なコンピューティングの選択肢を選ぶ - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li><a href="PERF02.html">PERF02 コンピューティングとハードウェア</a></li><li aria-current="page">PERF02-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-server header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF02-BP01</span></div>
+        <h1>ワークロードに最適なコンピューティングの選択肢を選ぶ</h1>
+        <p class="title-en">Select the best compute options for your workload</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 選択するコンピューティングモデルが、ワークロードの性能・コスト・運用労力を決めます。常時稼働するもの、イベントに反応するもの、大量のバッチを処理するものなど、ワークロードの形はさまざまです。コンピューティングモデルをその形に合わせることで、容量や運用者の時間を無駄にせずに高い性能を発揮できます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf02-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF02-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンピューティングの選択が、習慣や慣れではなく、トラフィックパターン・レイテンシー目標・実行時間・状態などの測定されたワークロード特性に基づいている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>採用前に複数のコンピューティングモデルを要件と照らして評価し、代替案を却下した理由を説明できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのコンポーネントを単一の選択肢に押し込まず、より適合する場合は複数のコンピューティングモデルを使っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>新しいインスタンスファミリーやサービスが登場したとき、ワークロードの要求が変わったときに、選択を見直している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>クラウドネイティブの選択肢の方が合うかを確認せず、オンプレミスと同じコンピューティングモデルを再利用する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>別のモデルならより的確に満たせるスケーリングの必要性に、慣れた選択肢を過剰にプロビジョニングして対応する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>管理を簡単にするため、すべてのワークロードで1つのインスタンスファミリーやコンピューティングサービスに固定する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リリース時に一度評価したら、新しい世代が登場しても判断を見直さない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>性能だけを考慮し、パッチ適用・スケーリング・容量管理の運用負荷を無視する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>コンピューティングモデルが実際の挙動に合うため、ワークロードが性能目標に近づく。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>合わない構成を水増しするのではなく容量を需要に合わせることで、インフラコストが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>サーバー管理などの差別化につながらない作業をコンピューティングモデルが吸収し、運用労力が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>既知のワークロード特性に照らして選択肢を比較するため、アーキテクチャの判断が速くなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ワークロードの特性を把握する</li><li>特性をコンピューティングモデルに対応付ける</li><li>コストと運用負荷を比較する</li><li>非本番環境でベンチマークする</li><li>移行して検証する</li><li>定期的に見直す</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon EC2</span><span class="keyword-tag">AWS Graviton</span><span class="keyword-tag">Amazon ECS</span><span class="keyword-tag">Amazon EKS</span><span class="keyword-tag">AWS Fargate</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">AWS Batch</span><span class="keyword-tag">AWS compute services</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS Compute Optimizer</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html" target="_blank" rel="noopener">Compute services in the AWS overview</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/products/compute/" target="_blank" rel="noopener">Cloud compute with AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html" target="_blank" rel="noopener">Amazon EC2 instance types</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/eks/latest/userguide/worker.html" target="_blank" rel="noopener">Amazon EKS worker nodes</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-capacity.html" target="_blank" rel="noopener">Amazon ECS container instances</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html" target="_blank" rel="noopener">AWS Lambda function configuration best practices</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=T_hMIjKtSr4" target="_blank" rel="noopener">AWS re:Invent 2023 - AWS Graviton: The best price performance for your AWS workloads</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=mjHw_wgJJ5g" target="_blank" rel="noopener">AWS re:Invent 2023 - What&#x27;s new with Amazon EC2</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/tutorials/run-serverless-code/" target="_blank" rel="noopener">Run a serverless Hello World</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.eksworkshop.com/" target="_blank" rel="noopener">Amazon EKS workshop</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="PERF02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>PERF02 一覧へ</span></a>
+            <a class="next" href="PERF02-BP02.html"><span><small>次へ</small>PERF02-BP02 コンピューティング関連のメトリクスを収集する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

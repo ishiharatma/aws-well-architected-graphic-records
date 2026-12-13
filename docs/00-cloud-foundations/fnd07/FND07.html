@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="強固なネットワーク基盤は、中央のガバナンスと運用効率のバランスを取ります。ネットワークトポロジー、保護統制、DNS などの共有サービスに関する判断が、ワークロードの接続方法、トラフィックの検査方法、通常時と例外時のチームの動き方を形作ります。この能力は、企業全体のネットワーク接続を設計・保護・中央管理するためのベストプラクティスを扱います。">
+    <title>FND07 ネットワークと接続性 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND07 ネットワークと接続性</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-network-wired header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND07</span></div>
+        <h1>ネットワークと接続性</h1>
+        <p class="title-en">Networking and connectivity</p>
+        <div class="header-description"><p>強固なネットワーク基盤は、中央のガバナンスと運用効率のバランスを取ります。ネットワークトポロジー、保護統制、DNS などの共有サービスに関する判断が、ワークロードの接続方法、トラフィックの検査方法、通常時と例外時のチームの動き方を形作ります。この能力は、企業全体のネットワーク接続を設計・保護・中央管理するためのベストプラクティスを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ネットワークを単一のエンタープライズ基盤として設計し、トポロジー、アドレス割り当て、ハイブリッド接続をワークロードごとにつなぎ合わせるのではなく、中央で統制し成長に備えた規模にしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>南北方向・東西方向・共有サービスへのトラフィックが一貫した保護・検査の統制を通過し、セキュリティ態勢がワークロードを構築したチームに左右されない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>DNS を共有サービスとして運用し、名前解決・フィルタリング・フェイルオーバーの振る舞いを統一し、コンポーネントやリージョンの障害時にも名前解決できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セグメンテーションと最小権限の接続がルーティングとアクセス統制で表現され、一度想定して放置するのではなく継続的に検証されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードチームがセルフサービスのパターン、Infrastructure as Code モジュール、文書化された例外プロセスを通じてネットワークを利用し、エンタープライズ標準が最も抵抗の少ない道になっている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>IP アドレス計画が現在の必要量に合わせて決められ、新しいリージョン、買収、ハイブリッドのパートナーのための予備がなく、組織がきれいに実行できることはまれなリナンバリング作業を強いられる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インターネットへの送信と検査が一貫したポリシーなしにアカウントに分散し、チーム間でセキュリティ統制がずれ、インシデント時にしか見つからない隙が生まれる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ファイアウォール・WAF・セグメンテーションのルールが蓄積するばかりで見直されず、許可リストが本来想定した脅威よりはるかに広くなり、集中統制の価値が損なわれる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>DNS ホストゾーンが明確な所有者なしに複数のアカウントとプロバイダーに分散し、トラブルシューティングが遅れ、証明書の発行が複雑になり、ドメインの更新が個人に依存する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>セグメンテーションを検証せず想定しているため、ルーティングやアクセス統制の変更で通信すべきでないワークロード間の経路が静かに開き、何かに悪用されるまでその隙が見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ネットワーク基盤をセルフサービスのプロダクトではなくチケットキューとして運用し、ワークロードチームが前に進むために標準を迂回し、ガバナンスモデルが実質的に崩壊する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND07-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-route lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND07-BP01</div><h3>ネットワークと接続性の戦略および集中リソースを定義する</h3></div>
+                </div>
+                <p class="lc-en">Define your network and connectivity strategy and centralized resources</p>
+                <p class="lc-desc">エンタープライズのネットワークと接続性の戦略は、ネットワークトポロジー、接続パターン、集中化されたネットワークサービスを定義します。インターネットアクセス、外部アクセス、ネットワークセグメンテーション、サービスアクセスの標準的なアプローチにより、ワークロード間の安全な通信、オンプレミスリソースへの一貫した接続、共有サービスへの予測可能なアクセスが実現します。これらの標準が整えば、ワークロードチームはエンタープライズのセキュリティと運用の境界内にとどまりながら素早く動けます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND07-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-shield lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND07-BP02</div><h3>集中化されたネットワーク保護統制を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement centralized network protection controls</p>
+                <p class="lc-desc">集中化されたネットワーク保護統制は、組織のネットワーク全体に一貫したトラフィックのフィルタリング、検査、脅威の防止、セキュリティモニタリングを適用します。戦略的な検査ポイントに標準の統制を置くことで、各チームが同じ統制を作り直すことなく、脅威を検出・防止し、コンプライアンス要件を満たし、ネットワークベースの攻撃からワークロードを保護できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND07-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-globe lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND07-BP03</div><h3>集中化された DNS 管理を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish centralized DNS management</p>
+                <p class="lc-desc">集中化された DNS 管理は、単一の統制されたインフラストラクチャを通じて、組織全体で信頼できる名前解決を提供します。DNS はほぼすべての分散システムの土台にあるため、所有権の不統一、断片化したホストゾーン、非公式な変更は、影響範囲の大きい障害やセキュリティの隙を生みます。DNS を一貫した統制・自動化されたプロセス・明確な所有権のもとに統合することで、名前解決を信頼でき、観測可能で、安全な状態に保ちつつ、運用効率を支えられます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

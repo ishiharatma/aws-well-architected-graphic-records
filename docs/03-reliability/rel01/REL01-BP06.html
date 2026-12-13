@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="フェイルオーバーでは、古いリソースがクォータの計上から外れる前に新しいリソースが作成されます。クォータにこの重複分の余裕がなければ代替リソースを起動できず、復旧に失敗します。AZ・ネットワーク・リージョンのフェイルオーバーがクォータ内に収まるよう、クォータと通常の使用量の間に意図的な差を確保します。">
+    <title>REL01-BP06 フェイルオーバーに対応できるよう、現在のクォータと最大使用量の間に十分な差を確保する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL01.html">REL01 サービスクォータと制約を管理する</a></li><li aria-current="page">REL01-BP06</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrows-left-right-to-line header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL01-BP06</span></div>
+        <h1>フェイルオーバーに対応できるよう、現在のクォータと最大使用量の間に十分な差を確保する</h1>
+        <p class="title-en">Verify that a sufficient gap exists between the current quotas and the maximum usage to accommodate failover</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> フェイルオーバーでは、古いリソースがクォータの計上から外れる前に新しいリソースが作成されます。クォータにこの重複分の余裕がなければ代替リソースを起動できず、復旧に失敗します。AZ・ネットワーク・リージョンのフェイルオーバーがクォータ内に収まるよう、クォータと通常の使用量の間に意図的な差を確保します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel01-bp06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL01-BP06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>フェイルオーバー中に、クォータに達することなく代替リソースを作成できる余裕がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>余裕の大きさを決める際に、AZ・ネットワーク・リージョンの障害を考慮している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要なワークロードは、静的安定性を持つ構成がすべてのリージョンとAZでクォータ内に収まるようにサイジングされている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>消費の増加を追跡し、使用量の増加に応じて差を調整している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>クォータを現在の必要量に合わせて設定し、フェイルオーバーの余地を残さない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>サービスに必要なピーククォータを計算する際に静的安定性を無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アクセスできなくなったリソースも終了するまでクォータに計上されることを忘れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>AWSサービスの障害分離境界や、障害時に生じうる異常な使用パターンを見落とす。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>障害時にクォータを使い切ることなく代替リソースを作成できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>AZやリージョンの障害を想定した余裕により、既存のクォータ内で復旧できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>静的安定性を計画することで、最悪のタイミングでスケールアップに依存することを避けられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>成長を追跡することで、ワークロードの拡大に伴っても差が適切に保たれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>信頼性要件を決定する</li><li>現在のクォータと使用量を把握する</li><li>フェイルオーバー時の重複をモデル化する</li><li>余裕分のバッファを追加する</li><li>リードタイムを見込んで引き上げを申請する</li><li>重要なスケジュールに向けて容量を予約する</li><li>成長を監視して差を見直す</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS fault isolation boundaries</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel-availability-and-recovery-objectives.html" target="_blank" rel="noopener">Availability and recovery objectives</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html" target="_blank" rel="noopener">AWS service quotas</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html" target="_blank" rel="noopener">What is Service Quotas?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html" target="_blank" rel="noopener">Requesting a quota increase</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/general/latest/gr/aws-service-information.html" target="_blank" rel="noopener">Service endpoints and quotas</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html" target="_blank" rel="noopener">Amazon EC2 service quotas</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html" target="_blank" rel="noopener">Reserve compute capacity with EC2 On-Demand Capacity Reservations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/abstract-and-introduction.html" target="_blank" rel="noopener">AWS Fault Isolation Boundaries</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-redundancy.html" target="_blank" rel="noopener">Availability with redundancy</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/service-authorization/latest/reference/" target="_blank" rel="noopener">Service Authorization Reference</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL01-BP05.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL01-BP05 クォータ管理を自動化する</span></a>
+            <a class="up" href="REL01.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL01 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

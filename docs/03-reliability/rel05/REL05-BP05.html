@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="タイムアウトのない呼び出しは永遠に待ち続け、依存先が不調な間リソースを占有します。プロセス境界を越えるすべての呼び出しに接続タイムアウトとリクエストタイムアウトの両方を設定・検証し、フレームワークのデフォルトに頼らないようにします。デフォルトはワークロードを反映しておらず、無限だったりサービス目標よりはるかに長かったりします。">
+    <title>REL05-BP05 クライアントのタイムアウトを設定する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL05.html">REL05 障害を緩和し耐えるために分散システムのインタラクションを設計する</a></li><li aria-current="page">REL05-BP05</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-stopwatch header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL05-BP05</span></div>
+        <h1>クライアントのタイムアウトを設定する</h1>
+        <p class="title-en">Set client timeouts</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> タイムアウトのない呼び出しは永遠に待ち続け、依存先が不調な間リソースを占有します。プロセス境界を越えるすべての呼び出しに接続タイムアウトとリクエストタイムアウトの両方を設定・検証し、フレームワークのデフォルトに頼らないようにします。デフォルトはワークロードを反映しておらず、無限だったりサービス目標よりはるかに長かったりします。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL05-BP05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスの依存関係の呼び出しに、測定した通常の完了時間に基づく明示的な接続・リクエストタイムアウトがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クライアントはタイムアウトを適切に処理し、障害を悪化させる再呼び出しではなく、バックオフして再試行するかサーキットブレーカーを開く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リモート呼び出しの応答が異常に遅いとき、タイムアウトでリソースが解放され節約される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>タイムアウト値は想定ではなく、接続とリクエストの両方のシナリオでテストされている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>システムやデフォルトのタイムアウト値を把握していない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>自分たちが行うリクエストの通常の完了時間を知らない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リクエストが異常に長くかかる理由や、それを待つコストを考慮しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>接続とリクエストのタイムアウトシナリオをテストしない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>タイムアウトが長すぎて待ち時間が長くなり、待機中にリソースを占有する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>タイムアウトが短すぎて人為的な失敗と再試行によるトラフィック増加が起きる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>サーキットブレーカーや再試行など、タイムアウトエラーを処理するパターンを見落とす。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>エラー率・レイテンシーのSLO・レイテンシーの外れ値を監視せず、タイムアウト値を調整できない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リモート呼び出しの応答が異常に遅いとき、タイムアウトがすぐにリソースを解放するため節約できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>タイムアウトエラーをクライアントが適切に処理し、ワークロードが停滞しない。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>監視によって値が厳しすぎるか緩すぎるかが分かるため、タイムアウト値を継続的に調整できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>リモート呼び出しに接続・リクエストタイムアウトを設定する</li><li>言語ごとにAWS SDKのタイムアウトを設定する</li><li>SDKとCLIのデフォルトタイムアウト値を設定する</li><li>コンピューティングと統合サービスのタイムアウトを設定する</li><li>タイムアウトを監視して値を調整する</li><li>タイムアウトする呼び出しにサーキットブレーカーを実装する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS SDKs</span><span class="keyword-tag">AWS CLI</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">AWS Step Functions</span><span class="keyword-tag">Amazon VPC Lattice</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/retries-timeouts.html" target="_blank" rel="noopener">Retries and timeouts - AWS SDK for .NET (V3)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter" target="_blank" rel="noopener">The Amazon Builders&#x27; Library: Timeouts, retries, and backoff with jitter</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html" target="_blank" rel="noopener">Amazon API Gateway quotas</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-options.html" target="_blank" rel="noopener">Command line options in the AWS CLI</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/best-practices.html#bestpractice5" target="_blank" rel="noopener">Best practices for using the AWS SDK for Java 2.x - AWS SDK for Java 2.x</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/boto3/latest/guide/configuration.html#using-the-config-object" target="_blank" rel="noopener">Configuration - Boto3 1.43.92 documentation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions.html" target="_blank" rel="noopener">Configuring AWS Lambda functions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/compute/using-the-circuit-breaker-pattern-with-aws-step-functions-and-amazon-dynamodb/" target="_blank" rel="noopener">Using the circuit breaker pattern with AWS Step Functions and Amazon DynamoDB</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://martinfowler.com/bliki/CircuitBreaker.html?ref=wellarchitected" target="_blank" rel="noopener">Circuit Breaker</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/" target="_blank" rel="noopener">AWS SDKs</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL05-BP04.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL05-BP04 フェイルファストとキューの制限</span></a>
+            <a class="up" href="REL05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL05 一覧へ</span></a>
+            <a class="next" href="REL05-BP06.html"><span><small>次へ</small>REL05-BP06 可能な限りシステムをステートレスにする</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

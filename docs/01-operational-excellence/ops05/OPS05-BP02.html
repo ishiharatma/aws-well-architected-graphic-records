@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="プレイブックとは、インシデントを症状から根本原因まで調査するための段階的なガイドです。デプロイの失敗でもサービスの劣化でも、プレイブックを使えば影響範囲の特定と問題の診断を一貫して行えます。プレイブックがないと、調査は個人の記憶と試行錯誤に依存し、対応が遅れ結果にばらつきが出ます。">
+    <title>OPS05-BP02 インシデントに対応するプレイブックを作成しテストする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS05.html">OPS05 本番に向けたワークロードのサポート体制を確立する</a></li><li aria-current="page">OPS05-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-book-open header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS05-BP02</span></div>
+        <h1>インシデントに対応するプレイブックを作成しテストする</h1>
+        <p class="title-en">Develop and test playbooks to respond to incidents</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> プレイブックとは、インシデントを症状から根本原因まで調査するための段階的なガイドです。デプロイの失敗でもサービスの劣化でも、プレイブックを使えば影響範囲の特定と問題の診断を一貫して行えます。プレイブックがないと、調査は個人の記憶と試行錯誤に依存し、対応が遅れ結果にばらつきが出ます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS05-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>最も頻繁に起きるインシデントのプレイブックがあり、それぞれが調査者を症状からありそうな根本原因へ導く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各プレイブックに、調査に必要なツールと昇格した権限、関係者に情報を伝え続ける計画が記録されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各プレイブックに根本原因が見つからない場合のエスカレーション経路があり、既知の原因に修正がある場合はランブックを示している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プレイブックが中央の場所にあり、最新に保たれ、起動元のアラートからリンクされている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>エージェント型ツールでインシデントを自律的に調査し、根本原因の分析と緩和手順を提示している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>合意された出発点がなく、毎回異なる方法でインシデントを調査する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>エンジニアが記憶や組織内の暗黙知に頼って失敗したデプロイをトラブルシューティングする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>新しいチームメンバーが試行錯誤でしか問題の調査方法を学べない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>効果的な調査手法が個人にとどまり、チーム間で共有されない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>診断の経路が書き出されているため、調査者がより速く根本原因にたどり着く。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>同じインシデントを異なる人が調査しても一貫した結論に達する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>既知の根本原因に対応するランブックができ、復旧時間が短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>新しいチームメンバーがより早くインシデント対応に貢献できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>プレイブックが再現可能なため、インシデント対応をスケールできる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>中央のリポジトリとテンプレートを選ぶ</li><li>最初に文書化するインシデントを選ぶ</li><li>発見のステップを書く</li><li>コミュニケーション・エスカレーション・ランブックへのリンクを加える</li><li>同僚とプレイブックを検証する</li><li>公開しアラートからリンクする</li><li>ライブラリの成熟に合わせて自動化する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS DevOps Agent</span><span class="keyword-tag">AWS Systems Manager Automation</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html" target="_blank" rel="noopener">AWS Systems Manager: Working with runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/application-manager-working-runbooks.html" target="_blank" rel="noopener">Use Automation runbooks to remediate application issues</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-tutorial-support-runbooks.html" target="_blank" rel="noopener">Support self-service runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/use-aws-systems-manager-automation-runbooks-to-resolve-operational-tasks/" target="_blank" rel="noopener">Use AWS Systems Manager Automation runbooks to resolve operational tasks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/achieving-operational-excellence-using-automated-playbook-and-runbook/" target="_blank" rel="noopener">Achieving operational excellence using automated playbook and runbook</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/aws-samples/aws-customer-playbook-framework" target="_blank" rel="noopener">AWS Customer Playbook Framework</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-tutorials.html" target="_blank" rel="noopener">AWS Systems Manager: Automation walkthroughs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/build-aws-systems-manager-automation-runbooks-using-aws-cdk/" target="_blank" rel="noopener">Build AWS Systems Manager Automation runbooks using AWS CDK</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/Nurtch/rubix" target="_blank" rel="noopener">Rubix - a Python library for building runbooks in Jupyter notebooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-document-builder.html" target="_blank" rel="noopener">Using Document Builder to create a custom runbook</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS05-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS05-BP01 手順を実行するランブックを作成しテストする</span></a>
+            <a class="up" href="OPS05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS05 一覧へ</span></a>
+            <a class="next" href="OPS05-BP03.html"><span><small>次へ</small>OPS05-BP03 本番ワークロードのサポートプランを作成する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

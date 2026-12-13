@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="運用上の優秀性を維持するために、学び、共有し、継続的に改善します。継続的で段階的な改善に作業サイクルを割り当てます。顧客に影響したすべてのイベントについてインシデント後分析を行い、寄与要因と再発を抑える予防策を特定し、適切な範囲で影響を受けたコミュニティに伝えます。ワークロードと運用手順の両方について、機能要望・問題の修正・コンプライアンス要件などの改善機会を定期的に評価し優先順位を付けます。">
+    <title>OPS07 イベントから学び進化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li aria-current="page">OPS07 イベントから学び進化する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-graduation-cap header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS07</span></div>
+        <h1>イベントから学び進化する</h1>
+        <p class="title-en">Learn and evolve from events</p>
+        <div class="header-description"><p>運用上の優秀性を維持するために、学び、共有し、継続的に改善します。継続的で段階的な改善に作業サイクルを割り当てます。顧客に影響したすべてのイベントについてインシデント後分析を行い、寄与要因と再発を抑える予防策を特定し、適切な範囲で影響を受けたコミュニティに伝えます。ワークロードと運用手順の両方について、機能要望・問題の修正・コンプライアンス要件などの改善機会を定期的に評価し優先順位を付けます。</p><p>手順にフィードバックループを組み込み、改善すべき領域をすばやく特定し、運用から学びを得ます。学んだことは、明確な所有者とレビューのサイクルを持つ検索可能なナレッジリポジトリに保管し、個人の記憶ではなく見つけやすく最新の状態に保ちます。文書化された手順と実際の作業が食い違う場合は、文書を欠陥として扱い、修正を該当するランブックやプレイブックに戻します。教訓をチーム間で共有し、傾向を分析し、チーム横断で運用メトリクスを振り返って改善の機会を見つけ、変更を実施して結果を評価します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>顧客に影響したすべてのイベントの後に、単一の根本原因ではなく複数の寄与要因を特定する、一貫した非難のないインシデント後分析を行っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>発見が名前の付いた担当者を持つ追跡された是正措置になり、1つのチームにとどまらずチーム間で共有されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>内部メトリクスが見逃す部分的な障害も含め、コスト・リスク・顧客体験に結び付いた一貫した基準で改善機会を分類し優先順位を付けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ナレッジが明確な所有者とレビューのサイクルを持つ単一の検索可能なリポジトリにあり、手順ごとに1つの正式なページがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>文書化された手順が実際と食い違う場合、文書を欠陥として扱い、修正をその手順に戻している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サービスが復旧した時点でインシデントを閉じ、分析をしないため同じ障害が再発する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インシデント後分析が単一の根本原因を探して責任を追及し、寄与要因を隠し率直さを妨げる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>是正措置を特定しても追跡も担当もなく、完了しない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>改善作業の優先順位がビジネスへの影響ではなく声の大きさで決まり、顧客が感じる部分的な障害が放置される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ナレッジが多数の古いページとして量だけ蓄積し、対応者が1つの正式な答えを見つけられない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="OPS07-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS07-BP01</div><h3>インシデント後分析を行う</h3></div>
+                </div>
+                <p class="lc-en">Perform post-incident analysis</p>
+                <p class="lc-desc">構造化されたインシデント後分析は、顧客に影響したイベントの背後にある寄与要因を調べ、その発見を再発の可能性を下げる変更に変えます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS07-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrow-trend-up lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS07-BP02</div><h3>改善を特定し推進する</h3></div>
+                </div>
+                <p class="lc-en">Identify and drive improvements</p>
+                <p class="lc-desc">改善の明確なドライバーがあれば、ビジネス成果とデータに照らして機会を評価し、効果で順位を付け、労力に見合うリターンがある場合に作業を自動化できます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS07-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book-bookmark lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS07-BP03</div><h3>ナレッジマネジメントを行う</h3></div>
+                </div>
+                <p class="lc-en">Perform knowledge management</p>
+                <p class="lc-desc">必要な知識が散らばっていたり古かったりすると、チームは時間を失いミスを繰り返します。ナレッジマネジメントは、組織横断の知識のための単一の検索可能な場所と、その情報を最新に保つプロセスを提供します。正確な情報をすばやく見つけられれば、より良い判断ができ、オンボーディングが速くなり、個人の記憶への依存が減ります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../01-operational-excellence.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>運用上の優秀性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

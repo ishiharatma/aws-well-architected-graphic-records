@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ランブックとは、誰が実行しても毎回同じ成果を生む文書化された手順です。チームは、エンジニアのオンボーディングからリリースのデプロイ、インシデントからの復旧まで、定型作業と重大な作業にランブックを使います。ランブックがないと運用は記憶と習慣に依存し、結果が一貫せずミスも増えます。">
+    <title>OPS05-BP01 手順を実行するランブックを作成しテストする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS05.html">OPS05 本番に向けたワークロードのサポート体制を確立する</a></li><li aria-current="page">OPS05-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-book header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS05-BP01</span></div>
+        <h1>手順を実行するランブックを作成しテストする</h1>
+        <p class="title-en">Develop and test runbooks to perform procedures</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ランブックとは、誰が実行しても毎回同じ成果を生む文書化された手順です。チームは、エンジニアのオンボーディングからリリースのデプロイ、インシデントからの復旧まで、定型作業と重大な作業にランブックを使います。ランブックがないと運用は記憶と習慣に依存し、結果が一貫せずミスも増えます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS05-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>チームが段階的なランブックのライブラリを維持しており、各ランブックに望む成果・必要なツールと権限・エラー処理とエスカレーション経路が記載されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ランブックがチーム全員が見つけて使える中央のバージョン管理された場所にある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>手順の進化に合わせて更新が変更管理プロセスに従うため、ランブックの内容が最新に保たれている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>頻繁に使うランブックを自動化し、定型作業が少ない手作業で一貫して実行される。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>チームメンバーが繰り返しのプロセスの各ステップを記憶に頼って完了させる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>エンジニアがチェックリストや文書化された手順なしに手作業で変更をデプロイする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>手順が文書化されていないため、2人が同じタスクを行って異なる結果を出す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ランブックが記述対象のシステムや自動化と同期しなくなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべてのステップが書き出され検証されているため、手作業のミスが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>誰が実行しても運用が一貫する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>新しいチームメンバーが文書化された手順に従うことで、より早く戦力になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ランブックの自動化で反復的な手作業が減り、エンジニアがより価値の高い作業に時間を使える。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>中央のリポジトリを選ぶ</li><li>最初に文書化する手順を選ぶ</li><li>標準テンプレートからランブックを起草する</li><li>同僚とランブックを検証する</li><li>ランブックを公開し周知する</li><li>成熟したランブックを自動化する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Systems Manager Automation</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-documents.html" target="_blank" rel="noopener">AWS Systems Manager: Working with runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/application-manager-working-runbooks.html" target="_blank" rel="noopener">Use Automation runbooks to remediate application issues</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-tutorial-support-runbooks.html" target="_blank" rel="noopener">Support self-service runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-migration-playbook/task-four-migration-runbooks.html" target="_blank" rel="noopener">Migration playbook for AWS large migrations - Task 4: Improving your migration runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/use-aws-systems-manager-automation-runbooks-to-resolve-operational-tasks/" target="_blank" rel="noopener">Use AWS Systems Manager Automation runbooks to resolve operational tasks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/achieving-operational-excellence-using-automated-playbook-and-runbook/" target="_blank" rel="noopener">Achieving operational excellence using automated playbook and runbook</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3BwfBZFrDhkdkreoBmmTQsP0z2D/generating-operational-runbooks-with-kiro-a-practical-guide-for-sres" target="_blank" rel="noopener">Generating Operational Runbooks with Kiro: A Practical Guide for SREs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-tutorials.html" target="_blank" rel="noopener">AWS Systems Manager: Automation walkthroughs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-document-instance-recovery-example.html" target="_blank" rel="noopener">AWS Systems Manager: Restore a root volume from the latest snapshot runbook</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/build-aws-systems-manager-automation-runbooks-using-aws-cdk/" target="_blank" rel="noopener">Build AWS Systems Manager Automation runbooks using AWS CDK</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="OPS05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS05 一覧へ</span></a>
+            <a class="next" href="OPS05-BP02.html"><span><small>次へ</small>OPS05-BP02 インシデントに対応するプレイブックを作成しテストする</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

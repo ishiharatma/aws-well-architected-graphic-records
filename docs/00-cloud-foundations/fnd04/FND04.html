@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウドリソースを明確に可視化し統制することは、大規模で効率的かつコンプライアンスに準拠した環境を運用するために不可欠です。この能力は、標準化された帰属情報（タグ）、組織全体のインベントリと依存関係の把握、共有パターンの中央リポジトリ、パッチ管理、サービスクォータ管理、そしてワークロードが依存するリソースを守るレジリエンスの基盤（集中バックアップ、クロスリージョンのレプリケーションとフェイルオーバー、レジリエンステスト）のベストプラクティスを扱います。これらにより、チームはドリフトを生まず、最も重要な局面でデータを失わずに素早く動くためのメタデータ、発見可能性、再利用可能な構成要素、回復能力を得られます。">
+    <title>FND04 リソースとインベントリ管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND04 リソースとインベントリ管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-boxes-stacked header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND04</span></div>
+        <h1>リソースとインベントリ管理</h1>
+        <p class="title-en">Resource and inventory management</p>
+        <div class="header-description"><p>クラウドリソースを明確に可視化し統制することは、大規模で効率的かつコンプライアンスに準拠した環境を運用するために不可欠です。この能力は、標準化された帰属情報（タグ）、組織全体のインベントリと依存関係の把握、共有パターンの中央リポジトリ、パッチ管理、サービスクォータ管理、そしてワークロードが依存するリソースを守るレジリエンスの基盤（集中バックアップ、クロスリージョンのレプリケーションとフェイルオーバー、レジリエンステスト）のベストプラクティスを扱います。これらにより、チームはドリフトを生まず、最も重要な局面でデータを失わずに素早く動くためのメタデータ、発見可能性、再利用可能な構成要素、回復能力を得られます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">8</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">5</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織は、手作業の収集や特定時点のスナップショットに頼らず、クラウドに何が存在し、誰が所有し、リソースが互いにどう依存しているかについて、信頼でき継続的に維持されたビューを持っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>共通インフラストラクチャは各チームが作り直すのではなく、厳選・バージョン管理・セキュリティ審査された構成要素から利用され、安全でコンプライアンスに準拠した道が最も簡単な道になっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パッチ適用、設定のコンプライアンス、サービスクォータの余裕を、ワークロードごとではなく基盤の関心事として管理し、リソースが時間がたっても健全で運用範囲内に保たれている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>回復とクロスリージョンのレジリエンスが共有の基盤サービス（分離されたバックアップ、標準のレプリケーションパターン、マルチリージョンの共有サービス、協調されたフェイルオーバー）として提供され、ワークロードチームはゼロから設計せずに機能する回復経路を受け継げる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>回復とレジリエンスに関する主張を、宣言ではなく演習で検証している。復元・フェイルオーバー・フォールトインジェクション実験を定期的に実施し、その知見を共有パターンにフィードバックしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>帰属・インベントリ・使用状況のデータがコスト・セキュリティ・キャパシティ・アーキテクチャの意思決定に使われ、この能力がガバナンスの成果物にとどまらず組織の運営に生かされている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インベントリを定期的なエクスポートやスプレッドシートで作り、タグ付けをプロビジョニング時に強制せず慣習で行っているため、コスト・セキュリティ・変更の判断に使おうとする頃には環境を表すデータが古いか一貫していない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共有カタログやパターンが見つけにくい、文書化が不十分、または実際のユースケースに合わないほど硬直的で、チームが黙って独自の代替を作り、中央の標準がチームごとの並行実装へと崩れていく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>パッチ管理の範囲が長期稼働の EC2 に狭く限定され、コンテナイメージ、使用中の AMI、ハイブリッドノード、サーバーレスランタイムを無視している、あるいはゼロデイ向けの緊急経路がないため、重大な脆弱性が次の定期メンテナンスウィンドウまで未対応のまま残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サービスクォータをアカウントごとの関心事として扱いインシデント時にしか表面化せず、災害対策リージョンを平常時の負荷で見積もっているため、必要なときにスケールできず、移行先リージョンが本番トラフィックを吸収できずにフェイルオーバーが失敗する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>バックアップをワークロードごとに設定し、保護対象のデータと同じアカウントやリージョンに保存し、ボールトロックも復元演習もないため、アカウントレベルの不正アクセスやランサムウェアで回復経路ごと失われ、最初の本番復元がぶっつけ本番になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>クロスリージョンやレジリエンスの設計が書類上だけで一度も演習されず、共有サービスはプライマリリージョンにしかなく、フォールトインジェクション実験は計画されず願望のままのため、最初の本当の障害が回復経路が機能するかの最初の本当のテストになる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND04-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-tags lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP01</div><h3>標準化された帰属ポリシーを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement standardized attribution policies</p>
+                <p class="lc-desc">標準的なタグ付けと帰属の戦略は、クラウドにおけるコスト配分、ガバナンス、セキュリティ、運用上の可視性の基盤です。タグ付けスキーマを中央で定義し、アカウントとリージョン全体で一貫して適用し、可能な限り強制を自動化します。スキーマはビジネス目標、コスト追跡のニーズ、ガバナンスのルールに合わせます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-diagram-project lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP02</div><h3>クラウドインベントリと依存関係の組織ビューを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish an organization view of cloud inventory and dependencies</p>
+                <p class="lc-desc">クラウドリソースを明確に把握することは、安全でコスト効率の高いクラウド環境の運用に不可欠です。完全な運用インベントリは、インフラストラクチャ、アプリケーション、ライセンスとそれらの依存関係を含むすべてのクラウド資産を、場所・所有者・設定などの詳細とともに捕捉します。自動化されたプロセスでリソースを継続的に発見・追跡することで、インベントリの正確さが保たれます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-cubes-stacked lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP03</div><h3>共有リソースとパターンの標準リポジトリを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish standard repositories of shared resources and patterns</p>
+                <p class="lc-desc">多くのチームが協働する環境では、共有リソース・パターン・堅牢化された資産の中央リポジトリにより、中央チームとセキュリティチームが再利用可能で安全なコンポーネントを組織全体のエンジニアリングチームに提供できます。このアプローチは一貫性を高め、セキュリティを強化し、レジリエンスを築き、提供を速め、クラウド環境全体にベストプラクティスを広げます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bandage lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP04</div><h3>パッチ管理の仕組みを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement mechanisms for patch management</p>
+                <p class="lc-desc">効果的なパッチ管理は、クラウド環境全体のシステムを安全かつ良好に稼働させ続けるのに役立ちます。基盤のプラクティスとして、アカウントとハイブリッドインフラストラクチャにわたってパッチ管理を大規模に運用する仕組みが必要です。自動化によって更新が一貫してタイムリーに適用され、手作業が減ります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gauge lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP05</div><h3>サービスクォータ管理を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish service quota management</p>
+                <p class="lc-desc">サービスクォータ（旧称サービス制限）は、アカウントが各種類の AWS リソースをいくつプロビジョニングできるかを制御します。クォータを管理しないと、スケーリング、フェイルオーバー、大規模デプロイの最中にワークロードが上限に達して障害が起きます。中央のクォータ管理能力により、ワークロードチームは現在の消費量を把握し、上限に達する前に予測可能な手順で引き上げを申請できます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-box-archive lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP06</div><h3>集中バックアップの標準と仕組みを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish centralized backup standards and mechanisms</p>
+                <p class="lc-desc">バックアップはすべてのワークロードが依存する基盤の能力ですが、中央の標準がないと各チームが独自のアプローチを作ります。その結果、カバレッジが一貫せず、保持期間がまちまちで、復元手順は未テスト、ボールトは回復すべきインシデントそのものを生き延びられないかもしれません。中央のバックアップ基盤により、ワークロードチームはバックアップをゼロから設計せずに、信頼できるバックアップと復元の基本機能を利用できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-earth-americas lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP07</div><h3>クロスリージョンのレプリケーションとフェイルオーバーの能力を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish cross-Region replication and failover capabilities</p>
+                <p class="lc-desc">クロスリージョンのレプリケーションとフェイルオーバーは、高可用性や災害対策の要件を持つワークロードが依存する技術的な能力です。中央のパターンがないと、ワークロードチームは独自にレプリケーションのアプローチとフェイルオーバーの仕組みを設計し、最初の本当のイベントで、重要な要素（キー、ルート、クォータ、状態）がセカンダリリージョンに欠けていることに気付きます。レプリケーションとフェイルオーバーの中央基盤により、ワークロードチームは仕組みを作り直さずに、テスト済みの基本機能でレジリエンス要件を満たせます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND04-BP08.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bolt lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND04-BP08</div><h3>レジリエンステストのツールを確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish resilience testing tooling</p>
+                <p class="lc-desc">レジリエンステスト（フォールトインジェクション、カオスエンジニアリング、ゲームデー）は、ワークロードが想定どおりの障害に対処できることを検証します。中央のツールがないと、ワークロードチームは独自のテスト基盤を作るか、より多くの場合テスト自体を省きます。中央のレジリエンステスト基盤により、ワークロードチームはすぐ使える実験テンプレート、安全な実行環境、各実験から学ぶためのオブザーバビリティを得られます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

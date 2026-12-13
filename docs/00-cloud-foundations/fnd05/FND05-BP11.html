@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="暗号化と鍵管理は、すべてのワークロードが利用する基盤サービスです。中央の標準がないと、鍵をどこに保存するか、誰が使えるか、どうローテーションするか、アカウント間でどう共有するかを各チームが決めます。その結果、鍵の所有権が断片化し、ローテーションが一貫せず、あるアカウントが削除した鍵に別アカウントのワークロードが依存していて突然ロックアウトされるといった事態が起きます。中央の暗号化基盤により、ワークロードチームは鍵管理を自分で設計せずに信頼できる基本機能を利用できます。">
+    <title>FND05-BP11 暗号化と鍵管理の標準を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND05.html">FND05 セキュリティとコンプライアンス</a></li><li aria-current="page">FND05-BP11</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-key header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND05-BP11</span></div>
+        <h1>暗号化と鍵管理の標準を確立する</h1>
+        <p class="title-en">Establish encryption and key management standards</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 暗号化と鍵管理は、すべてのワークロードが利用する基盤サービスです。中央の標準がないと、鍵をどこに保存するか、誰が使えるか、どうローテーションするか、アカウント間でどう共有するかを各チームが決めます。その結果、鍵の所有権が断片化し、ローテーションが一貫せず、あるアカウントが削除した鍵に別アカウントのワークロードが依存していて突然ロックアウトされるといった事態が起きます。中央の暗号化基盤により、ワークロードチームは鍵管理を自分で設計せずに信頼できる基本機能を利用できます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05-bp11.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND05-BP11)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>どの鍵をカスタマーマネージドとし、どれを AWS マネージドとするか、そして各カスタマーマネージドキーの所有者は誰かについて、組織の標準がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基盤チームが、一般的なパターン（中央ロギング、共有サービス、クロスアカウントレプリケーション）向けの共有暗号化キーを、文書化されたクロスアカウントポリシーとともに AWS Key Management Service（KMS）で提供している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要なワークロードが、異なる鍵でデータをレプリケーションする運用コストなしにフェイルオーバーできるよう、必要に応じてマルチリージョンキーを使っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>鍵のローテーション、グラントのライフサイクル、クロスアカウント共有が、ワークロードチームが独自に考案するのではなく採用する文書化されたパターンに従っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>シークレットと証明書が、アカウントに散在するその場限りのキーバリューストアや自己署名証明書ではなく、中央のサービス（AWS Secrets Manager、AWS Certificate Manager、AWS Private CA）で管理されている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>各ワークロードが独自のカスタマーマネージドキーを作成し、誰が所有し何を保護しているかを中央で把握できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>誰が復号できるかを組織が統制する必要のあるデータでも、AWS マネージドキーだけに頼る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>時間とともにずれていく一度きりのスケジュールで鍵を手動ローテーションし、90日ごとにローテーションされる鍵もあれば一度もローテーションされない鍵もある状態になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リージョン間でデータをレプリケーションする必要があるワークロードにリージョンごとの別の鍵を作り、データ移動のたびにカスタムの再暗号化ワークフローを構築する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>シークレットを AWS Secrets Manager ではなく環境変数・コンテナイメージ・設定ファイルに保存し、認証情報のローテーションにアプリケーションの再デプロイが必要になる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>中央の認証局なしにワークロードチームごとに TLS 証明書を発行し、信頼チェーンが一貫せず、期限切れの証明書が気付かれないまま残る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべてのワークロードが鍵の所有権・ローテーション・アクセスについて同じ中央の標準を継承するため、組織全体で暗号化の態勢が一貫する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>一般的なパターン向けの共有キーが自作ではなく提供されるため、ワークロードチームの運用負担が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>中央の鍵インベントリで鍵をワークロード・データ分類・ローテーション状況に対応付けられるため、コンプライアンスを明確に示せる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>マルチリージョンキーがカスタムの再暗号化ワークフローに代わるため、クロスリージョンレプリケーションと災害対策時の失敗要因が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>シークレットと証明書がローテーションとアクセス統制を組み込んだサービスを経由するため、認証情報の露出リスクが下がる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>鍵の所有権モデルを確立する</li><li>共有インフラストラクチャ用の中央キーを展開する</li><li>データをレプリケーションするためにマルチリージョンキーを設定する</li><li>鍵の自動ローテーションを有効にする</li><li>クロスアカウント共有のパターンを公開する</li><li>シークレットと証明書の管理を集中化する</li><li>中央の鍵インベントリを構築する</li><li>リスクのある鍵イベントを検出しアラートする</li><li>回復テストでクロスアカウントの復号を演習する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS-managed keys</span><span class="keyword-tag">AWS Secrets Manager</span><span class="keyword-tag">AWS Certificate Manager</span><span class="keyword-tag">AWS Private CA</span><span class="keyword-tag">AWS KMS</span><span class="keyword-tag">AWS Config</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Config rules</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/overview.html" target="_blank" rel="noopener">AWS KMS Developer Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html" target="_blank" rel="noopener">Multi-Region keys in AWS KMS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html" target="_blank" rel="noopener">Key policies in AWS KMS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html" target="_blank" rel="noopener">Rotating AWS KMS keys</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html" target="_blank" rel="noopener">AWS Secrets Manager User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html" target="_blank" rel="noopener">AWS Certificate Manager User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html" target="_blank" rel="noopener">AWS Private CA User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html" target="_blank" rel="noopener">AWS Security Reference Architecture</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/encrypt-global-data-client-side-with-aws-kms-multi-region-keys/" target="_blank" rel="noopener">How to deploy an Amazon KMS multi-Region key for disaster recovery</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/how-to-access-secrets-across-aws-accounts-by-attaching-resource-based-policies/" target="_blank" rel="noopener">Share Secrets Manager secrets across AWS accounts</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND05-BP10.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND05-BP10 フォレンジック能力を準備する</span></a>
+            <a class="up" href="FND05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND05 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

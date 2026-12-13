@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="緊急レバーは、インシデント中の可用性への影響を減らすための、迅速で事前にテストされたプロセスです。コンポーネントや依存先を無効化・スロットリング・挙動変更し、重要でない障害を切り離したり想定外の需要急増を吸収したりします。レバーが有効な間も、ワークロードはビジネス上重要な機能を実行し続けます。">
+    <title>REL05-BP07 緊急レバーを実装する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL05.html">REL05 障害を緩和し耐えるために分散システムのインタラクションを設計する</a></li><li aria-current="page">REL05-BP07</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-toggle-on header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL05-BP07</span></div>
+        <h1>緊急レバーを実装する</h1>
+        <p class="title-en">Implement emergency levers</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 緊急レバーは、インシデント中の可用性への影響を減らすための、迅速で事前にテストされたプロセスです。コンポーネントや依存先を無効化・スロットリング・挙動変更し、重要でない障害を切り離したり想定外の需要急増を吸収したりします。レバーが有効な間も、ワークロードはビジネス上重要な機能を実行し続けます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL05-BP07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>重要でない依存先が故障したり需要が想定外に急増したりしても、重要なコンポーネントが利用可能なままである。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レバーが有効な間、ワークロードはグレースフルに縮退し、ビジネス上重要な機能を継続する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レバーには、有効化・無効化の明確で決定的な基準がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>対応者はプレッシャーの中で即興するのではなく、確立されテストされたプロセスを実行する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>重要でない依存先の障害で中核のワークロードが停止する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>重要でないコンポーネントの不調中に、重要なコンポーネントの挙動をテスト・検証しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>レバーを有効化・無効化するタイミングを決める明確で決定的な基準がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>レバーを設計しても一度も実行しておらず、実際のインシデントで対応者が信頼できない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>需要の急増や重要でない障害に対する準備されたプロセスがあるため、重要なコンポーネントの可用性が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>仕組みが事前に定義・テストされているため、インシデント対応がより速く予測可能になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>重要でない障害が中核のワークロードに連鎖せず封じ込められる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>コンポーネントを重要・重要でないに分類する</li><li>重要でない障害に耐えるよう重要なコンポーネントを設計する</li><li>レバー有効化中の重要な挙動をテストする</li><li>有効化のトリガーを定義・監視する</li><li>レバーの手順を定義する</li></ol>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload" target="_blank" rel="noopener">The Amazon Builders&#x27; Library: Using load shedding to avoid overload</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments" target="_blank" rel="noopener">The Amazon Builders&#x27; Library: Automating safe, hands-off deployments</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/2dvVG1dk8rSnrDHekhjk09CjXVP" target="_blank" rel="noopener">How Amazon.com search uses chaos engineering</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=TkFyZyxFRBM" target="_blank" rel="noopener">AWS re:Invent 2024 - How Netflix handles sudden load spikes in the cloud (NFX301)</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL05-BP06.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL05-BP06 可能な限りシステムをステートレスにする</span></a>
+            <a class="up" href="REL05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL05 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="コンポーネントが故障したら、自動化されたアクションで修復すべきです。サービス自身の内部メカニズムで回復する劣化もあれば、リソースの再起動・置き換え・削除が必要なものもあります。すべての層で修復を自動化し、復旧時間を短縮し手動介入を減らします。">
+    <title>REL11-BP03 すべての層で修復を自動化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL11.html">REL11 コンポーネントの障害に耐えるようにワークロードを設計する</a></li><li aria-current="page">REL11-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-wand-magic-sparkles header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL11-BP03</span></div>
+        <h1>すべての層で修復を自動化する</h1>
+        <p class="title-en">Automate healing on all layers</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> コンポーネントが故障したら、自動化されたアクションで修復すべきです。サービス自身の内部メカニズムで回復する劣化もあれば、リソースの再起動・置き換え・削除が必要なものもあります。すべての層で修復を自動化し、復旧時間を短縮し手動介入を減らします。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel11-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL11-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードの各層で、自動化されたアクションが手動介入なしに障害を修復する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ステートレスなコンポーネントは修理せず置き換えるため、再起動が安全で確実な復旧手段になる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データベースのフェイルオーバーやレプリカの昇格は、手動のランブックではなく自動化で行う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ロードバランサーの背後にないクラスターは、復旧中に少なくとも1ノードの喪失に耐えられるようサイジングされている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>イベント駆動の自動化が障害シグナルを検知し、それに応じて修復ロジックを実行する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>自動スケーリングなしでリソースをプロビジョニングする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>置き換えるためのグループなしに、個々のインスタンスやコンテナにアプリケーションをデプロイする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>複数の拠点で実行できるアプリケーションを、自動復旧なしでデプロイする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>自動スケーリングや自動復旧で対処するはずだった障害を手動で修復する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>データベースに自動フェイルオーバーがない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>障害後にトラフィックを新しいエンドポイントに届ける自動的な手段がない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>障害を検知した瞬間に修復が実行されるため、平均復旧時間が短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動化が毎回同じ手順を実行するため、復旧が一貫する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>運用者が定型的な再起動から解放され、根本原因に集中できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ステートレスで置き換え可能なコンポーネントにより、ほとんどの障害が単純なリソースの交換で済む。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>イベント駆動の修復により、自動スケーリングだけでは対処できない障害にも修復を広げられる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ステートレスな層をAuto Scalingグループで修復する</li><li>適切なロードバランサーをコンピューティングの前段に置く</li><li>データベースの修復を自動化する</li><li>単一拠点のインスタンスで自動復旧を有効にする</li><li>自己管理クラスターをノード喪失に耐えるサイズにする</li><li>イベント駆動の自動化で修復をスクリプト化する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Elastic Load Balancing</span><span class="keyword-tag">Amazon RDS automatic failover</span><span class="keyword-tag">Amazon EBS volumes</span><span class="keyword-tag">Amazon EFS</span><span class="keyword-tag">Amazon FSx</span><span class="keyword-tag">AWS Systems Manager</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">AWS Step Functions</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/autoscaling/plans/userguide/how-it-works.html" target="_blank" rel="noopener">How scaling plans work</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-recover.html" target="_blank" rel="noopener">Automatic instance recovery</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html" target="_blank" rel="noopener">What is Amazon Elastic Block Store?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/AmazonEFS.html" target="_blank" rel="noopener">Use Amazon EFS with Amazon EC2 Linux instances</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html" target="_blank" rel="noopener">What is Amazon FSx for Lustre? - FSx for Lustre</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html" target="_blank" rel="noopener">What is FSx for Windows File Server?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html" target="_blank" rel="noopener">What is Step Functions?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/welcome.html" target="_blank" rel="noopener">What is AWS Lambda?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html" target="_blank" rel="noopener">What Is Amazon EventBridge?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html" target="_blank" rel="noopener">Using Amazon CloudWatch alarms</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL11-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL11-BP02 正常なリソースにフェイルオーバーする</span></a>
+            <a class="up" href="REL11.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL11 一覧へ</span></a>
+            <a class="next" href="REL11-BP04.html"><span><small>次へ</small>REL11-BP04 復旧中はコントロールプレーンではなくデータプレーンに依存する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

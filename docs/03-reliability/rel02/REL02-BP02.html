@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="クラウド上のワークロードは、企業のデータセンターやプライベートネットワークに残るシステムに依存することがよくあります。2つの環境間の単一の接続は単一障害点であり、切断されると依存するサービス同士が通信できなくなります。2つ以上の独立した回線と経路を使い、1本の障害で環境間の接続が断たれないようにします。">
+    <title>REL02-BP02 クラウドとオンプレミス環境のプライベートネットワーク間に冗長な接続をプロビジョニングする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL02.html">REL02 ネットワークトポロジーを計画する</a></li><li aria-current="page">REL02-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-arrows-split-up-and-left header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL02-BP02</span></div>
+        <h1>クラウドとオンプレミス環境のプライベートネットワーク間に冗長な接続をプロビジョニングする</h1>
+        <p class="title-en">Provision redundant connectivity between private networks in the cloud and on-premises environments</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> クラウド上のワークロードは、企業のデータセンターやプライベートネットワークに残るシステムに依存することがよくあります。2つの環境間の単一の接続は単一障害点であり、切断されると依存するサービス同士が通信できなくなります。2つ以上の独立した回線と経路を使い、1本の障害で環境間の接続が断たれないようにします。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel02-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL02-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>単一の回線・デバイス・拠点に障害が起きても、クラウドとプライベートネットワークの接続が維持される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>物理的に異なる経路をたどる2つ以上の独立した接続がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>動的ルーティングが運用者の操作なしに自動で正常な経路へトラフィックを移す。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各経路が運べる帯域を把握し、バックアップ経路を処理すべきトラフィックに合わせてサイジングしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>単一のネットワーク接続に依存し、単一障害点を作る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>VPNトンネルが1本だけ、または複数のトンネルが同じアベイラビリティーゾーンで終端している。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>VPN接続を単一のISPに頼り、その接続が中断したときの代替経路がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>中断時にトラフィックを迂回させるBGPなどの動的ルーティングプロトコルを使わない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>VPNトンネルの帯域制限を無視し、バックアップとしての価値を過大評価する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>回線やデバイスの障害中も、両環境の依存サービスが確実に通信できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>経路の障害時に、運用者の操作なしに自動迂回でトラフィックが流れ続ける。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>物理的に異なる経路と事業者により、1つの事象ですべての接続が失われる可能性が下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>帯域を把握しバックアップ経路をサイジングすることで、残った回線にトラフィックが移ったときの輻輳を防げる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>接続のレジリエンス目標を選ぶ</li><li>冗長な専用接続をデプロイする</li><li>異なる経路でVPNバックアップを追加する</li><li>BGPによる動的ルーティングを有効にする</li><li>必要に応じてネットワークアプライアンスを評価する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Direct Connect</span><span class="keyword-tag">AWS Direct Connect Resiliency Toolkit</span><span class="keyword-tag">AWS Transit Gateway</span><span class="keyword-tag">AWS Marketplace network infrastructure appliances</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/directconnect/resiliency-recommendation/" target="_blank" rel="noopener">AWS Direct Connect resiliency recommendations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html" target="_blank" rel="noopener">Redundant AWS Site-to-Site VPN connections for failover</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/directconnect/latest/UserGuide/routing-and-bgp.html" target="_blank" rel="noopener">Direct Connect routing policies and BGP communities</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/reference-architecture-diagrams/latest/electronics-hpc/active-active-and-active-passive-configurations-in-aws-direct-connect.html" target="_blank" rel="noopener">Active/Active and Active/Passive Configurations in AWS Direct Connect</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/aws-vpc-connectivity-options/introduction.html" target="_blank" rel="noopener">Introduction</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/building-scalable-secure-multi-vpc-network-infrastructure/welcome.html" target="_blank" rel="noopener">Building a Scalable and Secure Multi-VPC AWS Network Infrastructure</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpc/latest/userguide/endpoint-services-overview.html" target="_blank" rel="noopener">Connect your VPC to services using AWS PrivateLink</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html" target="_blank" rel="noopener">What is Amazon VPC?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html" target="_blank" rel="noopener">What is AWS Transit Gateway for Amazon VPC?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html" target="_blank" rel="noopener">What is AWS Site-to-Site VPN?</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL02-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL02-BP01 ワークロードのパブリックエンドポイントに高可用なネットワーク接続を使用する</span></a>
+            <a class="up" href="REL02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL02 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

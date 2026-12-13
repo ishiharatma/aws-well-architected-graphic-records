@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="プリンシパルには、定義された条件のもとで特定のリソースに対して特定の操作を行うのに必要なアクセスだけを付与します。個々のユーザーの権限を管理するのではなく、グループや属性のメンバーシップを使って大規模に権限を設定します。たとえば、開発者のグループに自分のプロジェクトのリソースへのアクセスだけを与えれば、開発者がプロジェクトを離れたとき、基盤となるポリシーを変えずにアクセスが自動で削除されます。">
+    <title>FND02-BP05 最小権限のアクセスを付与する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND02.html">FND02 アイデンティティとアクセス管理</a></li><li aria-current="page">FND02-BP05</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-lock header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND02-BP05</span></div>
+        <h1>最小権限のアクセスを付与する</h1>
+        <p class="title-en">Grant least privilege access</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> プリンシパルには、定義された条件のもとで特定のリソースに対して特定の操作を行うのに必要なアクセスだけを付与します。個々のユーザーの権限を管理するのではなく、グループや属性のメンバーシップを使って大規模に権限を設定します。たとえば、開発者のグループに自分のプロジェクトのリソースへのアクセスだけを与えれば、開発者がプロジェクトを離れたとき、基盤となるポリシーを変えずにアクセスが自動で削除されます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd02-bp05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND02-BP05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プリンシパルが特定の職務に必要な最小限の権限だけを持ち、最小権限の原則に従っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>別々の AWS アカウントで環境を分離し、開発・テスト・本番ワークロードの間に強力なセキュリティ境界を設けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>特定のタスクのために環境へのアクセスが必要な場合は、そのタスクの期間だけ限定的で統制されたアクセスを付与し、完了後ただちに取り消している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>中央の ID プロバイダーのグループメンバーシップと属性がユーザー権限を決定し、AWS 環境に自動で反映され、個別ユーザーの管理が減っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>管理者権限は少数の信頼できるグループに限られ、マシンやシステムのアカウントは意図したタスクに必要な最小限の権限だけを持っている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ユーザーに管理者権限を付与したり、日常の作業に不必要にルートユーザーアカウントを使ったりする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>グループや属性を使わず、個々のユーザーの権限を管理して多数のユーザーに複製する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>適切な範囲指定なしに過度に緩いポリシーを作る、またはグループを粒度の粗いレベルで定義する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>グループ・属性・メンバーシップを、AWS 環境と統合された標準化された ID プロバイダーで管理しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>権限を絞り込むプロセスを確立しないまま過度に制限的なアクセスポリシーを作り、ユーザーにセキュリティ統制の回避を強いたり業務を遅らせたりする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>環境の分離をアカウント境界ではなく属性ベースのアクセス制御だけに頼る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>露出した認証情報で利用できるアクセスが限定され、セキュリティインシデントの影響範囲が小さくなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>中央の ID プロバイダーのグループと属性を使うことで、大規模な権限管理が簡単になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>明確に定義・範囲指定された権限により監査性とコンプライアンス態勢が向上し、規制順守の証拠が明確になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>プリンシパルが自分の職務とプロジェクトに関係する操作しかできないため、リソースの偶発的・意図的な不正使用のリスクが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>役割やプロジェクトの割り当ての変化に応じて権限を自動調整する属性ベース・グループベースのアクセス制御により、入社・退職の対応が速くなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>最小権限のポリシーを実装する</li><li>別々の AWS アカウントで環境を分離する</li><li>メンバーアカウントからルートユーザーの認証情報を削除する</li><li>アクセス活動に基づいてポリシーを生成する</li><li>未使用のアクセスを特定し是正する</li><li>一般的な職務には AWS マネージドポリシーを使う</li><li>本番環境へのアクセスを制限する</li><li>アクセス許可の境界を実装する</li><li>ABAC とリソースタグでアクセスを絞り込む</li><li>サービスコントロールポリシー（SCP）を使う</li><li>リソースコントロールポリシー（RCP）を使う</li><li>職務ロールのマトリクスを維持する</li><li>ID プロバイダーでグループと属性を定義する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">AWS CloudTrail</span><span class="keyword-tag">AWS Control Tower</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege" target="_blank" rel="noopener">Apply least-privilege permissions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html" target="_blank" rel="noopener">Permissions boundaries for IAM entities</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-findings.html" target="_blank" rel="noopener">IAM Access Analyzer findings - unused access, external access, and internal access</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/refine-unused-access-using-iam-access-analyzer-recommendations/" target="_blank" rel="noopener">Refine unused access using IAM Access Analyzer recommendations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/strategies-for-achieving-least-privilege-at-scale-part-1/" target="_blank" rel="noopener">Strategies for achieving least privilege at scale – Part 1</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/strategies-for-achieving-least-privilege-at-scale-part-2/" target="_blank" rel="noopener">Strategies for achieving least privilege at scale – Part 2</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_last-accessed.html" target="_blank" rel="noopener">Refine permissions in AWS using last accessed information</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html" target="_blank" rel="noopener">Policies and permissions in AWS Identity and Access Management</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html" target="_blank" rel="noopener">IAM policy testing with the IAM policy simulator</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/configure-abac.html" target="_blank" rel="noopener">Enable and configure attributes for access control in IAM Identity Center</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND02-BP04.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND02-BP04 ライフサイクルに基づいてアクセスを管理する統制を確立する</span></a>
+            <a class="up" href="FND02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND02 一覧へ</span></a>
+            <a class="next" href="FND02-BP06.html"><span><small>次へ</small>FND02-BP06 組織の権限ガードレールを定義する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

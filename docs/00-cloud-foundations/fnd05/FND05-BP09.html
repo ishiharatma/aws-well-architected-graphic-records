@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="マルチアカウントのクラウド環境では、セキュリティサービスの運用、アカウントの監視、セキュリティアラートと対応の自動化のために専用のアカウントを用意します。これにより、セキュリティチームは統合された可視性を持ち、組織全体で一貫してインシデントを調査できます。">
+    <title>FND05-BP09 インシデント調査のためのセキュリティツールを確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND05.html">FND05 セキュリティとコンプライアンス</a></li><li aria-current="page">FND05-BP09</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-magnifying-glass header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND05-BP09</span></div>
+        <h1>インシデント調査のためのセキュリティツールを確立する</h1>
+        <p class="title-en">Establish security tooling for investigating incidents</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> マルチアカウントのクラウド環境では、セキュリティサービスの運用、アカウントの監視、セキュリティアラートと対応の自動化のために専用のアカウントを用意します。これにより、セキュリティチームは統合された可視性を持ち、組織全体で一貫してインシデントを調査できます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd05-bp09.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND05-BP09)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織全体でセキュリティインシデントをより速く検出・調査・対応できる能力により、インシデント対応を迅速化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>中央の可視性と統制により、組織全体のリスクを評価・管理する能力が向上している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>複数のアカウントやサービスにまたがり、単一のアカウントからは見つけにくい活動を特定する能力が高まり、脅威検出が向上している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>セキュリティツールアカウントが、組織内の各アカウントのセキュリティサービスとモニタリングを管理する中央のハブになっている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>セキュリティ管理を過度に分散し、個々のチームが調整なしにセキュリティツールを独自に導入し、標準の不整合と可視性の空白を招く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アカウント境界を無視し、個々のアカウントや事業部門の自律性と固有のニーズを尊重せずに、すべてのセキュリティ面を中央のアカウントから管理しようとする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>自動化を使わず、セキュリティ運用を手作業のプロセスに大きく頼る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>インシデント対応プロセスをセキュリティチーム内に閉じ、他のチームと統合しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>データの所在要件を考慮せずにすべてのセキュリティデータを集約し、コンプライアンス規制に違反するおそれがある。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>適切な統合なしに多すぎるセキュリティツールを導入し、アラート疲れと非効率な運用を招く。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>組織内のアカウントとサービス全体の統合された可視性が、インシデントの迅速な検出と対応を支える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>相関分析により、セキュリティチームが複数のアカウントやサービスにまたがる活動を検出・調査できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>セキュリティツールの重複導入が減り、一貫したセキュリティ標準によって組織全体の運用が簡単になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動化されたセキュリティアラートと対応の能力により、手作業の負担が減り、対応時間と一貫性が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>セキュリティ態勢の中央の可視性と中央のコンプライアンス報告が、より良いリスク管理の判断を支える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>委任管理モデルにより、セキュリティチームはワークロードアカウントへの直接アクセスなしにツールを管理しインシデントを調査できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>AWS Organizations と組織構造をセットアップする</li><li>Security Tooling アカウントを作成する</li><li>監査ロギングと設定の追跡を有効にする</li><li>Amazon GuardDuty で脅威検出を有効にする</li><li>Amazon Detective でセキュリティ調査の能力を有効にする</li><li>集中化されたセキュリティ態勢管理を有効にする</li><li>Amazon Macie で機密データの検出を有効にする</li><li>AWS IAM Access Analyzer でアクセス分析を有効にする</li><li>ネットワーク保護の管理を有効にする</li><li>集中化された運用管理を設定する</li><li>AWS Security Incident Response を有効にする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">AWS Security Hub CSPM</span><span class="keyword-tag">Amazon GuardDuty</span><span class="keyword-tag">Amazon Detective</span><span class="keyword-tag">AWS Config</span><span class="keyword-tag">AWS Security Reference Architecture</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Config Aggregators</span><span class="keyword-tag">AWS Config Conformance Packs</span><span class="keyword-tag">AWS Control Tower</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/security-reference-architecture/security-tooling.html" target="_blank" rel="noopener">Security OU - Security Tooling account</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_organizations.html" target="_blank" rel="noopener">Managing GuardDuty accounts with AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/securityhub/latest/userguide/what-are-securityhub-services.html" target="_blank" rel="noopener">What are Security Hub CSPM and Security Hub CSPM?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/securityhub/latest/userguide/designate-orgs-admin-account.html" target="_blank" rel="noopener">Integrating AWS Security Hub CSPM with AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-detective.html" target="_blank" rel="noopener">Amazon Detective and AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/macie/latest/user/accounts-mgmt-ao.html" target="_blank" rel="noopener">Managing multiple Macie accounts with AWS Organizations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/security-ir/latest/userguide/what-is.html" target="_blank" rel="noopener">What is AWS Security Incident Response?</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND05-BP08.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND05-BP08 脆弱性管理とパッチ管理の統制を採用する</span></a>
+            <a class="up" href="FND05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND05 一覧へ</span></a>
+            <a class="next" href="FND05-BP10.html"><span><small>次へ</small>FND05-BP10 フォレンジック能力を準備する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

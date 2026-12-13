@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="セキュリティの基盤とは、すべてのワークロードが土台とする組織全体の判断と制御です。アカウントの構成方法、統制目標の定義と適用の方法、そして設計・構築から運用・改善までワークロードのライフサイクル全体でチームが安全に運用する方法を定めます。">
+    <title>SEC01 ワークロードを安全に運用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC01 ワークロードを安全に運用する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-shield-halved header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC01</span></div>
+        <h1>ワークロードを安全に運用する</h1>
+        <p class="title-en">Securely operate your workload</p>
+        <div class="header-description"><p>セキュリティの基盤とは、すべてのワークロードが土台とする組織全体の判断と制御です。アカウントの構成方法、統制目標の定義と適用の方法、そして設計・構築から運用・改善までワークロードのライフサイクル全体でチームが安全に運用する方法を定めます。</p><p>安全な運用は、個人の努力よりも一貫性に依存します。ガバナンスのアプローチは毎回同じ方法で判断を導き、作業者の判断だけに頼らずに統制目標を満たします。共有の機能を再利用し制御をコードとして表すことで一貫性を再現可能にし、多くのワークロードのセキュリティを一つずつではなく一度に改善できます。</p><p>この能力は、ワークロードの分離、統制目標の定義と検証、チームが管理すべきセキュリティ範囲の縮小、すべてのワークロードが継承する制御の自動化、脅威モデリング、新たな脅威と機能への追随を扱います。後続の能力が扱うアイデンティティ・ネットワーク・データ保護・検出の個別の制御は対象外です。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>環境を分離し障害や不正アクセスの影響範囲を限定する、統制されたアカウント構成のなかでワークロードが動いている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>統制目標をコンプライアンス義務と組織の脅威モデルから導き、その有効性を想定ではなく継続的に検証している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各ワークロードへの脅威を設計時に特定し、ワークロードの変化に応じて見直し、それに照らして緩和策に優先順位を付けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>標準的なセキュリティ制御を一度定義し、コードとして一貫してデプロイし、すべての新しいワークロードとアカウントが継承する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>チームはワークロード固有の部分にだけセキュリティの労力を投じ、それ以外は共有の機能とマネージドサービスを再利用している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織が新たな脅威とAWSサービスのロードマップを追跡し、関連する改善を定期的に制御に取り込んでいる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>無関係なワークロードや環境が1つのアカウントを共有し、1つの設定ミスや不正アクセスが原因となったリソースをはるかに超えて及ぶ。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>統制目標が文書としては存在しても稼働環境で検証されず、態勢が把握されているのではなく想定されている。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>標準的な制御をワークロードごとに手作業で適用し、内容がばらつき、カバレッジがアカウントを設定した人に左右される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共有の機能を使わずにワークロードごとにログ・アイデンティティ・検出を作り直し、労力と不整合の両方が増える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>脅威モデルをローンチ時に一度書いたきりで見直さず、ワークロードや現在直面する脅威を反映しなくなる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>新しいセキュリティサービスを再現可能な仕組みで評価・展開せず、個人が場当たり的に取り入れる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-building-columns lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP01</div><h3>アカウントを使用してワークロードを分離する</h3></div>
+                </div>
+                <p class="lc-en">Separate workloads using accounts</p>
+                <p class="lc-desc">アカウントは利用できる最も強力な分離境界です。無関係なワークロードを1つのアカウントにまとめると、あるワークロードでのミスや不正アクセスが他に及ぶ可能性があります。環境とビジネス上の重要度でワークロードを分離すると、その及ぶ範囲が限定され、所有権が明確になり、コストとアクセスの境界が明示されます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clipboard-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP02</div><h3>統制目標を特定し検証する</h3></div>
+                </div>
+                <p class="lc-en">Identify and validate control objectives</p>
+                <p class="lc-desc">統制目標は、コンプライアンス義務と特定したリスクを、制御が達成すべき成果に変換します。ある時点と一定期間の両方で制御を検証し、行動と報告に使える証拠を生み出します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-newspaper lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP03</div><h3>セキュリティの脅威と推奨事項を常に把握する</h3></div>
+                </div>
+                <p class="lc-en">Stay up to date with security threats and recommendations</p>
+                <p class="lc-desc">信頼できる脅威インテリジェンスを監視し、新しい脆弱性や攻撃手法に追随します。可能な場合は新しいインテリジェンスを自動で取り込むサービスを採用し、絶え間ない手作業なしに検出を改善します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC01-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-compress lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP04</div><h3>セキュリティ管理の範囲を縮小する</h3></div>
+                </div>
+                <p class="lc-en">Reduce security management scope</p>
+                <p class="lc-desc">自ら運用するすべての制御は、設定・パッチ適用・監視・証明が必要な制御です。マネージドサービスはその運用作業の一部をプロバイダーに移し、維持すべき範囲と所有するコンプライアンスの範囲を縮小します。どこで管理を委ねるかは、制御・労力・TCOの間の意図的なトレードオフです。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC01-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP05</div><h3>標準的なセキュリティ制御のデプロイを自動化する</h3></div>
+                </div>
+                <p class="lc-en">Automate deployment of standard security controls</p>
+                <p class="lc-desc">手作業で適用したセキュリティ制御はずれやすく、環境ごとに異なり、監査も困難です。制御をコードとして定義し、バージョン管理・テストを行い、パイプラインでデプロイして、一貫性・レビュー可能性・再現性を保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC01-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chess lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP06</div><h3>脅威モデルを使用して脅威を特定し緩和策に優先順位を付ける</h3></div>
+                </div>
+                <p class="lc-en">Identify threats and prioritize mitigations using a threat model</p>
+                <p class="lc-desc">脅威モデルは、権限のないユーザーより先に、システムで何がうまくいかなくなりうるかを見つけ、どう対処するかを決める構造化された方法です。複雑なシステムは問題を見えにくくし、手作業のレビューではこうした脅威を見逃すことがあります。修正が安価な設計の早い段階で脅威をモデル化します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC01-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-wand-magic-sparkles lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC01-BP07</div><h3>新しいセキュリティサービスと機能を定期的に評価し実装する</h3></div>
+                </div>
+                <p class="lc-en">Evaluate and implement new security services and features regularly</p>
+                <p class="lc-desc">クラウドプロバイダーは新しいセキュリティ機能を継続的にリリースしています。それを追跡しないと、制御が遅れていきます。新機能を知り、評価し、採用する再現可能な方法を実装し、環境と脅威の進化に合わせてセキュリティ態勢を最新に保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

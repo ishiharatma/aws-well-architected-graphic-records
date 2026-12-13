@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="定型の運用イベントを手作業で処理すると、遅く、一貫性がなく、スケールしにくくなります。よく理解されたイベントへの対応を自動化して即座に行動し、毎回同じ修復を適用し、判断が必要な問題に運用者を振り向けます。">
+    <title>OPS06-BP02 イベントへの対応を自動化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS06.html">OPS06 効果的なイベント対応を構築する</a></li><li aria-current="page">OPS06-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-robot header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS06-BP02</span></div>
+        <h1>イベントへの対応を自動化する</h1>
+        <p class="title-en">Automate responses to events</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 定型の運用イベントを手作業で処理すると、遅く、一貫性がなく、スケールしにくくなります。よく理解されたイベントへの対応を自動化して即座に行動し、毎回同じ修復を適用し、判断が必要な問題に運用者を振り向けます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops06-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS06-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが運用者を待たずに、よく理解されたイベントに自動で対応する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動対応が毎回同じ修復を適用し、運用者間のばらつきがなくなる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>運用者が反復的・機械的なタスクではなく、新しい問題に注意を向けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化がバージョン管理・テストされており、無人で実行しても信頼できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>反復的で明確に定義されたイベントを手作業で処理し、解決が遅れミスが生じる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>運用者が既知のイベントに対して週に何度も同じ手作業の修復を行う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>重要だが反復的なタスクを手作業のままにし、アラート疲れで本当の問題を見逃す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>テストやバージョン管理なしに自動化を実行し、不具合のあるスクリプトが対処しようとしたイベント以上の損害を与える。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>イベントへの対応が速くなり、ダウンタイムが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動処理が一貫して再現可能なため、運用の信頼性が保たれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>運用者が人の判断を要する作業に時間を取り戻せる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>構成のずれやコンプライアンスのギャップが、発生時に自動で解消される。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>自動化の機会を特定する</li><li>トリガーを定義する</li><li>ランブックで修復と保守を自動化する</li><li>容量とスケーリングを自動化する</li><li>提供と検証を自動化する</li><li>リスク軽減とコンプライアンスを自動化する</li><li>エージェント型AIで自動対応を強化する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon CloudWatch alarm actions</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Systems Manager Automation runbooks</span><span class="keyword-tag">AWS Systems Manager OpsCenter</span><span class="keyword-tag">AWS Auto Scaling</span><span class="keyword-tag">AWS CodePipeline</span><span class="keyword-tag">AWS Systems Manager State Manager</span><span class="keyword-tag">AWS DevOps Agent</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html" target="_blank" rel="noopener">AWS service quotas</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html" target="_blank" rel="noopener">Using Amazon CloudWatch alarms</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter-create-OpsItems-from-CloudWatch-Alarms.html" target="_blank" rel="noopener">Configure CloudWatch alarms to create OpsItems</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter-remediating.html" target="_blank" rel="noopener">Remediate OpsItem issues using Systems Manager Automation runbooks</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/devops/leverage-agentic-ai-for-autonomous-incident-response-with-aws-devops-agent/" target="_blank" rel="noopener">Leverage agentic AI for autonomous incident response with AWS DevOps Agent</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.us-east-1.prod.workshops.aws/workshops/31676d37-bbe9-4992-9cd1-ceae13c5116c/en-US" target="_blank" rel="noopener">One Observability Workshop</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/eventbridge/" target="_blank" rel="noopener">Amazon EventBridge</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/autoscaling/" target="_blank" rel="noopener">AWS Auto Scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/codepipeline/" target="_blank" rel="noopener">AWS CodePipeline</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/devops-agent/" target="_blank" rel="noopener">AWS DevOps Agent</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS06-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS06-BP01 対処可能なアラートを作成する</span></a>
+            <a class="up" href="OPS06.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS06 一覧へ</span></a>
+            <a class="next" href="OPS06-BP03.html"><span><small>次へ</small>OPS06-BP03 エスカレーション経路を定義する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

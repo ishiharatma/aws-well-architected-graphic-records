@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="リソースのプロビジョニングの最適化とは、ワークロードに必要なリソースだけを割り当て、無駄を減らし効率を高めることです。このセクションは、予測可能なワークロードへの予約容量の利用、変動するワークロードへの自動スケーリング・イベント駆動の呼び出し・サーバーレスによる弾力性の実装、非稼働時間のアイドルなリソースをなくす開発環境の動的なプロビジョニング、過剰プロビジョニングを避けるためのビジネス要件に正確に合わせたリソース割り当てを扱います。">
+    <title>SUS02 リソースのプロビジョニングを最適化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sus">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../06-sustainability.html">持続可能性の柱</a></li><li aria-current="page">SUS02 リソースのプロビジョニングを最適化する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-sliders header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SUS02</span></div>
+        <h1>リソースのプロビジョニングを最適化する</h1>
+        <p class="title-en">Optimize resource provisioning</p>
+        <div class="header-description"><p>リソースのプロビジョニングの最適化とは、ワークロードに必要なリソースだけを割り当て、無駄を減らし効率を高めることです。このセクションは、予測可能なワークロードへの予約容量の利用、変動するワークロードへの自動スケーリング・イベント駆動の呼び出し・サーバーレスによる弾力性の実装、非稼働時間のアイドルなリソースをなくす開発環境の動的なプロビジョニング、過剰プロビジョニングを避けるためのビジネス要件に正確に合わせたリソース割り当てを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sus02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SUS02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>容量が実需要に追随し、手作業なしにピーク時はスケールアウト、閑散時はスケールインして、リソースがアイドルではなくリクエストの処理に時間の大半を使う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>作業はポーリングで発見されるのではなくイベントで起動され、コンポーネントは処理対象があるときだけリソースを消費する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>非本番環境は実際に使われている間だけ存在し、自動でプロビジョニング・削除されるため、アイドルな開発容量が蓄積しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>サービスレベル目標（SLO）が想定上の最大値ではなく実際のビジネス要件を反映し、精度・適時性・処理の意図的なトレードオフで消費を減らしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予測可能な定常状態のワークロードがニーズに正確に合った容量で動き、料金のコミットメントとキャパシティ予約を独立して選んで一方が他方を強制しない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>差別化につながらない容量管理を、単一のワークロードより効率的に運用できるマネージドサービスやサーバーレスに移している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ピーク負荷向けにプロビジョニングし需要が低いときもその容量を動かし続け、めったに来ない作業のためにアイドルなリソースがエネルギーを消費する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>メモリが制約のワークロードに平均CPUを使うなど、実需要に遅れるメトリクスでスケーリングし、遅れてスケールした後に行き過ぎる、または振動してリソースを無駄にする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>作業の到着に関係なく固定スケジュールでキュー・テーブル・パートナーのエンドポイントをポーリングし、ほとんど何もしていないのに一定の速度でリソースを消費する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>同期的なリクエストの連鎖が下流の呼び出し完了までコンピューティングを保持し、プロビジョニングした容量が作業ではなく待機に使われる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>削除が誰かの記憶に依存するため非本番環境が常時稼働し、放置されたビルドエージェントやアイドルなテストスタックが残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>SLOを理論上の最大値に設定し、どのユーザーも求めていない精度・レイテンシー・可用性の目標を守るためにすべての層がプロビジョニングされる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>需要パターンやビジネス上の重要度にかかわらず、すべてのワークロードに単一のプロビジョニング戦略を適用する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コンピューティングの柔軟性があるワークロードにゾーン単位の予約を購入するなど、財務上のコミットメントとキャパシティ予約を結び付け、ワークロードが移動するとアイドルな容量が生じる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SUS02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-up-down lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS02-BP01</div><h3>変動するワークロードに弾力性を実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement elasticity for variable workloads</p>
+                <p class="lc-desc">需要が変動する、または予測できないワークロードでは、サーバーレスと自動スケーリングで弾力性を実装し、インフラが実需要に動的に合わせられるようにします。リソースは必要なときだけ消費され、低稼働時には自動で縮小されるため、アイドル容量と無駄が大きく減ります。イベント駆動アーキテクチャはさらに一歩進み、作業を検知するためにコンポーネントを常時動かすのではなく、イベントの到着が処理するリソースを起動します。これにより、まだ来ていない作業を確認するポーリングループと、同期的なリクエストの連鎖での待機という、自動スケーリングだけでは解決できない2つの無駄がなくなります。プロデューサーとコンシューマーが疎結合になるため、それぞれが自らの需要シグナルでスケールできます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-flask-vial lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS02-BP02</div><h3>開発・ビルド・テストのリソースを動的にプロビジョニングする</h3></div>
+                </div>
+                <p class="lc-en">Provision development, build, and test resources dynamically</p>
+                <p class="lc-desc">ワークロードは開発ライフサイクルのなかで、非本番リソースを断続的かつ限られた時間だけ使います。開発者のワークステーション、ビルド用のコンピューティングインスタンス、ユーザー受け入れテスト、本番前環境などです。開発・テストのリソースは常時プロビジョニングせず、実際に必要なときだけ維持します。自動化で環境をオンデマンドに作成・廃止し、Infrastructure as Code（IaC）と自動プロビジョニングの原則をテスト環境に適用して、価値を提供する間だけ存在する一時的なリソースとして扱います。リソースの自動停止は、開発者のワークスペースやノートブックサーバーなどアイドルな開発インフラの環境影響を減らし、必要なときにはより強力なリソースを用意できるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS02-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-handshake-angle lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS02-BP03</div><h3>リソースの使用をビジネスニーズに合わせる</h3></div>
+                </div>
+                <p class="lc-en">Match resource use to business need</p>
+                <p class="lc-desc">持続可能性を考慮した顧客体験の設計では、許容できるサービスレベルを保ちながらリソース消費を大きく減らす意図的なトレードオフを行います。サービスレベル目標（SLO）を実際のビジネス要件に合わせ、効率的なシステムを作ります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS02-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-layer-group lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS02-BP04</div><h3>予測可能で定常状態のワークロードのベースロードを定義する</h3></div>
+                </div>
+                <p class="lc-en">Define the baseload for predictable and steady-state workloads</p>
+                <p class="lc-desc">多くのワークロードは、常時動く定常状態のベースロードと、その上で増減する変動需要の2種類の需要を組み合わせています。変動需要は弾力性（SUS02-BP01）で扱います。過大なベースラインには毎日毎時間支払うため、同じ割合の無駄でも、短時間しか動かないコンポーネントよりベースロードの方が年間ではるかに多くのリソースになります。ベースロードを特定すると、適正サイズ化の効果が最も大きい場所と、コミットできるほど安定した需要の量が分かります。ベースラインを理解し適正サイズにしたら、ワークロードの進化を制約せずに支払う料金を下げるコミットメントでカバーします。Compute Savings Plansはインスタンスファミリー・サイズ・OS・テナンシー・リージョンに関係なく適用され、AWS FargateとAWS Lambdaにも及ぶため、後でより効率的なインスタンス世代・AWS Graviton・サーバーレスに移行できます。2つの判断は分けて考えます。コミットメントは使用料金を下げ、キャパシティ予約は特定のアベイラビリティーゾーンで容量を確保しますが、それ自体に割引はありません。多くの定常ワークロードに必要なのはコミットメントだけであり、キャパシティ予約は確実性が必要な場合にのみ作成します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../06-sustainability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>持続可能性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

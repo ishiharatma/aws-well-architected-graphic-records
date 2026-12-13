@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アイデンティティ管理は、誰が・何がワークロードに認証できるか、その認証がどのように証明され統制されるかを定めます。ワークロードは従業員・外部の顧客・パートナーのシステム・デバイス・自動化されたプロセスなど、さまざまなプリンシパルに対応します。それぞれ信頼モデル・ライフサイクル・認証の手間への許容度が異なり、認証方式を選ぶ前に識別する必要があります。">
+    <title>SEC02 アイデンティティ管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC02 アイデンティティ管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-id-card header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC02</span></div>
+        <h1>アイデンティティ管理</h1>
+        <p class="title-en">Identity management</p>
+        <div class="header-description"><p>アイデンティティ管理は、誰が・何がワークロードに認証できるか、その認証がどのように証明され統制されるかを定めます。ワークロードは従業員・外部の顧客・パートナーのシステム・デバイス・自動化されたプロセスなど、さまざまなプリンシパルに対応します。それぞれ信頼モデル・ライフサイクル・認証の手間への許容度が異なり、認証方式を選ぶ前に識別する必要があります。</p><p>アイデンティティをうまく管理するには、人と機械を同じシステムの第一級の存在として扱うことが重要です。認証の単一の信頼できる情報源により、アプリケーション間で制御を統一し、オンボーディングから無効化までのライフサイクルイベントをアプリケーションごとの作業なしに伝播できます。自動で期限切れになる認証情報を優先して露出した認証情報が使える期間を縮め、どうしても残る認証情報は安全に保存し、範囲を絞り、定期的に見直します。</p><p>AIエージェントと自律的なワークフローは、計画すべき独自のカテゴリです。エージェントは人やシステムに代わって動的に判断し、ツールを呼び出し、サービス・アカウント・セッションをまたいでアクションを連鎖させ、多くの場合、起点のプリンシパルのアイデンティティを多段のワークフローに引き継ぎます。エージェントの権限は、起点のプリンシパルに許される操作とタスクに必要な操作の積集合に絞り、委任されたすべてのセッションに時間制限を設け、エージェントのアクションと起点の人やシステムの両方を記録します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークフォースユーザー・外部の顧客・フェデレーションユーザー・サービスアカウント・デバイス・自動化されたエージェントを含め、ワークロードとやり取りするすべてのプリンシパルを棚卸しし、認証方式を選ぶ前にアイデンティティのユースケースを対応付けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>人と機械の両方が、信頼できる情報源となる中央のアイデンティティプロバイダーに対して認証し、アプリケーション間で制御が統一され、ライフサイクルイベントが自動で伝播する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アクセスは自動で期限切れになる短期の認証情報に依存し、残るわずかな長期の認証情報は範囲を絞り、監視し、定義したスケジュールでローテーションしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>残す必要のあるシークレットはマネージドサービスで暗号化して保存し、アクセスの範囲を絞り監査し、継続的なスキャンでソースコードに入らないようにしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アイデンティティ・権限・認証情報を定期的に監査し、未使用のアイデンティティとロールを削除し、多要素認証などの必須の制御を継続的に適用している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>認証の強度が各ユースケースの機密度に合い、アイデンティティの設計が再設計なしにユーザー・テナント・サービスの増加を吸収できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>人・サービスアカウント・自動化されたプロセスを1つのアイデンティティの方式で扱い、結果として制御が機密性の高いアクセスには弱すぎ、日常的なアクセスには重すぎる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>長期のアクセスキーがソースコード・設定ファイル・配布されたアプリケーションに置かれ、何年も出回り、誰かが見つけて無効化するまで使え続ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アプリケーションごとに独自のアイデンティティを管理し、ユーザーは複数のログインを使い分け、セキュリティチームは誰がアクセスできるかを一元的に把握できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>シークレットを暗号化せずに保存しローテーションもせず、1回の露出が無期限に残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>作成後に認証情報を監査せず、放置されたアカウント・古い権限・気付かぬうちに失効した必須の制御が残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アイデンティティの判断を開発の後半まで先送りし、認証・テナンシー・セッションの要件が判明したときに手戻りが生じる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC02-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-users lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC02-BP01</div><h3>プリンシパルとアイデンティティのユースケースを特定する</h3></div>
+                </div>
+                <p class="lc-en">Identify principals and identity use-cases</p>
+                <p class="lc-desc">すべてのワークロードは、リスクとアクセスのニーズが異なる人・サービス・デバイスを認証します。認証方式やプロバイダーを選ぶ前に、誰が・何がワークロードとやり取りし、それぞれのやり取りに何が必要かを特定します。この棚卸しが、ユーザーとサービスの増加に合わせてスケールするアイデンティティ設計を形作ります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC02-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-clock lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC02-BP02</div><h3>一時的な認証情報を使用する</h3></div>
+                </div>
+                <p class="lc-en">Use temporary credentials</p>
+                <p class="lc-desc">長期の認証情報は誰かが削除するまで残るため、誤って開示されると権限のない者に持続的なアクセスを与えます。一時的な認証情報は自動で期限切れになり、露出した認証情報が使える期間を縮めます。ワークロードが対応している限り人と機械の両方のアクセスに短期の認証情報を使い、長期の認証情報は避けられないわずかなケースに限定します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC02-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-key lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC02-BP03</div><h3>シークレットを安全に保存し使用する</h3></div>
+                </div>
+                <p class="lc-en">Store and use secrets securely</p>
+                <p class="lc-desc">ワークロードは、パスワード・APIキー・トークンなどのシークレットでデータベース・API・サードパーティのサービスに自らのアイデンティティを証明します。ソースコード・設定ファイル・環境変数にあるシークレットは開示されやすく、ローテーションしにくいものです。シークレット管理サービスはこれらの認証情報を暗号化し、アクセスを制御し、自動でローテーションします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC02-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sitemap lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC02-BP04</div><h3>ユーザーと機械に一元化されたアイデンティティプロバイダーを利用する</h3></div>
+                </div>
+                <p class="lc-en">Rely on a centralized identity provider for users and machines</p>
+                <p class="lc-desc">アプリケーションごとに独自のアイデンティティを管理すると、ユーザーは複数のログインを使い分け、セキュリティチームは誰がアクセスできるかの一元的な視点を失います。一元化されたアイデンティティプロバイダーにより、1つのシステムがワークロード全体の認証・認可・ライフサイクル管理の信頼できる情報源になります。これは人だけでなく機械のアイデンティティにも適用し、サービス間の呼び出しも同じ統制されたシステムで認証します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC02-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrows-rotate lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC02-BP05</div><h3>認証情報を定期的に監査しローテーションする</h3></div>
+                </div>
+                <p class="lc-en">Audit and rotate credentials periodically</p>
+                <p class="lc-desc">一時的にできない認証情報もあり、すべての長期の認証情報は常在するリスクです。長く存在するほど誤って開示される機会が増え、開示が有効な期間も長くなります。定期的な監査で適切な制御が整っていることを確認し、定期的なローテーションで個々の認証情報の有効期間に上限を設けます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

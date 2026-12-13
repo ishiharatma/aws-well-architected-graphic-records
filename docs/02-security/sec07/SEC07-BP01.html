@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="データ分類スキームは、組織の機密度レベル、それぞれの取り扱いルール、判断の所有者を定めます。適切な制御を適用するには、ワークロードが処理するデータの分類・所在・法的およびコンプライアンス上の義務を把握します。">
+    <title>SEC07-BP01 データ分類スキームを理解する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC07.html">SEC07 データ分類</a></li><li aria-current="page">SEC07-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-table-list header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC07-BP01</span></div>
+        <h1>データ分類スキームを理解する</h1>
+        <p class="title-en">Understand your data classification scheme</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> データ分類スキームは、組織の機密度レベル、それぞれの取り扱いルール、判断の所有者を定めます。適切な制御を適用するには、ワークロードが処理するデータの分類・所在・法的およびコンプライアンス上の義務を把握します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec07-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC07-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロード内のデータの種類と、それぞれの機密度レベルを文書化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>スキームが各レベルの取り扱い要件（誰がアクセスでき、どこに保存し、どう暗号化し、どれだけ保持し、どう破棄するか）を記録している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>制御が保護するデータの機密度レベルに合っており、その制御を監査できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードの所有者が、機密データの所在と適用される保護を把握している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>機密度レベルとその取り扱い要件を定義した正式なデータ分類ポリシーなしに運用する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードチームが組織の定めた分類スキームを無視し、独自のものを作る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アーキテクチャと運用のドキュメントに、ワークロードが処理するデータの機密度が記載されていない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>データの機密度に合わない制御を適用し、機密性の高いデータの保護が不足する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードチームが分類ポリシーのギャップを見つけても、ポリシーの所有者に報告しない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すべての機密度レベルに定義された保護があるため、データの取り扱いが明確になる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>法規制やセキュリティ認証への準拠を示しやすくなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ワークロードの所有者が、機密データの保存場所と保護方法について確信を持てる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>スキームが文書化されているため、新しいチームメンバーが早期に制御を学べる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>制御がデータの実際の機密度に見合ったものになり、コストが下がる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>組織の分類スキームを理解する</li><li>ワークロードが処理する機密データを特定する</li><li>分類をデータカタログに記録する</li><li>リソースに機密度レベルのタグを付ける</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Config</span><span class="keyword-tag">AWS Organizations tag policies</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/pdfs/whitepapers/latest/data-classification/data-classification.pdf" target="_blank" rel="noopener">Data classification whitepaper</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/whitepapers/latest/tagging-best-practices/tagging-best-practices.html" target="_blank" rel="noopener">Best practices for tagging AWS resources</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_example-tag-policies.html" target="_blank" rel="noopener">AWS Organizations tag policy syntax and examples</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html" target="_blank" rel="noopener">AWS Tag Editor</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="SEC07.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC07 一覧へ</span></a>
+            <a class="next" href="SEC07-BP02.html"><span><small>次へ</small>SEC07-BP02 データの機密度に基づいてデータ保護の制御を適用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

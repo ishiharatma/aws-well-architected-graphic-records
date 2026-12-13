@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="手作業の運用は、常に変化するクラウド環境に合わせてスケールしません。プロビジョニング・構成・パッチ適用・監視・片付けなどの定型作業はエンジニアの時間を消費し、コストを押し上げるミスを招きます。これらを自動化すると運用のオーバーヘッドが下がり、コスト統制が再現可能になり、より価値の高い作業にエンジニアの時間を回せます。">
+    <title>COST10 運用を自動化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST10 運用を自動化する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-robot header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST10</span></div>
+        <h1>運用を自動化する</h1>
+        <p class="title-en">Automate operations</p>
+        <div class="header-description"><p>手作業の運用は、常に変化するクラウド環境に合わせてスケールしません。プロビジョニング・構成・パッチ適用・監視・片付けなどの定型作業はエンジニアの時間を消費し、コストを押し上げるミスを招きます。これらを自動化すると運用のオーバーヘッドが下がり、コスト統制が再現可能になり、より価値の高い作業にエンジニアの時間を回せます。</p><p>自動化自体にも、構築・テスト・保守のエンジニアリング時間がかかります。自動化する価値があるのは、頻繁に繰り返す作業、時間のかかる作業、手作業で失敗すると高くつく作業です。自然言語のツールはコスト分析も短縮でき、チームは支出を照会して最適化の機会をより速く特定できます。結果として生じる判断は、実行前に人がレビューします。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST10)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">2</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロビジョニング・構成・パッチ適用・監視・リソースの片付けを含む定型の運用作業が、手作業なしに自動で実行される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化を投資として扱い、手作業のコストやエラー率が最も高い作業から先に自動化し、価値の低い作業はそのままにしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化のコードをバージョン管理・テスト・文書化し、環境が変わっても運用の信頼性を保っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>追跡とレポートがオンデマンドではなく定義したスケジュールで実行され、コストの可視性が向上している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>チームが平易な言葉で支出を照会してより速く洞察を得られるためコスト分析の手作業が減り、財務的影響のある判断は実行前に人がレビューしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>簡単だという理由で価値の低い作業から自動化し、高コストでミスの多い作業を手作業のまま残して、得られる節約をほとんど取りこぼす。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>文書・テスト・バージョン管理なしに自動化を出荷し、環境が変わると気付かれずに壊れ、レビュー・ロールバック・監査ができない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>自動化スクリプトが1人のエンジニアのマシンにあり、その人が去ると消え、自動化に見えたものが隠れた運用負債になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>自動で削除するプロセスがないため開発やサンドボックスのアカウントにアイドルなリソースが蓄積し、誰も使わない容量に支出が増え続ける。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>明確な目的や成功の指標なしにAI支援の分析ツールを導入し、ツールが説明責任なく広がり、効率化の効果を証明できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>一貫性がない、または統制されていないコストデータをAIツールに与える、または人のレビューなしに出力で判断し、正確に見えて基盤の弱い答えを生む。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST10-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gears lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST10-BP01</div><h3>運用の自動化を行う</h3></div>
+                </div>
+                <p class="lc-en">Perform automation for operations</p>
+                <p class="lc-desc">プロビジョニング・構成・パッチ適用・監視・片付けなどの反復作業はエンジニアの時間を消費し、コストを押し上げるミスを招きます。これらを自動化して運用のオーバーヘッドを下げ、コスト統制を再現可能にし、チームをより価値の高い作業に振り向けます。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST10-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-wand-magic-sparkles lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST10-BP02</div><h3>効率化のために生成AIのサービスとソリューションを活用する</h3></div>
+                </div>
+                <p class="lc-en">Use generative AI services and solutions for efficiency</p>
+                <p class="lc-desc">コスト管理は、チームが解釈し対処しなければならない大量のデータを生み出します。生成AIはその作業を短縮できます。自然言語で質問に答え、支出を要約し、アナリストが何時間もかけて見つける最適化の機会を提示します。明確な目標と人のレビューがあれば、定型的なコスト分析を速くできます。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

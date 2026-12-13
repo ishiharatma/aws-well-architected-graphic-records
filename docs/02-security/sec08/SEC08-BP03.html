@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="手作業のデータ保護の制御は、ストレージの拡大と変化に伴いコンプライアンスからずれていきます。自動化はそれらの制御を継続的に適用し、デプロイ前に設定ミスを捉え、実行時にずれを修復します。また、運用上の障害やセキュリティイベントを通じてデータを守るバックアップと検出のカバレッジも作ります。">
+    <title>SEC08-BP03 保管中のデータの保護を自動化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC08.html">SEC08 保管中のデータの保護</a></li><li aria-current="page">SEC08-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-robot header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC08-BP03</span></div>
+        <h1>保管中のデータの保護を自動化する</h1>
+        <p class="title-en">Automate data at rest protection</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 手作業のデータ保護の制御は、ストレージの拡大と変化に伴いコンプライアンスからずれていきます。自動化はそれらの制御を継続的に適用し、デプロイ前に設定ミスを捉え、実行時にずれを修復します。また、運用上の障害やセキュリティイベントを通じてデータを守るバックアップと検出のカバレッジも作ります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec08-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC08-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>データの保存場所を、設定ミスの制御・不正アクセス・想定外の使用について継続的にスキャンしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>検出した設定ミスを、人間の運用者を待たずに自動で修復している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パイプラインが、非準拠のストレージ構成を本番に届く前にブロックする。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化されたプロセスが暗号化されたバックアップを作成し、イミュータブルなコピーを元の環境の外に保存する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>デフォルト暗号化の設定が利用可能なストレージサービスでその設定を省く。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>バックアップと復旧を運用上の障害だけを想定して計画し、ランサムウェアなどのセキュリティイベントを見落とす。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ストレージリソースのパブリックアクセス設定を適用しないままにする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>制御を一度設定したきりで、ずれを監視・監査しない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動チェックが設定ミスのストレージを本番から締め出し、露出期間を短くする。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>継続的な監視が、手作業のレビューでは見逃すずれを検出し是正する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>イミュータブルで環境外のバックアップが、運用とセキュリティの両方のイベントからの復旧を支える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>一貫した適用により、運用者の労力を比例して増やさずにアカウントをまたいで保護をスケールできる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ストレージ構成をコードとして定義しパイプラインでチェックする</li><li>デプロイ済みストレージの構成のずれを監視する</li><li>データへのアクセス権限を継続的に削減する</li><li>ストレージへの異常なアクセスを検出する</li><li>想定外の場所にある機密データを見つける</li><li>暗号化された復旧可能なバックアップを自動化する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Config</span><span class="keyword-tag">Amazon GuardDuty</span><span class="keyword-tag">Amazon Macie</span><span class="keyword-tag">AWS CloudFormation</span><span class="keyword-tag">AWS CloudFormation Guard</span><span class="keyword-tag">Amazon EBS volumes</span><span class="keyword-tag">Amazon S3 buckets</span><span class="keyword-tag">Amazon RDS databases</span><span class="keyword-tag">AWS Backup</span><span class="keyword-tag">Elastic Disaster Recovery</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/automatically-encrypt-existing-and-new-amazon-ebs-volumes.html" target="_blank" rel="noopener">Automatically encrypt existing and new Amazon EBS volumes</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=d7C6XsUnmHc" target="_blank" rel="noopener">AWS re:Invent 2023 - Implement proactive data protection using Amazon EBS snapshots (STG226)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/how-to-use-aws-config-proactive-rules-and-aws-cloudformation-hooks-to-prevent-creation-of-non-complaint-cloud-resources/" target="_blank" rel="noopener">How to use AWS Config proactive rules and AWS CloudFormation Hooks to prevent creation of noncompliant cloud resources</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/storage/automate-and-centrally-manage-data-protection-for-amazon-s3-with-aws-backup/" target="_blank" rel="noopener">Automate and centrally manage data protection for Amazon S3 with AWS Backup</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/compliance/programs/" target="_blank" rel="noopener">AWS Compliance Programs</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/aws-cloudformation/aws-guard-rules-registry" target="_blank" rel="noopener">AWS CloudFormation Guard Rules Registry</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="SEC08-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>SEC08-BP02 保管中の暗号化を適用する</span></a>
+            <a class="up" href="SEC08.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC08 一覧へ</span></a>
+            <a class="next" href="SEC08-BP04.html"><span><small>次へ</small>SEC08-BP04 アクセス制御を適用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

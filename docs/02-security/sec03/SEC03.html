@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="アクセス許可（権限）は、どのアイデンティティがどのリソースにどのアクションを、どの条件で実行できるかを決めます。ワークロードを運用する人と、ワークロード自体を構成する機械のアイデンティティの両方に適用されます。適切な管理とは、機能に必要なアクセスだけを付与し、機能の変化に合わせてその付与を最新に保つことです。">
+    <title>SEC03 アクセス許可の管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li aria-current="page">SEC03 アクセス許可の管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-user-lock header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC03</span></div>
+        <h1>アクセス許可の管理</h1>
+        <p class="title-en">Permissions management</p>
+        <div class="header-description"><p>アクセス許可（権限）は、どのアイデンティティがどのリソースにどのアクションを、どの条件で実行できるかを決めます。ワークロードを運用する人と、ワークロード自体を構成する機械のアイデンティティの両方に適用されます。適切な管理とは、機能に必要なアクセスだけを付与し、機能の変化に合わせてその付与を最新に保つことです。</p><p>権限管理は労力ではなく構造でスケールします。アクセスを再利用可能なポリシー・ロール・属性として表すと、アイデンティティごとにルールを編集せずに権限を付与・調整できます。判断を行い評価する場所を一元化すると、コンポーネントの数とアクセス経路が増えても一貫性が保たれます。</p><p>この能力は、機能に合わせた権限の範囲設定、ワークロード全体での一貫した認可の管理、公開・アカウント間・サードパーティとのリソース共有の制御を扱います。アイデンティティ自体の確立はアイデンティティ管理の能力が扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>人と機械のすべてのアイデンティティの権限が機能に必要な範囲に絞られ、機能の変化に合わせて縮小されるため、不正アクセスはそのアイデンティティに付与されたアクションにしか及ばない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードの各コンポーネントが、共有の長期キーではなく一時的な認証情報を持つ独自のアイデンティティで動く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プリンシパル・アクション・リソース・条件の明示的なモデルに基づく一元化されたポリシーベースの仕組みで認可を評価し、判断が一貫し、バージョン管理・監査可能で、認証と認可が分離されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>公開アクセスとアカウント間アクセスを棚卸しし、意図的に承認し、継続的に監視して、露出を必要なリソースに限定している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>組織内やサードパーティとの共有は、信頼境界で区切られた統制され範囲を絞った仕組みで行われ、そのアクセスは定義したサイクルで監査・取り消しが可能である。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コンポーネントが単一のアイデンティティやロールを共有し、監査証跡がぼやけ、権限セットがすべての利用者のニーズの和集合まで広がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>認可ロジックがアプリケーションコードやデータベースのテーブルにあり、コンポーネント間でルールがずれ、1つの権限を変えるのにデプロイが必要になる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>機能のブロックを解除するために付与した権限が、その機能がなくなった後も残り、誰も見直さないずれとしてアクセスが蓄積する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>プロジェクトのブロックを解除するために公開やアカウント間の付与を行い見直さないため、広範なアクセスがインシデントの前ではなく最中に表面化する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>サードパーティに一時的な認証情報ではなく長期のアクセスキーを渡し、組織から見えない常在のシークレットが残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>アカウント間の信頼関係に固有の外部IDがなく、ワークロードが「混乱した代理（Confused Deputy）」問題にさらされる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SEC03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-user-lock lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC03-BP01</div><h3>ワークロードのコンポーネントに最小権限のアクセスを付与する</h3></div>
+                </div>
+                <p class="lc-en">Grant least privilege access in workload components</p>
+                <p class="lc-desc">ワークロードのすべてのコンポーネントは何らかの権限セットで動いています。その権限がコンポーネントの必要とする範囲を超えると、各コンポーネントが権限のないユーザーが移動できるより広い経路になります。各コンポーネントには機能に必要な権限だけを付与し、機能の変化に合わせてアクセスを取り除きます。これにより、不正に制御されたコンポーネントの影響を、そのコンポーネントがもともとできたことに限定できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-sitemap lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC03-BP02</div><h3>ワークロードでスケーラブルかつ一元化された権限管理を使用する</h3></div>
+                </div>
+                <p class="lc-en">Use scalable and centralized permissions management in your workload</p>
+                <p class="lc-desc">豊富な認可のニーズを持つワークロードでは、誰がリソースにアクセスし変更できるかを、しばしば変化する条件のもとで決める必要があります。そのロジックがアプリケーションコードや独自のデータベーステーブルにあると、コンポーネント間でずれ、監査や変更が難しくなります。代わりに一元化されたポリシーベースの認可サービスで権限を管理し、ワークロードが成長しても判断の一貫性とレビュー可能性を保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-magnifying-glass lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC03-BP03</div><h3>パブリックアクセスとクロスアカウントアクセスを分析する</h3></div>
+                </div>
+                <p class="lc-en">Analyze public and cross-account access</p>
+                <p class="lc-desc">共有データや共通ツールのために、自らのアカウント外から公開またはほかのアカウントによって到達できる必要があるリソースもあります。そうしたアクセスは、付与した理由がなくなった後も残りがちです。どのリソースが誰と共有されているかの棚卸しを保ち、継続的に監視し、公開とアカウント間のアクセスを必要なリソースだけに減らします。機密リソースへの内部アクセスにも同じ精査を適用し、組織内のどのプリンシパルが到達できるかを確認して、アクセスを意図した範囲に限定します。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC03-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-share-nodes lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC03-BP04</div><h3>組織内でリソースを安全に共有する</h3></div>
+                </div>
+                <p class="lc-en">Share resources securely within your organization</p>
+                <p class="lc-desc">同じリソースが複数のアカウントで必要になったり、あるアカウントが別のアカウントが所有するリソースに到達する必要があったりすることはよくあります。すべてのアカウントでリソースを作り直すのも、広く共有するのも不完全な解決策です。代わりに、信頼できるエンティティとだけ統制された仕組みでリソースを共有し、それらの共有を監視して各利用者が必要とする範囲にアクセスを限定します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SEC03-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-handshake lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SEC03-BP05</div><h3>サードパーティとリソースを安全に共有する</h3></div>
+                </div>
+                <p class="lc-en">Share resources securely with a third party</p>
+                <p class="lc-desc">ワークロードは、監視や分析のサービスなど、アカウントへのアクセスを必要とするサードパーティのツールに依存することがよくあります。一時的な認証情報でサードパーティに最小権限のアクセスを付与し、プロバイダーと協力して影響範囲を小さく保ちます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../02-security.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>セキュリティの柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

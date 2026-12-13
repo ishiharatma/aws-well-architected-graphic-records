@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ネットワークは分散ワークロードのあらゆる部分の間にあるため、ネットワークの判断がユーザーの体験するレイテンシー・スループット・信頼性を決めます。適切なネットワークソリューションは、レイテンシー・帯域幅・スループット・ジッターのうちワークロードが何に敏感かで決まります。ユーザー・データ・リソース間の物理的な距離は、どんなチューニングでも消せないレイテンシーの下限を作りますが、エッジロケーションと慎重な配置で相殺できます。">
+    <title>PERF04 ネットワークとコンテンツ配信 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li aria-current="page">PERF04 ネットワークとコンテンツ配信</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-tower-broadcast header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF04</span></div>
+        <h1>ネットワークとコンテンツ配信</h1>
+        <p class="title-en">Networking and content delivery</p>
+        <div class="header-description"><p>ネットワークは分散ワークロードのあらゆる部分の間にあるため、ネットワークの判断がユーザーの体験するレイテンシー・スループット・信頼性を決めます。適切なネットワークソリューションは、レイテンシー・帯域幅・スループット・ジッターのうちワークロードが何に敏感かで決まります。ユーザー・データ・リソース間の物理的な距離は、どんなチューニングでも消せないレイテンシーの下限を作りますが、エッジロケーションと慎重な配置で相殺できます。</p><p>クラウドのネットワークはソフトウェア定義なので、ハードウェアに触れずにトポロジー・接続・ルーティング・検査ポイントを変更できます。その柔軟性が利点になるのは、固定的なオンプレミスネットワークからの想定ではなく、測定した要件に従って設定する場合だけです。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">7</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">4</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レイテンシー・帯域幅・スループット・ジッター・プロトコル・トラフィックパターンなどのネットワーク要件がワークロードごとに文書化され、速度低下が起きてから診断するのではなく最初から設計に反映されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ネットワーク機能と接続の選択肢は測定した要件に照らして選ばれ、採用する各機能は評判ではなくテストで確認した改善によって正当化されている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>トラフィックが複数のリソースに分散され、ワークロードが需要に合わせてスケールし単一リソースの喪失に耐え、効果がある場合は暗号化の終端などの接続レベルの処理をバックエンドから移している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロトコルは、どこでも単一のプロトコルを既定とするのではなく、各通信の信頼性・レイテンシー・スループットのニーズに合っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースはそれに依存するユーザーとデータの近くに配置され、エッジでのキャッシュと高速化によりグローバルな利用者への経路が短くなっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ネットワーク設定はすべての層から収集したテレメトリに基づき、ネットワーク起因とアプリケーション起因を区別し、過剰プロビジョニングではなく実際のトラフィックに合わせて調整している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>オンプレミスの想定をそのまま持ち込み、トラフィックを中央のデータセンターに戻したり単一のファイアウォールに集約したりして、ボトルネックを再現し、クラウドから出る必要のないトラフィックにレイテンシーの代償を払う。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>測定ではなく評判で機能を有効にし、実際のボトルネックに対応しない選択肢に労力とコストをかけ、本当の制約（多くはフロー単位の帯域制限）が手つかずのまま残る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>すぐに立ち上げられるという理由でVPNを選び、実際のトラフィックが来るとスループットの変動とジッターでワークロードのニーズを満たせず、単一接続が故障したときの冗長経路も計画されていない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ロードバランシングなしでワークロードを公開する、または汎用の接続レベルのバランシングで全ノードに暗号化の終端を強い、リクエスト処理に使えたバックエンドの容量を無駄にする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>通信パターンに関係なくどこでも単一のプロトコルを使い、信頼性のオーバーヘッドでリアルタイムの経路が遅くなり、コストを測定せずにレイテンシーに敏感なトラフィックに暗号化を追加する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ユーザーではなくチームの近くにリソースを配置し、エッジキャッシュや高速化なしに1か所からグローバルな利用者に提供し、遠方のユーザーに配置で防げたはずのレイテンシーを強いる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>デプロイ先の近くからだけネットワーク性能をテストし、チームには速く見えるワークロードが利用者の半数には遅く、過剰プロビジョニングが本当のボトルネックを隠す。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="PERF04-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-network-wired lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP01</div><h3>ネットワークが性能にどう影響するかを理解する</h3></div>
+                </div>
+                <p class="lc-en">Understand how networking impacts performance</p>
+                <p class="lc-desc">ネットワークは分散ワークロードのあらゆる部分をつなぐため、ネットワークの判断がレイテンシー・スループット・ユーザー体験を左右します。クラウドのネットワークをオンプレミスのデータセンターのように扱うと、古いボトルネックが再現され容量が無駄になります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF04-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-toolbox lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP02</div><h3>利用可能なネットワーク機能を評価する</h3></div>
+                </div>
+                <p class="lc-en">Evaluate available networking features</p>
+                <p class="lc-desc">クラウドには、レイテンシーを減らし、トラフィックの移動距離を短くし、スループットを上げるネットワーク機能があります。すべての機能がすべてのワークロードに役立つわけではなく、それぞれ設定やコストが加わります。測定した要件に照らして機能を評価し、テストで効果を確認すれば、見合わない複雑さを加えずに性能を向上できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF04-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-plug lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP03</div><h3>ワークロードに適した専用接続またはVPNを選択する</h3></div>
+                </div>
+                <p class="lc-en">Choose appropriate dedicated connectivity or VPN for your workload</p>
+                <p class="lc-desc">ワークロードがオンプレミスとクラウドのリソースにまたがる場合、その間の接続が性能の境界になります。容量不足や不適切なハイブリッド接続は、そこを通るすべてのものにレイテンシーを加え、スループットに上限を設けます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF04-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-scale-balanced lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP04</div><h3>ロードバランシングを使用してトラフィックを複数のリソースに分散する</h3></div>
+                </div>
+                <p class="lc-en">Use load balancing to distribute traffic across multiple resources</p>
+                <p class="lc-desc">トラフィックを複数のリソースに分散すると、ワークロードは需要に合わせてスケールし、単一リソースの故障時も利用可能なままでいられます。ロードバランサーは暗号化の終端などの処理もオフロードし、バックエンドのリソースをリクエスト処理に充てられるようにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF04-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-right-left lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP05</div><h3>性能を向上させるネットワークプロトコルを選択する</h3></div>
+                </div>
+                <p class="lc-en">Choose network protocols to improve performance</p>
+                <p class="lc-desc">コンポーネント間でデータを移動するためにワークロードが使うプロトコルが、レイテンシー・スループット・信頼性を左右します。各通信要件にプロトコルを合わせることで、性能とユーザー体験が向上します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF04-BP06.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-location-dot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP06</div><h3>ネットワーク要件に基づいてワークロードの場所を選択する</h3></div>
+                </div>
+                <p class="lc-en">Choose your workload&#x27;s location based on network requirements</p>
+                <p class="lc-desc">大陸をまたぐトラフィックは、近くで提供されるトラフィックより遅くなります。リソースをユーザーの近くに配置し、コンテンツをエッジでキャッシュすることで、遠方のユーザーのページ読み込みとデータ転送の時間を短縮します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="PERF04-BP07.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-line lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">PERF04-BP07</div><h3>メトリクスに基づいてネットワーク設定を最適化する</h3></div>
+                </div>
+                <p class="lc-en">Optimize network configuration based on metrics</p>
+                <p class="lc-desc">ネットワーク設定は測定した挙動に基づいて決めます。ネットワークのテレメトリを収集・分析すれば、実際のトラフィックに合わせて設定を調整し、各変更が性能を向上させることを確認できます。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../04-performance-efficiency.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>パフォーマンス効率の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

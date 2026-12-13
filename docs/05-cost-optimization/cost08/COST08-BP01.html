@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードのリソースニーズは使用量とともに増減します。プロビジョニングする容量をその需要に合わせ、性能目標を満たしつつコストを管理します。需要の変動が最も大きく、コストが最も高いワークロードに分析を集中します。">
+    <title>COST08-BP01 ワークロードの需要を分析する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST08.html">COST08 需要と供給のリソースを管理する</a></li><li aria-current="page">COST08-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-chart-column header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST08-BP01</span></div>
+        <h1>ワークロードの需要を分析する</h1>
+        <p class="title-en">Perform an analysis on the workload demand</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ワークロードのリソースニーズは使用量とともに増減します。プロビジョニングする容量をその需要に合わせ、性能目標を満たしつつコストを管理します。需要の変動が最も大きく、コストが最も高いワークロードに分析を集中します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost08-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST08-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ビジネスサイクル全体を通じて、ワークロードの需要の予測可能性・変化の速さ・変化の大きさを理解している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>分析が季節変動をカバーし、月末処理や休暇期間のトラフィックなど周期的なピークをプロビジョニングの判断に反映している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>分析の労力がワークロードの価値に比例し、需要の振れ幅が最も大きい高価値のワークロードに集中している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースのプロビジョニングが測定済みの需要と整合し、恒常的な過剰プロビジョニングなしに性能要件を満たしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ビジネス・業界・技術の将来の変化を無視し、過去データだけで需要を予測する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>影響が小さく安定したワークロードを深く分析し、最適化の余地が大きい高価値で動的なワークロードをおろそかにする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>季節的なピークを捉えるには短すぎる期間で需要をサンプリングし、予測可能な急増を見逃す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードが実際に必要とする応答時間を知らずにピーク需要向けにプロビジョニングする。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リソース配分が実際の需要に合い、アイドル容量による無駄が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>プロビジョニングがピーク向けの容量を既定にしなくなるため、コストが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>プロビジョニングの判断が測定済みの需要から始まるため、性能要件を一貫して満たせる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>需要パターンからデータに基づく予測ができるため、計画と予算策定が改善する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>スケーリング戦略が既知のパターンに基づくため、需要の変化に合わせてリソースが適応する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>既存のワークロードデータを分析する</li><li>外部要因を予測する</li><li>応答時間の要件に照らして需要を検証する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS Trusted Advisor</span><span class="keyword-tag">AWS Compute Optimizer</span><span class="keyword-tag">AWS Cost Explorer</span><span class="keyword-tag">AWS Quick</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-getting-started.html" target="_blank" rel="noopener">Getting started with Amazon SQS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/instance-scheduler-on-aws/" target="_blank" rel="noopener">AWS Instance Scheduler</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/" target="_blank" rel="noopener">Monitor, track, and analyze for cost optimization</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/cloudwatch/" target="_blank" rel="noopener">Amazon CloudWatch</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/premiumsupport/technology/trusted-advisor/" target="_blank" rel="noopener">AWS Trusted Advisor</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/compute-optimizer/" target="_blank" rel="noopener">AWS Compute Optimizer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/cloudwatch/features/application-observability-apm/" target="_blank" rel="noopener">Application Observability (APM)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/autoscaling/" target="_blank" rel="noopener">AWS Auto Scaling</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/" target="_blank" rel="noopener">AWS Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/quick/" target="_blank" rel="noopener">AWS Quick</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="COST08.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST08 一覧へ</span></a>
+            <a class="next" href="COST08-BP02.html"><span><small>次へ</small>COST08-BP02 バッファまたはスロットルを実装して需要を管理する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

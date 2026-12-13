@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードの需要が一定であることはまれです。トラフィックは数か月かけて増え、セールイベントで急増し、夜間に減り、その途中でコンポーネントが劣化することもあります。最大ピークを想定した固定容量は、閑散期にはコストの無駄になり、ピークが想定を超えれば不足します。伸縮自在なワークロードはリソースを自動で増減して容量を需要に追従させますが、それが機能するのはスケーリングが自動化され、シグナルが実際の負荷を反映し、上限がテストで実証されている場合だけです。">
+    <title>REL07 需要の変化に適応するようにワークロードを設計する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li aria-current="page">REL07 需要の変化に適応するようにワークロードを設計する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-up-right-and-down-left-from-center header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL07</span></div>
+        <h1>需要の変化に適応するようにワークロードを設計する</h1>
+        <p class="title-en">Design your workload to adapt to changes in demand</p>
+        <div class="header-description"><p>ワークロードの需要が一定であることはまれです。トラフィックは数か月かけて増え、セールイベントで急増し、夜間に減り、その途中でコンポーネントが劣化することもあります。最大ピークを想定した固定容量は、閑散期にはコストの無駄になり、ピークが想定を超えれば不足します。伸縮自在なワークロードはリソースを自動で増減して容量を需要に追従させますが、それが機能するのはスケーリングが自動化され、シグナルが実際の負荷を反映し、上限がテストで実証されている場合だけです。</p><p>この能力は、手動ではなく自動化によるプロビジョニングとスケーリング、コンポーネントが不調になったときの容量回復、正常な需要増加に応じたリソース追加、そして顧客より先に限界点を見つける負荷テストによる検証を扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel07.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL07)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">3</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インフラストラクチャはコードとして定義され自動パイプラインでプロビジョニングされるため、すべての環境が同じ方法で構築され、すべての変更をレビューできる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースは定義した範囲内で自動的にスケールアウト・スケールインし、容量が静的な見積もりではなく需要に追従する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>不調はヘルスシグナルから検知され、顧客の報告を待たずに容量を回復する定義済みの対応が取られる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>需要に基づくスケーリングは、両方向の負荷を追跡するメトリクスを使い、代替リソースが立ち上がる間もバーストに対応できる余裕を持つ。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>スケーリングポリシーとキャパシティ計画は本番規模の環境に対する負荷テストで実証され、需要の増加に応じて再テストされる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>コンソールから手動でリソースをプロビジョニングし、環境が乖離して、再構築すると微妙に異なるシステムができて本番で失敗する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>メモリ使用率など両方向の需要を追跡しないスケーリングメトリクスを選び、負荷でスケールアウトしたままスケールインしない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>スケーリングの目標値を使用率の上限近くに設定し、遅れて起動する代替リソースが完全に稼働する前に既存容量を使い果たす。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ヘルスチェックがプロセスの待ち受けだけを確認し、リクエストを処理できるかは確認しないため、不調なコンポーネントが正常と報告される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>本番と一致しない環境や想定負荷をわずかに超える程度で負荷テストを終え、本当の限界点が見つからない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>負荷テストをリリース時に一度だけ行い、需要の増加とともにかつてはトラフィックより上にあった上限が気付かぬうちに射程に入る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="REL07-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-gears lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL07-BP01</div><h3>リソースの取得やスケーリングに自動化を使用する</h3></div>
+                </div>
+                <p class="lc-en">Use automation when obtaining or scaling resources</p>
+                <p class="lc-desc">手動のプロビジョニングは環境を乖離させ、再現できない形で失敗させます。リソースをコードとして定義し、プロビジョニングとスケーリングを自動化すれば、すべての環境が同じ方法で構築され、すべての変更をレビューできます。これにより容量がアーキテクチャの特性になります。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL07-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-heart-pulse lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL07-BP02</div><h3>ワークロードの不調を検知したときにリソースを取得する</h3></div>
+                </div>
+                <p class="lc-en">Obtain resources upon detection of impairment to a workload</p>
+                <p class="lc-desc">不健全なリソースを自動で追加・置き換えれば、顧客が影響を感じる前にサービスを回復できます。そのためには迅速な検知と定義された対応が必要です。この事後的なスケーリングは復旧の仕組みであり、需要の増加を見越したスケーリングとは別物です。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL07-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrow-trend-up lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL07-BP03</div><h3>ワークロードにより多くのリソースが必要と検知したときにリソースを取得する</h3></div>
+                </div>
+                <p class="lc-en">Obtain resources upon detection that more resources are needed for a workload</p>
+                <p class="lc-desc">ピーク需要をカバーする容量を事前にプロビジョニングすると、閑散期にはコストが無駄になり、ピークが想定を超えれば不足するリスクも残ります。需要が現れたときに容量を確保すれば両方の問題が解消しますが、それはワークロードが十分速くリソースを追加でき、スケーリングのシグナルが実際の需要を反映している場合に限ります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="REL07-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-weight-hanging lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">REL07-BP04</div><h3>ワークロードの負荷テストを実施する</h3></div>
+                </div>
+                <p class="lc-en">Load test your workload</p>
+                <p class="lc-desc">負荷テストは、何かが壊れるまで代表的なトラフィックをワークロードに流し、どこで容量が尽き、どのメトリクスが最初に警告するかを明らかにします。この証拠がなければ、実際のピークで限界を知ることになります。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../03-reliability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>信頼性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

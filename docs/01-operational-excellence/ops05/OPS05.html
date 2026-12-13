@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロード・プロセス・手順・人員の運用準備状況を評価し、ワークロードに関わる運用上のリスクを理解します。環境への変更の流れを管理します。">
+    <title>OPS05 本番に向けたワークロードのサポート体制を確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li aria-current="page">OPS05 本番に向けたワークロードのサポート体制を確立する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-life-ring header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS05</span></div>
+        <h1>本番に向けたワークロードのサポート体制を確立する</h1>
+        <p class="title-en">Establish workload supportability for production</p>
+        <div class="header-description"><p>ワークロード・プロセス・手順・人員の運用準備状況を評価し、ワークロードに関わる運用上のリスクを理解します。環境への変更の流れを管理します。</p><p>ワークロードや変更を本番投入できる状態かを判断するために、一貫したプロセス（手作業または自動のチェックリストを含む）を使います。これは対処計画が必要な領域の発見にも役立ちます。定型作業を文書化したランブックと、問題解決のプロセスを導くプレイブックを作成します。ビジネス価値の提供を支え、変更に伴うリスクの軽減に役立つ変更管理の仕組みを使います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops05.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS05)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">4</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>定型作業と重大な手順を、望む成果・必要なツールと権限・エラー処理・エスカレーション経路を明記したバージョン管理されたランブックとして記録している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>調査を、症状からありそうな原因へ導き、解決するランブックにリンクするテスト済みのプレイブックで進めている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのソフトウェアとサービスの依存先に、ワークロードのサービスレベルが求める応答時間に合ったサポートプランがある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ベストプラクティスと過去のインシデントから作ったチェックリストで、ローンチ前とライフサイクル中に定期的に運用準備状況を評価している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>発見を受け入れた緩和策かバックログ項目に振り分け、インシデントの教訓を準備状況のチェックリストにフィードバックしている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>手順が個人の記憶の中にしかなく、サポートの質がたまたまオンコールにいる人に左右される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ランブックとプレイブックを一度書いたきりでテストせず、実際のインシデントで失敗したり誤った方向に導いたりする。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>依存先のサポートプランがワークロードの約束する応答時間に合わず、依存先の障害時にチームが待たされる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>準備状況のレビューなしにワークロードを本番投入し、既知のギャップが本番で見つかる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>準備状況のチェックリストが固定的で、教訓がフィードバックされないため同じ種類のインシデントが再発する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="OPS05-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS05-BP01</div><h3>手順を実行するランブックを作成しテストする</h3></div>
+                </div>
+                <p class="lc-en">Develop and test runbooks to perform procedures</p>
+                <p class="lc-desc">ランブックとは、誰が実行しても毎回同じ成果を生む文書化された手順です。チームは、エンジニアのオンボーディングからリリースのデプロイ、インシデントからの復旧まで、定型作業と重大な作業にランブックを使います。ランブックがないと運用は記憶と習慣に依存し、結果が一貫せずミスも増えます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS05-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book-open lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS05-BP02</div><h3>インシデントに対応するプレイブックを作成しテストする</h3></div>
+                </div>
+                <p class="lc-en">Develop and test playbooks to respond to incidents</p>
+                <p class="lc-desc">プレイブックとは、インシデントを症状から根本原因まで調査するための段階的なガイドです。デプロイの失敗でもサービスの劣化でも、プレイブックを使えば影響範囲の特定と問題の診断を一貫して行えます。プレイブックがないと、調査は個人の記憶と試行錯誤に依存し、対応が遅れ結果にばらつきが出ます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS05-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-headset lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS05-BP03</div><h3>本番ワークロードのサポートプランを作成する</h3></div>
+                </div>
+                <p class="lc-en">Create support plans for production workloads</p>
+                <p class="lc-desc">本番ワークロードは、チームが運用していないソフトウェアやサービスに依存しています。それらの依存先が障害を起こしたとき、対応能力は事前に取り決めたサポート契約に左右されます。サポートプランは、期待できる対応、ベンダーへの連絡方法、インシデント中のエスカレーション方法を定義します。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS05-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-list-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS05-BP04</div><h3>運用準備状況を評価する</h3></div>
+                </div>
+                <p class="lc-en">Assess operational readiness</p>
+                <p class="lc-desc">運用準備状況レビュー（ORR）は、チームがワークロードを本番投入前と進化の過程で安全に運用できるかを確認する構造化されたチェックです。ベストプラクティスと過去のインシデントから作ったチェックリストを使い、修正コストが安いうちにギャップを明らかにします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../01-operational-excellence.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>運用上の優秀性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

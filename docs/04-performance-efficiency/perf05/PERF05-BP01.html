@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードのコンポーネントが顧客体験・ユーザーが感じるレイテンシー・運用コストに与える影響は均等ではありません。ワークロードを計装してそうした圧力点を明らかにし、そこに最適化を集中させます。">
+    <title>PERF05-BP01 監視ソリューションを使用して性能が最も重要な領域を把握する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-perf">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../04-performance-efficiency.html">パフォーマンス効率の柱</a></li><li><a href="PERF05.html">PERF05 ワークロードの性能を監視・テスト・改善する</a></li><li aria-current="page">PERF05-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-crosshairs header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">PERF05-BP01</span></div>
+        <h1>監視ソリューションを使用して性能が最も重要な領域を把握する</h1>
+        <p class="title-en">Use monitoring solutions to understand the areas where performance is most critical</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ワークロードのコンポーネントが顧客体験・ユーザーが感じるレイテンシー・運用コストに与える影響は均等ではありません。ワークロードを計装してそうした圧力点を明らかにし、そこに最適化を集中させます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/perf05-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (PERF05-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クライアントのセッションからアプリケーションコード、データストアまで、ワークロードの性能に関わる経路全体に計装がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>メトリクス・トレース・ログが相関しており、1つの遅いリクエストをコンポーネントの境界をまたいで追跡できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>顧客向けのレイテンシーとコストのクリティカルパスにあるコンポーネントを把握している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ダッシュボードが生のリソースカウンターだけでなく、ビジネスKPIに対する性能を示している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>インシデントのときだけでなく、チームが継続的に性能データを確認している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>監視ツールが出力するデフォルトのメトリクスだけに頼り、ワークロード固有の計装を追加しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>何かが壊れたときだけメトリクスを確認し、比較するベースラインがない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ワークロードの評価に使われるKPIを参照せずにコードを計装する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>メトリクスを収集してもビジネス成果と関連付けるダッシュボードを作らない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>運用コストが高く保守しにくい監視ツールを選ぶ。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>各コンポーネントを個別に扱い、システム全体の速度低下を説明するために層をまたいでシグナルを相関させない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>AIが生成した調査仮説を、テレメトリやその後のテストで検証せずに根本原因と確定して扱う。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>すでに十分速いコンポーネントではなく、顧客体験を変えるところに最適化の労力を使える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ユーザーが劣化を報告する前に、トラフィック増加中のボトルネックを検知できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>異なる層のシグナルが揃うため、速度低下の根本原因をより速く説明できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ビジネスKPIにひも付くデータで性能改善の作業を正当化できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>意図的に計装することで、監視コストを提供価値に見合ったものに保てる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>性能上重要な経路を洗い出す</li><li>ワークロードの性能に関わる各層を計装する</li><li>トラフィックを発生させてボトルネックを明らかにする</li><li>シグナルを相関・可視化して調査する</li><li>改善に優先順位を付けて効果を測定する</li><li>予測可能性が重要な操作ではテールレイテンシーと最悪ケースのレイテンシーを対象にする</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon CloudWatch RUM</span><span class="keyword-tag">Amazon CloudWatch Application Signals</span><span class="keyword-tag">AWS Distro for OpenTelemetry</span><span class="keyword-tag">AWS X-Ray</span><span class="keyword-tag">Amazon CloudWatch Database Insights</span><span class="keyword-tag">Amazon CloudWatch generative AI observability</span><span class="keyword-tag">AWS DevOps Agent</span><span class="keyword-tag">Amazon Managed Service for Prometheus</span><span class="keyword-tag">Amazon Managed Grafana</span><span class="keyword-tag">Amazon CloudWatch Omni</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://builder.aws.com/content/3EuxPBdIiiUhB5IK47p3O3fxhy7/instrumenting-distributed-systems-for-operational-visibility" target="_blank" rel="noopener">Instrumenting distributed systems for operational visibility</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/strategic-instrumentation.html" target="_blank" rel="noopener">Strategic instrumentation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Intro.html" target="_blank" rel="noopener">Application performance monitoring (APM)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Database-Insights.html" target="_blank" rel="noopener">CloudWatch Database Insights</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html" target="_blank" rel="noopener">Migrating from X-Ray instrumentation to OpenTelemetry instrumentation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GenAI-observability.html" target="_blank" rel="noopener">Generative AI observability</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/monitoring-runtime-otps.html" target="_blank" rel="noopener">Diagnose InvocationLatency increases using output tokens per second (OTPS)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html" target="_blank" rel="noopener">CloudWatch investigations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/" target="_blank" rel="noopener">What is AWS DevOps Agent</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=2O08fPo3uYY" target="_blank" rel="noopener">AWS re:Invent 2025 - Troubleshooting database performance issues at scale</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="PERF05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>PERF05 一覧へ</span></a>
+            <a class="next" href="PERF05-BP02.html"><span><small>次へ</small>PERF05-BP02 ワークロードの性能を評価する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

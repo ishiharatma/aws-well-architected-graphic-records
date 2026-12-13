@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="プロビジョニング・構成・パッチ適用・監視・片付けなどの反復作業はエンジニアの時間を消費し、コストを押し上げるミスを招きます。これらを自動化して運用のオーバーヘッドを下げ、コスト統制を再現可能にし、チームをより価値の高い作業に振り向けます。">
+    <title>COST10-BP01 運用の自動化を行う - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST10.html">COST10 運用を自動化する</a></li><li aria-current="page">COST10-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-gears header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST10-BP01</span></div>
+        <h1>運用の自動化を行う</h1>
+        <p class="title-en">Perform automation for operations</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> プロビジョニング・構成・パッチ適用・監視・片付けなどの反復作業はエンジニアの時間を消費し、コストを押し上げるミスを招きます。これらを自動化して運用のオーバーヘッドを下げ、コスト統制を再現可能にし、チームをより価値の高い作業に振り向けます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost10-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST10-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-low">
+                        <div class="risk-label"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> 低</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">低 (Low)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>プロビジョニング・構成・パッチ適用・監視・リソースの片付けを含む定型の運用作業が手作業なしに自動で実行される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化のコードがバージョン管理・テスト・文書化されており、環境が変わっても運用の信頼性が保たれる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>自動化された追跡とレポートが定義したスケジュールで実行され、コストの可視性が向上している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>価値とリスクで自動化に優先順位を付け、手作業のコストやエラー率が最も高い作業を先に自動化している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>定型の運用を手作業の手順や個人のマシンにある使い捨てのスクリプトで行う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>文書・テスト・バージョン管理なしに自動化を出荷し、壊れやすく保守しにくくなる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>簡単だという理由で価値の低い作業から自動化し、高コストでミスの多い作業を手作業のまま残す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>自動で削除するプロセスがないため、開発やサンドボックスのアカウントに未使用のリソースが蓄積する。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>手作業が減り、エンジニアが反復的な運用ではなく価値の高い作業に時間を使える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>スケジュールされた自動の追跡とレポートで、コストの可視性が向上する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>自動のスケーリングと片付けが過剰やアイドルな容量を取り除き、リソースの使用が改善する。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>運用がより一貫し再現可能になり、高くつく人的ミスのリスクが下がる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>現在の運用コストを測定する</li><li>Infrastructure as Codeで一度作って何度もデプロイする</li><li>継続的なコンプライアンスを自動化する</li><li>監視を自動化する</li><li>保守とスケーリングを自動化する</li><li>リソースのライフサイクルを自動化する</li><li>アイドルなリソースの片付けを自動化する</li><li>適する場合はマネージドやサードパーティの選択肢を使う</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS CloudFormation</span><span class="keyword-tag">AWS Systems Manager</span><span class="keyword-tag">Amazon EventBridge</span><span class="keyword-tag">AWS Lambda</span><span class="keyword-tag">AWS Config</span><span class="keyword-tag">AWS Launch Wizard</span><span class="keyword-tag">AWS Organizations</span><span class="keyword-tag">Amazon CloudWatch</span><span class="keyword-tag">AWS Auto Scaling</span><span class="keyword-tag">AWS CLI</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-operations-integration" target="_blank" rel="noopener">Modernizing operations in the AWS Cloud</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-operations-integration/aws-services-for-automation.html" target="_blank" rel="noopener">AWS services for automation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html" target="_blank" rel="noopener">AWS Systems Manager Automation</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-sap-automation/automations.html" target="_blank" rel="noopener">AWS automations for SAP administration and operations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/infrastructure-and-automation/" target="_blank" rel="noopener">AWS Infrastructure &amp; Automation blog</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/" target="_blank" rel="noopener">Delete unused Amazon EBS volumes by using AWS Config and AWS Systems Manager</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/mt/automating-cost-optimization-governance-with-aws-config/" target="_blank" rel="noopener">Automating Cost Optimization Governance with AWS Config</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/aws-cloud-financial-management/introducing-automated-amazon-ebs-volume-optimization-in-aws-compute-optimizer/" target="_blank" rel="noopener">Introducing Automated Amazon EBS Volume Optimization in AWS Compute Optimizer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/lambda/" target="_blank" rel="noopener">IT automation with AWS Lambda</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/systems-manager/" target="_blank" rel="noopener">AWS Systems Manager</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="COST10.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST10 一覧へ</span></a>
+            <a class="next" href="COST10-BP02.html"><span><small>次へ</small>COST10-BP02 効率化のために生成AIのサービスとソリューションを活用する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

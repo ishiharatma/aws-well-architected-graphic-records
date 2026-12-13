@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="本番への変更の流れを改善し、リファクタリング・品質への迅速なフィードバック・バグ修正を助けるアプローチを採用します。これらのプロセスは、有益な変更の本番投入を加速し、デプロイの問題を抑え、デプロイ作業で持ち込まれた問題の迅速な特定と修復を可能にします。">
+    <title>OPS03 品質ゲートを備えた変更フロープロセスを採用する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li aria-current="page">OPS03 品質ゲートを備えた変更フロープロセスを採用する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-code-branch header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS03</span></div>
+        <h1>品質ゲートを備えた変更フロープロセスを採用する</h1>
+        <p class="title-en">Adopt change flow processes with quality gates</p>
+        <div class="header-description"><p>本番への変更の流れを改善し、リファクタリング・品質への迅速なフィードバック・バグ修正を助けるアプローチを採用します。これらのプロセスは、有益な変更の本番投入を加速し、デプロイの問題を抑え、デプロイ作業で持ち込まれた問題の迅速な特定と修復を可能にします。</p><p>AWSでは、アプリケーション・インフラ・ポリシー・ガバナンス・運用というワークロード全体をコードとして定義し管理できます。つまり、アプリケーションコードに使うのと同じエンジニアリングの規律をスタックのすべての要素に適用できます。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">5</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべての変更が、バージョン管理・構成管理・自動化されたビルド・テスト・デプロイを組み合わせた統制されたパイプラインを通り、環境をまたいで追跡・テスト・再現が可能である。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コード・インフラ・構成・セキュリティ制御のあらゆる種類の変更を早期にテストし、失敗があれば昇格をブロックする。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>レビュー・共通の標準・自動チェックで発生源でのコード品質を高め、人は機械的なチェックではなく判断に集中する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コミットから検証済みデプロイまでの経路が完全に自動化され、環境はコードとして定義され、一貫したタグ付け戦略がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>パッチ適用は、何をいつパッチするかを決める設計されたプロセスであり、インプレースの変更よりも既知の良好なイメージからの再構築を優先する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>変更を手作業や固定のリリース枠でデプロイし、リスクを大きく頻度の低いイベントにまとめてしまい、診断も巻き戻しも難しくなる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>テストが部分的で昇格が結果でゲートされず、欠陥がブロックされずに本番へ通過する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共通の標準や機械的な問題を捉える自動チェックなしに、コード品質をレビューだけに頼る。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>インフラや構成の変更がアプリケーションコードに適用される規律を迂回し、環境が互いにずれていく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>パッチ適用が事後対応の手作業で、更新が緊急事態になるまでセキュリティ修正が遅れる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="OPS03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code-branch lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS03-BP01</div><h3>構成・ビルド・リリースのパイプラインを採用する</h3></div>
+                </div>
+                <p class="lc-en">Adopt a configuration, build, and release pipeline</p>
+                <p class="lc-desc">手作業のビルドや手で適用した構成変更は時間とともにずれ、再現できない環境を生みます。バージョン管理・構成管理・自動リリースを組み合わせたパイプラインは、すべての変更を追跡・テスト・再現可能にしてそのずれをなくします。パイプラインを中央で所有する共有インフラにすると、ワークロードチームはそれを引き継ぎ、同じツールを作り直さずに安全に変更を出荷できます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-vial-circle-check lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS03-BP02</div><h3>すべての変更をテストし検証する</h3></div>
+                </div>
+                <p class="lc-en">Test and validate any and all changes</p>
+                <p class="lc-desc">アプリケーションコード・インフラ・構成・セキュリティ制御・運用手順を含め、すべての変更を本番に届く前にテストします。各変更の直後にテストを実行すると、欠陥の修正コストが低く、開発者は迅速なフィードバックを得られます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-code lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS03-BP03</div><h3>コード品質を高めるプラクティスを実装する</h3></div>
+                </div>
+                <p class="lc-en">Implement practices to improve code quality</p>
+                <p class="lc-desc">欠陥は変更がデプロイされる前に取り除くのが最も安価です。テスト駆動開発・コードレビュー・ペアプログラミング・共通のコーディング標準などのプラクティスは発生源で品質を高め、テストや本番に届く欠陥を減らします。2人目のレビュアーは作成者に見えないエラー・セキュリティ上の欠陥・標準違反を捉え、チーム全体に知識を広げます。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS03-BP04.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-robot lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS03-BP04</div><h3>統合とデプロイを完全に自動化する</h3></div>
+                </div>
+                <p class="lc-en">Fully automate integration and deployment</p>
+                <p class="lc-desc">統合とデプロイの手作業の手順には、ミスと遅延が蓄積します。変更を昇格させるためにコンソールにログインしたり、定期のリリース枠を待ったりする開発者は、リスクとリードタイムを加えています。コードのコミットからビルド・テスト・デプロイ・検証までの経路を完全に自動化すると、こうした手順がなくなり、変更が一貫して本番に流れます。</p>
+                <div class="lc-foot"><span class="risk-badge low"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> リスク：低</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="OPS03-BP05.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-bandage lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">OPS03-BP05</div><h3>効率的なパッチ管理を設計する</h3></div>
+                </div>
+                <p class="lc-en">Design for efficient patch management</p>
+                <p class="lc-desc">パッチ適用はシステムを安全に、サポートされた状態に、機能を最新に保ちますが、手作業のパッチ適用はスケールせずミスも起きやすくなります。パッチ管理を設計されたプロセスとして扱い、何をいつパッチし、どのように環境間を移すかを決めてから、仕組みを自動化します。可能な場合は既知の良好なイメージからシステムを再構築し、できない場合は統制されたインプレースのパッチ適用を使います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../01-operational-excellence.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>運用上の優秀性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

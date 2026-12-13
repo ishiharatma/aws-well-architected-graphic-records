@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="月次の請求書を待つということは、誰かが気付く前に非効率が数週間続いているということです。プロアクティブな監視では、定期的にコストと使用量を見直し、変化が起きたときに表面化させます。支払うチームだけでなく、支出を生むチームにも支出を見えるようにすることが目的です。">
+    <title>COST02-BP03 コストをプロアクティブに監視する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li><a href="COST02.html">COST02 コストと使用状況を監視する</a></li><li aria-current="page">COST02-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-binoculars header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST02-BP03</span></div>
+        <h1>コストをプロアクティブに監視する</h1>
+        <p class="title-en">Monitor cost proactively</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 月次の請求書を待つということは、誰かが気付く前に非効率が数週間続いているということです。プロアクティブな監視では、定期的にコストと使用量を見直し、変化が起きたときに表面化させます。支払うチームだけでなく、支出を生むチームにも支出を見えるようにすることが目的です。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost02-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST02-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アラートや請求書が届いたときだけでなく、定義したサイクルでコストと使用量をレビューしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コストデータが財務だけでなく、支出を生むチームに見えている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>通常と異なる支出を発生直後に検知している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コストレビューが、明確な担当者とフォローアップのアクションを持つ定例のプラクティスになっている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>予測可能な超過は、アラートだけでなく自動化されたガードレールを起動する。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>月次明細が届いたときだけコストを見直す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>デフォルトの請求通知だけに頼って監視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コスト管理が完全に財務任せで、エンジニアリングが関与しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>定期的なコストレビュー会議がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>詳細な追跡や可視化のツールを使わず、急増が全体の合計に隠れる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>コスト最適化を継続的なプラクティスではなく一度きりのプロジェクトとして扱う。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>想定外の支出を月末ではなく数日以内に捉えられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リソースの所有者に自分のコストに対処できる可視性を与えられる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>予算超過のリスクを減らせる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>日々のエンジニアリングの判断にコスト意識を組み込める。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>定期的なコストレビューのサイクルを確立する</li><li>共有の可視性のためのダッシュボードを構築する</li><li>日次粒度の予算とアラートを作成する</li><li>異常検知を有効にする</li><li>予測可能な超過に自動ガードレールを付ける</li><li>詳細なコストを分析し発見を広める</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Budgets actions</span><span class="keyword-tag">AWS Cost Explorer</span><span class="keyword-tag">AWS Quick</span><span class="keyword-tag">AWS Budgets</span><span class="keyword-tag">AWS Cost Anomaly Detection</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html" target="_blank" rel="noopener">Analyzing your costs with AWS Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html" target="_blank" rel="noopener">Managing your costs with AWS Budgets</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html" target="_blank" rel="noopener">Detecting unusual spend with AWS Cost Anomaly Detection</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-controls.html" target="_blank" rel="noopener">Configuring AWS Budgets actions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/getting-started.html" target="_blank" rel="noopener">Cloud Intelligence Dashboards on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/resources/slack-integrations-for-aws-cost-anomaly-detection-using-aws-chatbot/" target="_blank" rel="noopener">AWS Cost Anomaly Detection alerts with Slack</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://catalog.workshops.aws/awscff/" target="_blank" rel="noopener">CFM Technical Implementation Playbooks (CFM TIPs): Foundations and Governance</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-cost-explorer/" target="_blank" rel="noopener">AWS Cost Explorer</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-budgets/" target="_blank" rel="noopener">AWS Budgets</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/" target="_blank" rel="noopener">AWS Cost Anomaly Detection</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="COST02-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>COST02-BP02 ワークロードのメトリクスとビジネス成果に基づいてコストを配分する</span></a>
+            <a class="up" href="COST02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>COST02 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

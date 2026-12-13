@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="この能力は、AWSの使用に伴う排出量を理解し監視する方法を扱います。プロビジョニングしたリソースが実際のビジネス価値を生み、十分に使われていることを確認するのに役立ちます。">
+    <title>SUS01 持続可能性を測定し監視する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sus">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../06-sustainability.html">持続可能性の柱</a></li><li aria-current="page">SUS01 持続可能性を測定し監視する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-ruler header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SUS01</span></div>
+        <h1>持続可能性を測定し監視する</h1>
+        <p class="title-en">Measure and monitor sustainability</p>
+        <div class="header-description"><p>この能力は、AWSの使用に伴う排出量を理解し監視する方法を扱います。プロビジョニングしたリソースが実際のビジネス価値を生み、十分に使われていることを確認するのに役立ちます。</p><p>重要な要素は2つあります。1つはリソース使用効率（RUE）の監視です。RUEは、分子をコアとなるリソース消費のメトリクス、分母をビジネスまたは顧客のメトリクスとする比率です（例：Amazon S3 Standardのストレージ容量GB ÷ アクティブ顧客数＝アクティブ顧客あたりのプロビジョニング済みストレージ）。もう1つは、AWS Sustainabilityコンソールでの排出量の監視です。AWSの使用による過去の排出量をGHGプロトコルのスコープ1・2・3で追跡でき、データエクスポートやAPIでダッシュボードに統合できます。</p><p>RUEと炭素排出データをあわせることで、リソース使用とその相対的な炭素影響を理解できます。ワークロードのRUEと排出量を時系列で追跡し、効率改善や需要の変化が排出量にどう影響するかを観察します。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sus01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SUS01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソース使用効率のメトリクスが、リリースや時間をまたいで比較可能な安定した定義で、ワークロードにプロビジョニングしたリソースとビジネス価値の単位を関連付けている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ベースラインと改善目標により、持続可能性の進捗を組織全体で測定・比較できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>効率と炭素排出のデータを同じビジネスメトリクスで正規化して同じビューに置き、運用上の判断が排出量にどう影響するかが見える。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ダッシュボードが一度きりのスナップショットではなく、実際の請求・使用量・炭素のデータから作られている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リージョン選択でコスト・レイテンシー・サービスの提供状況・コンプライアンスとあわせて電力網の炭素強度を比較し、炭素強度やビジネスニーズの変化に応じて配置を見直している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>効率の代わりにコストを追跡し、割引やコミットメントで請求が下がると、作業単位あたりのリソース使用が変わっていなくても進歩に見える。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>効率メトリクスの定義が報告期間ごとに変わり、過去との比較の価値が下がる。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>炭素データとリソースのメトリクスが別々のビューにあり、運用上の判断と環境上の結果の関係が見えない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ダッシュボードがベースライン・目標・ベンチマークなしにメトリクスを示し、見る人が数値の良し悪しを判断できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>リージョン選択で電力網の炭素強度を無視する、または配置を一度きりの判断とみなし、電源構成やビジネスニーズの変化とずれていく。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="SUS01-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-percent lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS01-BP01</div><h3>リソース使用効率を理解する</h3></div>
+                </div>
+                <p class="lc-en">Understand your resource usage efficiency</p>
+                <p class="lc-desc">リソース使用効率（RUE）は、ワークロードの効率メトリクスの算出を通じて、ワークロードのリソース強度（スコープ1・2・3の排出量に関係）を理解するための重要なベースラインです。RUEは、コアとなるプロビジョニング済みリソースのメトリクス（ストレージ容量や正規化インスタンス時間など）を、完了した作業量（ビジネスメトリクスや顧客成果で測定）で割って算出します。RUEを時系列で追跡し、明確なベースラインの確立、改善目標の設定、持続可能性の取り組みと最適化の効果の検証に使います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS01-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-chart-pie lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS01-BP02</div><h3>リソース使用効率と環境影響のデータを組み合わせたダッシュボードを作成する</h3></div>
+                </div>
+                <p class="lc-en">Create dashboards to combine resource usage efficiency and environmental impact data</p>
+                <p class="lc-desc">AWSの使用に伴う炭素排出量は、ワークロードを支えるためにプロビジョニングしたリソースを含むいくつかの要因に影響されます。リソースの効率的な使用はワークロードの環境影響を減らし、排出量と直接相関します。リソース使用効率（RUE）とAWS Sustainabilityサービスのデータを並べて可視化するダッシュボードを作成し、クラウドワークロードの環境影響を全体的に把握します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="SUS01-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-earth-americas lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">SUS01-BP03</div><h3>持続可能性の目標に合ったリージョンを選択する</h3></div>
+                </div>
+                <p class="lc-en">Select Regions that align to your sustainability goals</p>
+                <p class="lc-desc">リージョン選択には多くの要因が影響しますが、持続可能性を判断に組み込むことで環境目標を支えられます。まずコスト・レイテンシー・サービスの提供状況・コンプライアンスなどの必須要件を評価し、それらを満たす候補リージョンのなかから、各リージョンの電力網の炭素強度を考慮して環境に配慮した判断をします。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../06-sustainability.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>持続可能性の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

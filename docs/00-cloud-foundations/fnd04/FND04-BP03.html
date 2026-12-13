@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="多くのチームが協働する環境では、共有リソース・パターン・堅牢化された資産の中央リポジトリにより、中央チームとセキュリティチームが再利用可能で安全なコンポーネントを組織全体のエンジニアリングチームに提供できます。このアプローチは一貫性を高め、セキュリティを強化し、レジリエンスを築き、提供を速め、クラウド環境全体にベストプラクティスを広げます。">
+    <title>FND04-BP03 共有リソースとパターンの標準リポジトリを確立する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li><a href="FND04.html">FND04 リソースとインベントリ管理</a></li><li aria-current="page">FND04-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-cubes-stacked header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND04-BP03</span></div>
+        <h1>共有リソースとパターンの標準リポジトリを確立する</h1>
+        <p class="title-en">Establish standard repositories of shared resources and patterns</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 多くのチームが協働する環境では、共有リソース・パターン・堅牢化された資産の中央リポジトリにより、中央チームとセキュリティチームが再利用可能で安全なコンポーネントを組織全体のエンジニアリングチームに提供できます。このアプローチは一貫性を高め、セキュリティを強化し、レジリエンスを築き、提供を速め、クラウド環境全体にベストプラクティスを広げます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd04-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND04-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>事前に堅牢化されセキュリティ審査済みのリソースとパターンをすべてのチームが利用でき、デプロイが安全なベースラインから始まる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>エンジニアリングチームが、事前承認・テスト・最適化済みのリソースのライブラリを使って提供を速めている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>リソースのプロビジョニングと設定での手作業のミスが減り、レジリエンスが向上している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基本的なインフラストラクチャや共通のセキュリティ統制のセットアップなど、繰り返し作業に費やす時間が減っている。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>すべてのリソースと意思決定を統制しようとして過度に集中化し、イノベーションを遅らせるボトルネックを生む。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>硬直的すぎる、またはチームやプロジェクトごとの異なるユースケースを満たさない共有リソースを作る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>共有リソースをバージョン管理・文書化せず、不整合を招き更新やロールバックを困難にする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>利用するチームの意見を聞かずに共有リソースを開発し、実際のニーズを満たさない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>シフトレフトのコード・アーティファクトスキャンと承認を備えた標準パイプラインではなく、その場限りのプロセスで共有リソースを配布する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>共有リソースの利用状況と効果の指標を持たず、取り組みの正当化や改善点の特定が難しくなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>事前に堅牢化されセキュリティ審査済みのリソースとパターンにより、すべてのデプロイに安全なベースラインができる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>事前承認・テスト・最適化済みのリソースのライブラリにより、アイデアから本番までの時間が短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>標準のプロビジョニングと設定により、手作業のミスの可能性が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>基本インフラストラクチャや標準のセキュリティ統制など、差別化につながらないセットアップに費やす時間が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>共通のインフラストラクチャパターン、セキュリティ統制、運用プラクティスがチーム全体で同じように適用される。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>AWS Organizations とマルチアカウント環境をセットアップする</li><li>中央のコードリポジトリを作成する</li><li>CI/CD のデプロイ自動化パイプラインを作成する</li><li>サードパーティの依存関係のための安全なアーティファクトリポジトリを確立する</li><li>セルフサービスのカタログを構築する</li><li>標準化された IaC テンプレートを開発する</li><li>堅牢化された AMI とコンテナイメージを作成する</li><li>クロスアカウントのリソース共有を設定する</li><li>標準化されたネットワークパターンを作成する</li><li>運用の手順書を共有する</li><li>フィードバックとコントリビューションのプロセスを確立する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Control Tower</span><span class="keyword-tag">AWS CodeConnections</span><span class="keyword-tag">AWS CodePipeline</span><span class="keyword-tag">AWS CodeArtifact</span><span class="keyword-tag">Amazon ECR</span><span class="keyword-tag">AWS CloudFormation StackSets</span><span class="keyword-tag">AWS Systems Manager</span><span class="keyword-tag">Amazon ECR private repositories</span><span class="keyword-tag">AWS Resource Access Manager User Guide</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="FND04-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>FND04-BP02 クラウドインベントリと依存関係の組織ビューを確立する</span></a>
+            <a class="up" href="FND04.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>FND04 一覧へ</span></a>
+            <a class="next" href="FND04-BP04.html"><span><small>次へ</small>FND04-BP04 パッチ管理の仕組みを実装する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

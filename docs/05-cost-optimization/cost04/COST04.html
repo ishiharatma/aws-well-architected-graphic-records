@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="データ転送はクラウド請求のなかで最も変動が大きく、過小評価されがちな部分の一つです。データ転送のコストは、データの移動元と移動先、移動の頻度、通る経路で決まります。料金はアーキテクチャの選択に従うため、コストの統制は設計時に始まり、ワークロードの成長に合わせて続きます。">
+    <title>COST04 データ転送を計画する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-cost">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../05-cost-optimization.html">コスト最適化の柱</a></li><li aria-current="page">COST04 データ転送を計画する</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-right-left header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">COST04</span></div>
+        <h1>データ転送を計画する</h1>
+        <p class="title-en">Plan for data transfer</p>
+        <div class="header-description"><p>データ転送はクラウド請求のなかで最も変動が大きく、過小評価されがちな部分の一つです。データ転送のコストは、データの移動元と移動先、移動の頻度、通る経路で決まります。料金はアーキテクチャの選択に従うため、コストの統制は設計時に始まり、ワークロードの成長に合わせて続きます。</p><p>この能力は、サービスや環境をまたぐデータの流れの文書化、デプロイ前の転送コストのモデル化、料金と使用量の変化に応じた設計の見直しを扱います。データ転送は性能・信頼性・セキュリティと絡み合うため、ここでの判断はコストと、トラフィックパターンがもたらす回復力とレイテンシーとを比較衡量します。安易に最安の経路を選ばないでください。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/cost04.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (COST04)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ワークロードが使うネットワーク経路とそれぞれに適用される転送料金を文書化し、コストを生み出すワークロードに帰属させられる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>共有ネットワークコンポーネントに定義済みの配分方法があり、料金が単一の所有者にとどまらず使用を生むチームに届く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>設計時にさまざまな使用量レベルでデータ転送コストをモデル化し、現在の支出だけでなく予測コストでアーキテクチャの選択肢を比較している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべての転送フローを、それが支えるビジネス成果に結び付け、正当な理由のないフローを問い直し、削除できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>転送アーキテクチャを定期的に見直し、料金や使用パターンの変化に応じて最もコストの高いフローから対処している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>最適化の判断でコストを性能・信頼性・セキュリティと並ぶ一つの入力として扱い、料金削減がワークロードを密かに弱めない。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ネットワーク料金を1つの項目として追跡するため、どの経路やコンポーネントがコストを生むか誰にも分からず、レビューで行動できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>共有ネットワークサービスを配分方法なしにデプロイし、コストが所有アカウントに集まり、どのワークロードも自らが生む料金を見ない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>転送コストを現在のトラフィックだけで見積もり、成長と段階的料金を見落として、規模拡大時の請求を過小評価する。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>支えるビジネス成果を記録せずにフローを構築し、なぜ存在するか誰も説明できないため、高価なトラフィックを問い直せない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ローンチ後に転送アーキテクチャを固定とみなし、料金や使用量の変化とずれていき、より安い選択肢を逃す。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>最も高いフローではなく変更しやすいフローを最適化し、労力が活動を生むだけで最大の料金が残る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="COST04-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-network-wired lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST04-BP01</div><h3>ネットワークとデータ転送インフラのコストを定義する</h3></div>
+                </div>
+                <p class="lc-en">Define network and data transfer infrastructure costs</p>
+                <p class="lc-desc">データ転送のコストはトラフィックがネットワークを通る経路で決まり、共有ネットワークコンポーネントはその料金を多くのワークロードに分散させます。ネットワークアーキテクチャと各経路に適用される転送料金を文書化し、コストを生むワークロードに帰属させます。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST04-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-diagram-project lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST04-BP02</div><h3>データ転送のモデル化を行う</h3></div>
+                </div>
+                <p class="lc-en">Perform data transfer modeling</p>
+                <p class="lc-desc">データ転送はワークロードのコストの大きな部分を占めます。支払額はデータがどこへ、どれほどの頻度で移動し、ワークロードの成長とともにそのパターンがどう変わるかで決まります。設計時にデータ転送をモデル化し、性能や回復力とあわせてコストでアーキテクチャの選択肢を比較します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="COST04-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-arrow-down-short-wide lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">COST04-BP03</div><h3>データ転送コストを削減するようサービスを最適化する</h3></div>
+                </div>
+                <p class="lc-en">Optimize services to reduce data transfer costs</p>
+                <p class="lc-desc">料金・サービスの機能・使用パターンは時間とともに変わります。性能・信頼性・セキュリティを保ちながら、コストを価値に比例させ続けるよう、データ転送を継続的に最適化します。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../05-cost-optimization.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>コスト最適化の柱へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

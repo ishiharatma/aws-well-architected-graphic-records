@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="必要な知識が散らばっていたり古かったりすると、チームは時間を失いミスを繰り返します。ナレッジマネジメントは、組織横断の知識のための単一の検索可能な場所と、その情報を最新に保つプロセスを提供します。正確な情報をすばやく見つけられれば、より良い判断ができ、オンボーディングが速くなり、個人の記憶への依存が減ります。">
+    <title>OPS07-BP03 ナレッジマネジメントを行う - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS07.html">OPS07 イベントから学び進化する</a></li><li aria-current="page">OPS07-BP03</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-book-bookmark header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS07-BP03</span></div>
+        <h1>ナレッジマネジメントを行う</h1>
+        <p class="title-en">Perform knowledge management</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 必要な知識が散らばっていたり古かったりすると、チームは時間を失いミスを繰り返します。ナレッジマネジメントは、組織横断の知識のための単一の検索可能な場所と、その情報を最新に保つプロセスを提供します。正確な情報をすばやく見つけられれば、より良い判断ができ、オンボーディングが速くなり、個人の記憶への依存が減ります。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops07-bp03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS07-BP03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>情報を追加・更新・アーカイブする仕組みがあり、チームが一貫して使っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>チームメンバーが必要なときにタイムリーで正確な情報を見つけられる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ナレッジが組織全体で検索可能である。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンテンツに明確な所有者と、最新に保つレビューのサイクルがあり、そのサイクルは手作業で集めるのではなく自動で生成されるシグナルで駆動されるため、チームが忙しくても維持される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>文書化された手順に従うことを最も簡単な選択肢にしており、プレッシャーのもとでも回避せずにそれを使う。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>文書化された手順が実際の作業と食い違う場合、読者がたまたま見ていたページだけでなく、該当するランブックやプレイブックに修正を戻している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>チームメンバーが自分のマシンにメモを保存し、不在時や退職時に知識が消える。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>Wikiを運用しても維持するプロセスがなく情報が古く信頼されなくなる、またはページの古さだけでレビューを駆動し、安定していて正しいから古いページと放置されたページを同じに扱う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>合意されたプロセスに従わずに不足情報を追加し、重要な詳細が抜けてインシデントにつながる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ドキュメントはあっても検索できず、既存の作業を作り直す。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>同じ手順を説明する重複したページが複数あり、対応者は行動する前にどれが正式なものかを見極めなければならない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>文書化された手順は理想的な経路を記述し、実際に使われている方法はチャットのスレッドや暗黙知にあり、その差を文書の欠陥ではなく個人の不遵守として扱う。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>修正を投稿するより口頭で知識を伝える方が簡単で、インシデントのたびにリポジトリが現実から離れていく。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>対応者がランブックの誤りに気付いて目の前のWikiページを修正しても、ランブック自体は改訂されず、同じ欠陥が次の人を誤らせる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>チームメンバーが自由に情報を共有し、知識の単一障害点が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ドキュメントが最新で検索可能なため、新しいチームメンバーのオンボーディングが速くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>定義された保守プロセスにより、情報がタイムリー・正確・実用的に保たれる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>手順が個人の記憶ではなく文書化されているため、運用リスクが下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>対応者に必要な理解がイベント中ではなく事前に組み立てられているため、最もプレッシャーのかかる瞬間の精神的負担が下がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ギャップが破られたルールではなく行うべき修正として表面化するため、ドキュメントが実際の作業から乖離した箇所が分かる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>注意が必要なものを見つける労力を個人の規律ではなく自動化が担うため、忙しい四半期でもレビューのサイクルが維持される。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>人々が発見した食い違いが個人的な回避策ではなく手順の改訂になるため、ランブックとプレイブックが使うたびに改善される。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>コンテンツ管理システムを選び合意する</li><li>情報のライフサイクルのプロセスを定義する</li><li>優先度の高い知識でリポジトリを満たす</li><li>文書化された経路を最も労力の少ない経路にする</li><li>文書化された手順を実際の作業と照合する</li><li>欠陥を持つランブックやプレイブックへのループを閉じる</li><li>最新性のシグナルを自動化し、判断は人が行う</li><li>定期的にレビューし整理する</li></ol>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/dokuwiki/dokuwiki" target="_blank" rel="noopener">DokuWiki</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/gollum/gollum" target="_blank" rel="noopener">Gollum</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.mediawiki.org/wiki/MediaWiki" target="_blank" rel="noopener">MediaWiki</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/Requarks/wiki" target="_blank" rel="noopener">Wiki.js</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS07-BP02.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS07-BP02 改善を特定し推進する</span></a>
+            <a class="up" href="OPS07.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS07 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="各ネットワーク層内でトラフィックをセグメント化し、ワークロードが必要とするフローだけを許可します。まず環境とインターネットや他の外部システムとの間のトラフィックから始め、次に内部コンポーネント間のフローを制御します。ネットワーク経路に最小権限を適用し、インシデントの拡大範囲を限定します。">
+    <title>SEC05-BP02 ネットワーク層内のトラフィックフローを制御する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-sec">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../02-security.html">セキュリティの柱</a></li><li><a href="SEC05.html">SEC05 ネットワークの保護</a></li><li aria-current="page">SEC05-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-traffic-light header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">SEC05-BP02</span></div>
+        <h1>ネットワーク層内のトラフィックフローを制御する</h1>
+        <p class="title-en">Control traffic flow within your network layers</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 各ネットワーク層内でトラフィックをセグメント化し、ワークロードが必要とするフローだけを許可します。まず環境とインターネットや他の外部システムとの間のトラフィックから始め、次に内部コンポーネント間のフローを制御します。ネットワーク経路に最小権限を適用し、インシデントの拡大範囲を限定します。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec05-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (SEC05-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>コンポーネントがクライアント・依存先・互いに到達するのに必要なフローだけを許可している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>制御がネットワーク境界と各層内の両方で、イングレスとエグレスの両方をカバーしている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>設計で公開とプライベートの経路、データ分類、地域の要件、プロトコルの選択を考慮している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>実用的な場合は、広範なネットワークピアリングよりもポイントツーポイントの接続を優先している。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>ネットワーク層の境界だけでトラフィックを制御し、内部のフローを制限しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>層の内部にあるトラフィックはすでに認証・認可されていると想定する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>イングレスかエグレスのどちらかにだけ制御を適用する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>トラフィックの認証と認可をネットワーク制御だけに頼る。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>内部のフローを制限することで、コンポーネント間の不正な移動のリスクが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>きめ細かな制御が、アプリケーションとアイデンティティの制御の上に認可の層を加える。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>到達可能な経路を限定することで、インシデント発生時の影響範囲が狭まる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>明示的で文書化されたフローにより、異常を検出し調査しやすくなる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>必要なデータフローを棚卸しする</li><li>イングレスとエグレスに多層の制御を適用する</li><li>VPC間のフローにポイントツーポイントの接続を使う</li><li>ドメインとパケットの制御のためにファイアウォールを追加する</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS Transit Gateway</span><span class="keyword-tag">AWS PrivateLink</span><span class="keyword-tag">Amazon Route 53 Resolver DNS Firewall</span><span class="keyword-tag">AWS Network Firewall</span><span class="keyword-tag">AWS WAF</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-best-practices.html" target="_blank" rel="noopener">Security best practices for your VPC</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/solutions/network-security-on-aws/" target="_blank" rel="noopener">Guidance for Network Security on AWS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/secure-outbound-network-traffic/introduction.html" target="_blank" rel="noopener">Secure your VPC&#x27;s outbound network traffic in the AWS Cloud</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/networking-and-content-delivery/enhanced-security-with-dmz-architecture-using-amazon-vpc-block-public-access/" target="_blank" rel="noopener">Enhanced security with DMZ architecture using Amazon VPC Block Public Access</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=z5VhZ8lva6A" target="_blank" rel="noopener">How do I configure and manage Amazon VPC security groups and network ACLs?</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=nauTd9uOtsU" target="_blank" rel="noopener">AWS re:Inforce 2025 - AWS Network Firewall: Latest features and deployment options (NIS201-NEW)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=E_xm8W_BEFk" target="_blank" rel="noopener">AWS re:Invent 2025 - A day in the life of an AWS WAF administrator (NET317)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/waf/" target="_blank" rel="noopener">AWS WAF</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/network-firewall/" target="_blank" rel="noopener">AWS Network Firewall</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/route53/resolver-dns-firewall/" target="_blank" rel="noopener">Amazon Route 53 Resolver DNS Firewall</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="SEC05-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>SEC05-BP01 ネットワーク層を作成する</span></a>
+            <a class="up" href="SEC05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>SEC05 一覧へ</span></a>
+            <a class="next" href="SEC05-BP03.html"><span><small>次へ</small>SEC05-BP03 検査ベースの保護を実装する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="オブザーバビリティは、クラウド環境がどう振る舞っているかについて、チームに共通で信頼できる見方を与えます。ワークロードがより多くのアカウントとリージョンに広がるにつれ、標準化と集中化をしなければ可視性は断片化します。この能力は、組織全体のオブザーバビリティ標準を定義し、テレメトリをチームが利用できる共通の場所に集約するためのベストプラクティスを扱います。">
+    <title>FND03 中央オブザーバビリティ管理 - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-fnd">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../00-cloud-foundations.html">クラウド基盤</a></li><li aria-current="page">FND03 中央オブザーバビリティ管理</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-binoculars header-icon fa-bounce" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">FND03</span></div>
+        <h1>中央オブザーバビリティ管理</h1>
+        <p class="title-en">Central observability management</p>
+        <div class="header-description"><p>オブザーバビリティは、クラウド環境がどう振る舞っているかについて、チームに共通で信頼できる見方を与えます。ワークロードがより多くのアカウントとリージョンに広がるにつれ、標準化と集中化をしなければ可視性は断片化します。この能力は、組織全体のオブザーバビリティ標準を定義し、テレメトリをチームが利用できる共通の場所に集約するためのベストプラクティスを扱います。</p></div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/fnd03.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (FND03)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+
+        <div class="stats-band reveal">
+            <div class="stat"><span class="num">3</span><span class="lbl">ベストプラクティス</span></div>
+            <div class="stat"><span class="num">1</span><span class="lbl">リスク：高</span></div>
+            <div class="stat"><span class="num">2</span><span class="lbl">リスク：中</span></div>
+            <div class="stat"><span class="num">0</span><span class="lbl">リスク：低</span></div>
+        </div>
+        <div class="section-layout">
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>このカテゴリが目指すこと</h2><p class="card-sub">Capability intent</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>オブザーバビリティを基盤の能力として扱い、明確な所有権、文書化された標準、組織全体のテレメトリ品質に対する名前の付いた説明責任がある。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>基盤コンポーネントとワークロードが共通のベースラインで計装されており、後付けなしでアカウントとリージョンをまたいでログ・メトリクス・トレースを相関できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのアカウントのテレメトリを共有のクロスアカウントビューで参照でき、基盤・ワークロード・セキュリティの各チームがインシデント時も平常時もそこから運用している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>すべてのアカウントの AWS Health イベントが組織全体の単一ビューに集約され、自動化でルーティングされるため、サービスの問題や予定された変更が影響を受けるリソースの所有チームに届く。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>オブザーバビリティの設定が後から手作業で行われるのではなく、プロビジョニングとデプロイのパイプラインを通じて新しいアカウントとワークロードに自動で引き継がれる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>保持期間、コスト、オブザーバビリティシステム自体の健全性が意図的に管理され、環境が成長しても可視性が信頼でき手頃な費用のまま保たれる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す状態のチェックリスト</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-2">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-eye fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>注意すべきよくある問題</h2><p class="card-sub">Common issues to watch for</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>オブザーバビリティ標準が Wiki ページにしか存在せず、適用を個々のチームに頼っているため、アカウント間でドリフトが生じ、ワークロードをまたぐインシデントでテレメトリを相関できない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>ワークロードはよく計装されているが、ネットワーク・アイデンティティ・共有セキュリティサービスなどの基盤コンポーネントは計装されておらず、基盤でのインシデントがデータではなく推測で診断される。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>テレメトリ品質にエンドツーエンドで責任を持つ単一の所有者がおらず、ログとメトリクスは生成されるものの、完全性・形式・保持期間が気付かれないまま劣化していく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>新しいアカウントを手作業で中央のオブザーバビリティに登録しているため、ワークロードの初期段階に可視性の空白が生じ、環境の拡大とともにそれが当たり前になっていく。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>保持期間とサンプリングを運用上の必要ではなくデフォルトのままにしており、財務チームを驚かせるストレージ請求か、調査担当者が必要としたときには既に消えているデータを生む。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>中央のオブザーバビリティシステム自体が監視されておらず、クロスアカウントリンクの破損、取り込みのスロットリング、ダッシュボードの障害が、誰かがデータを使おうとして欠落に気付くまで発見されない。</span></li><li><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>AWS Health イベントを集約せずアカウントごとに見ているため、組織全体のサービスの問題や、リソースの廃止・証明書の有効期限切れなどの予定された変更への気付きが一貫しないか、影響が出てから気付く。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 現場で起きがちな落とし穴</span>
+                </div>
+            </section>
+        </div>
+        <h2 class="section-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> ベストプラクティス一覧</h2>
+        <div class="link-grid">
+            <a class="link-card reveal" href="FND03-BP01.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-book lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND03-BP01</div><h3>オブザーバビリティの標準とポリシーを定義する</h3></div>
+                </div>
+                <p class="lc-en">Define observability standards and policies</p>
+                <p class="lc-desc">明確なオブザーバビリティの標準とポリシーにより、クラウド環境全体で運用上の可視性と統制を保ちます。このベストプラクティスは、基盤コンポーネントとワークロードの両方に一貫したオブザーバビリティ要件を定義・強制し、テレメトリを完全で意味のあるものにすることに焦点を当てます。チームはモニタリングツールや計装ライブラリを選ぶ柔軟性を保ちつつ、組織の標準によってテレメトリの一貫性と運用での利用可能性を確保します。</p>
+                <div class="lc-foot"><span class="risk-badge high"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> リスク：高</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND03-BP02.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-satellite-dish lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND03-BP02</div><h3>中央のクロスアカウントオブザーバビリティ機能を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish central, cross-account observability capabilities</p>
+                <p class="lc-desc">中央のクロスアカウントオブザーバビリティは、環境内のすべてのアカウントのテレメトリを共有の場所に集めます。基盤・ワークロード・セキュリティの各チームは、各アカウントにサインインせずにそれを参照できます。このベストプラクティスは、マルチアカウント環境で単一の一貫した運用ビューを設計するために必要なアーキテクチャ、自動化、アクセスモデルを扱います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+            <a class="link-card reveal" href="FND03-BP03.html">
+                <div class="lc-head">
+                    <i class="fa-solid fa-heart-pulse lc-icon" aria-hidden="true"></i>
+                    <div><div class="lc-id">FND03-BP03</div><h3>イベントの集中モニタリングと対応を確立する</h3></div>
+                </div>
+                <p class="lc-en">Establish centralized event monitoring and response</p>
+                <p class="lc-desc">AWS Health は、AWS リソースに影響するサービスイベント、予定された変更、アカウント固有の通知についての信頼できる情報源です。マルチアカウント環境では、これらのイベントはデフォルトでアカウントごとに届くため、組織全体を見渡せるチームがありません。このベストプラクティスは、組織全体の AWS Health イベントを中央ビューに集約し、自動化でルーティングし、一貫して対応することを扱います。</p>
+                <div class="lc-foot"><span class="risk-badge medium"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> リスク：中</span><span>詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></div>
+            </a>
+        </div>
+        <nav class="pager" aria-label="移動">
+            <span></span>
+            <a class="up" href="../00-cloud-foundations.html"><i class="fa-solid fa-arrow-turn-up" aria-hidden="true"></i><span>クラウド基盤へ戻る</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

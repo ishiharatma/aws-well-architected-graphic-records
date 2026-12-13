@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AIアシスタントは今やオブザーバビリティのあらゆる段階で機能します。アプリケーションの計装、クエリの作成、ダッシュボードの構築、目標とアラームの推奨、アラームが捉えたものの調査ができます。最も効果を発揮する場面で使います。例えば、アシスタントは大量のテレメトリを分析し、シグナル間の情報を人より速く相関させます。">
+    <title>OPS02-BP06 AIアシスタントでオブザーバビリティを強化する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS02.html">OPS02 本質的な洞察を導き出す</a></li><li aria-current="page">OPS02-BP06</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-wand-magic-sparkles header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS02-BP06</span></div>
+        <h1>AIアシスタントでオブザーバビリティを強化する</h1>
+        <p class="title-en">Augment observability with AI assistants</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> AIアシスタントは今やオブザーバビリティのあらゆる段階で機能します。アプリケーションの計装、クエリの作成、ダッシュボードの構築、目標とアラームの推奨、アラームが捉えたものの調査ができます。最も効果を発揮する場面で使います。例えば、アシスタントは大量のテレメトリを分析し、シグナル間の情報を人より速く相関させます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops02-bp06.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS02-BP06)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-medium">
+                        <div class="risk-label"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> 中</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">中 (Medium)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>トラブルシューティングだけでなく、ワークロードの計装からインシデントの調査までライフサイクル全体でAIの支援を使っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アシスタントが生成したものはすべて提案として扱い、出荷や判断に使う前にレビュー・テスト・ベースラインとの照合を行っている。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>成果を所有する人と洞察を検証し、検証されていない発見ではなく共通理解に基づいて行動している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アシスタントは、タスクに必要な最小権限の統制されたアクセスでテレメトリに到達する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アシスタントが情報を与えるすべての判断に、名前の付いた人間の担当者がいる。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>何かが壊れたときにしかAIを使わず、計装・クエリ・アラーム設計の労力がすべて手作業のまま残る。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>検証せずに機械の発見に基づいて行動し、もっともらしいが誤った仮説が対応を主導する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>生成された計装や構成をレビューなしに出荷し、ワークロードが今何をなぜ出力しているかチームが説明できない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>洞察をビジネスの担当者とレビューせず、分析が誤った観点を測り、重要でないことに労力が向けられる。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>組織中のエージェントが広範で監査されない権限でテレメトリを照会する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>チームが自らのテレメトリを読まなくなり、ワークロードへの理解がアシスタントの言うことに劣化していく。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>価値を得るまでの時間が短くなり、ワークロードがより早く観測可能になってクエリに役立つ。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>対応者が生のテレメトリではなく根本原因の仮説から始めるため、平均解決時間（MTTR）が短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>分析が人の読む時間に縛られなくなり、カバー範囲が広がる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>検証された発見により、インシデント中の回り道とその間の無駄な改善が減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>ビジネスの担当者との共通理解により、労力がビジネス成果に向けられ続ける。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>アシスタントのテレメトリへのアクセスが、時間とともに蓄積するのではなく監査可能になる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>テレメトリの構築をアシスタントに手伝わせる</li><li>平易な言葉で尋ね、ビューの構築をエージェントに任せる</li><li>目標とアラームを推奨事項から始める</li><li>トラブルシューティングの一次対応を委任する</li><li>エージェントのテレメトリへのアクセス方法とその内容を統制する</li><li>行動する前に検証する</li><li>人のスキルを保つ</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon CloudWatch Omni</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html" target="_blank" rel="noopener">CloudWatch investigations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/about-aws-devops-agent.html" target="_blank" rel="noopener">AWS DevOps Agent User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/awslabs/mcp" target="_blank" rel="noopener">AWS MCP servers</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Assist.html" target="_blank" rel="noopener">Use natural language to generate and update CloudWatch Logs Insights queries</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/" target="_blank" rel="noopener">SLO recommendations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Best-Practice-Alarms.html" target="_blank" rel="noopener">Alarm recommendations for AWS services</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/data-usage-considerations.html" target="_blank" rel="noopener">How CloudWatch investigations finds data for suggestions</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops04.html" target="_blank" rel="noopener">AWS Well-Architected Agentic AI Lens: Tool integration and management practices</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/wellarchitected/latest/agentic-ai-lens/agentops05.html" target="_blank" rel="noopener">AWS Well-Architected Agentic AI Lens: Observability and monitoring for agentic systems</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-omni.html" target="_blank" rel="noopener">CloudWatch Omni</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="OPS02-BP05.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>OPS02-BP05 ワークロードのトレースを定期的に分析する</span></a>
+            <a class="up" href="OPS02.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS02 一覧へ</span></a>
+            <span></span>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ワークロードが処理できるリクエスト数には、リソースが尽きるまでの限界があります。スロットリングは定義したレートまでリクエストを受け付け、超過分はスロットリングされたことを示す応答で拒否して容量を守ります。これにより、トラフィックの急増、フラッディング攻撃、リトライストームの間も負荷で崩壊せずにサポート範囲の量を処理し続けられます。">
+    <title>REL05-BP02 リクエストをスロットリングする - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-rel">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../03-reliability.html">信頼性の柱</a></li><li><a href="REL05.html">REL05 障害を緩和し耐えるために分散システムのインタラクションを設計する</a></li><li aria-current="page">REL05-BP02</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-faucet-drip header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">REL05-BP02</span></div>
+        <h1>リクエストをスロットリングする</h1>
+        <p class="title-en">Throttle requests</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> ワークロードが処理できるリクエスト数には、リソースが尽きるまでの限界があります。スロットリングは定義したレートまでリクエストを受け付け、超過分はスロットリングされたことを示す応答で拒否して容量を守ります。これにより、トラフィックの急増、フラッディング攻撃、リトライストームの間も負荷で崩壊せずにサポート範囲の量を処理し続けられます。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp02.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (REL05-BP02)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>突発的または持続的な急増中も、サポートするリクエスト量を通常どおり処理し続ける。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>定義した上限を超えるリクエストは、クライアントが検知して後で再試行できるスロットリング応答で拒否される。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>クライアント単位のレート制限により、単一のIPアドレスやAPI利用者が他の利用者と共有するリソースを使い果たさない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>スロットリングの上限は負荷テストで実証した容量に合っており、プロビジョニングしたリソースはその上限以上である。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>APIエンドポイントのスロットリングを実装しない、または想定量を考慮せずデフォルト値のままにする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>エンドポイントの負荷テストを行わない、またはテストしていないスロットリング上限を設定する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>リクエストレートは考慮するが、リクエストのサイズや複雑さを無視する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>最大リクエストレートと最大リクエストサイズを個別にはテストするが、両方同時にはテストしない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>プロビジョニングしたリソースがテストで確立した上限に届かない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アプリケーション間のAPI利用者に使用量プランを設定しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>水平スケールするキューの利用側に最大同時実行数を設定しない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>IPアドレス単位のレート制限がない。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>共有インフラで保護をデフォルトで有効にせず、利用する各チームに個別のスロットリング設定を求める。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>想定外の急増でもリソースを使い果たさず、受け付けた負荷を正常に処理できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>APIとキューへの急増を、リクエスト処理容量を枯渇させずに吸収できる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>リクエスト元ごとのレート制限で騒がしい利用者を封じ込め、他の利用者のサービスを劣化させない。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>API Gatewayのスロットリングを設定する</li><li>共有インフラで保護をデフォルトで有効にする</li><li>AWS WAFでIP単位のレート制限を適用する</li><li>必要に応じてAWS AppSyncの前段にAPI Gatewayを置く</li><li>キューの利用側に最大同時実行数を設定する</li><li>リクエストをバッファリングして負荷を平準化する</li><li>API Gatewayが合わない場合はトークンバケットを自前で実装する</li><li>上限をテストしプロビジョニングするリソースを合わせる</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">Amazon API Gateway</span><span class="keyword-tag">Amazon SQS</span><span class="keyword-tag">Amazon Kinesis</span><span class="keyword-tag">AWS WAF</span><span class="keyword-tag">AWS WAF rate-based rules</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html" target="_blank" rel="noopener">Throttle requests to your REST APIs for better throughput in API Gateway</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html" target="_blank" rel="noopener">Using rate-based rule statements in AWS WAF</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/compute/introducing-maximum-concurrency-of-aws-lambda-functions-when-using-amazon-sqs-as-an-event-source/" target="_blank" rel="noopener">Introducing maximum concurrency of AWS Lambda functions when using Amazon SQS as an event source</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html#events-sqs-max-concurrency" target="_blank" rel="noopener">Using Lambda with Amazon SQS</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://aws.amazon.com/blogs/security/three-most-important-aws-waf-rate-based-rules/" target="_blank" rel="noopener">The three most important AWS WAF rate-based rules</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/appsync/latest/devguide/best-practices.html" target="_blank" rel="noopener">Security best practices for AWS AppSync</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://github.com/bucket4j/bucket4j" target="_blank" rel="noopener">GitHub - bucket4j/bucket4j: Java rate limiting library based on token-bucket algorithm.</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://pypi.org/project/token-bucket/" target="_blank" rel="noopener">Client Challenge</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.npmjs.com/package/tokenbucket" target="_blank" rel="noopener">Node token-bucket</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.nuget.org/packages/System.Threading.RateLimiting" target="_blank" rel="noopener">NuGet Gallery \| System.Threading.RateLimiting 10.0.12</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <a class="prev" href="REL05-BP01.html"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i><span><small>前へ</small>REL05-BP01 グレースフルデグラデーションを実装して、該当するハード依存関係をソフト依存関係に変える</span></a>
+            <a class="up" href="REL05.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>REL05 一覧へ</span></a>
+            <a class="next" href="REL05-BP03.html"><span><small>次へ</small>REL05-BP03 再試行呼び出しを制御・制限する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

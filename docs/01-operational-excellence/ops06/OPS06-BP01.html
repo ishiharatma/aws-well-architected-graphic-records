@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="各アラートが定義された対応に対応付けられていれば、運用者は発報時に何をすべきか分かり、重要なシグナルが価値の低いノイズに埋もれません。">
+    <title>OPS06-BP01 対処可能なアラートを作成する - AWS Well-Architected グラレコ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol&amp;family=Yomogi&amp;family=Zen+Kurenaido&amp;display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="../../css/style.css">
+</head>
+<body class="pillar-ops">
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <nav class="breadcrumb" aria-label="パンくずリスト"><ol><li><a href="../../index.html">トップ</a></li><li><a href="../01-operational-excellence.html">運用上の優秀性の柱</a></li><li><a href="OPS06.html">OPS06 効果的なイベント対応を構築する</a></li><li aria-current="page">OPS06-BP01</li></ol></nav>
+    <header class="header">
+        <i class="fa-solid fa-bell header-icon fa-beat-fade" style="--fa-animation-duration: 3s;" aria-hidden="true"></i>
+        <div><span class="bp-id">OPS06-BP01</span></div>
+        <h1>対処可能なアラートを作成する</h1>
+        <p class="title-en">Create actionable alerts</p>
+        <div class="speech-bubble top header-bubble">
+            <span class="handwritten"><i class="fa-solid fa-comment-dots fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 各アラートが定義された対応に対応付けられていれば、運用者は発報時に何をすべきか分かり、重要なシグナルが価値の低いノイズに埋もれません。</span>
+        </div>
+        <p><a class="official-link" href="https://docs.aws.amazon.com/wellarchitected/latest/framework/ops06-bp01.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> 公式ドキュメント (OPS06-BP01)</a></p>
+        <p class="header-meta">準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 最終更新: 2026年12月12日</p>
+    </header>
+
+    <main id="main" class="main-content">
+        <div class="section-layout">
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-triangle-exclamation fa-5x fa-beat-fade" aria-hidden="true"></i>
+                    <h2>リスクレベル</h2>
+                </div>
+                <div class="card-content">
+                    <div class="risk-high">
+                        <div class="risk-label"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> 高</div>
+                        <div class="risk-meter" aria-hidden="true"><span></span><span></span><span></span></div>
+                    </div>
+                    <p>このベストプラクティスを確立しない場合に晒されるリスクのレベルです。</p>
+                </div>
+                <div class="speech-bubble variant-2">
+                    <span class="handwritten"><i class="fa-solid fa-scale-balanced fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> リスクレベル：<span class="keyword-tag">高 (High)</span></span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-bullseye fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>期待される成果</h2><p class="card-sub">Desired outcome</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list good"><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アラートが生のメトリクスのあらゆる逸脱ではなく、目標が危うくなるなど問題を表す状態で発報する。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各アラートが具体的な文書化された対応に対応付けられ、可能な場合はその対応を自動化している。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>各アラートに明確な担当者と定義されたエスカレーション経路があり、放置される通知がない。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アラートが最新のランブックやプレイブックにリンクしており、どの運用者でも同じ方法で対応できる。</span></li><li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>アラートの量が少なく保たれ、運用者が各アラートを背景ノイズではなく意味のあるものとして扱う。</span></li></ul>
+                </div>
+                <div class="speech-bubble ">
+                    <span class="handwritten"><i class="fa-solid fa-flag-checkered fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 目指す姿はこれ！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-ban fa-5x fa-shake" aria-hidden="true"></i>
+                    <h2>よくあるアンチパターン</h2><p class="card-sub">Common anti-patterns</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list anti"><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>症状を説明しても定義された対応のないアラートを出し、運用者がインシデント中に即興で対応する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>監視が価値の低いアラートを大量に生成し、運用者が重要なものを見落とす。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>アラートに担当者が割り当てられておらず、対応がたまたま気付いた人に依存する。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>共通の対応プロセスがないため、運用者が同じアラートに毎回異なる対応をする。</span></li><li><i class="fa-solid fa-xmark" aria-hidden="true"></i><span>相関なしに生のメトリクスでアラートが発報し、1つの根本的な問題に対して通知が大量に届く。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-2 right">
+                    <span class="handwritten"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: var(--ui-color-5);" aria-hidden="true"></i> 当てはまっていないかチェック！</span>
+                </div>
+            </section>
+            <section class="section-card reveal ">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-thumbs-up fa-5x fa-bounce" aria-hidden="true"></i>
+                    <h2>確立するメリット</h2><p class="card-sub">Benefits</p>
+                </div>
+                <div class="card-content">
+                    <ul class="keyword-list "><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>対処可能なアラートだけが届くため、運用者のアラート疲れが減る。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>各アラートに既知の対応があるため、平均解決時間（MTTR）が短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>平均調査時間（MTTI）が短くなり、MTTRがさらに短くなる。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>対応が文書化され多くが自動化されているため、運用対応がスケールする。</span></li><li><i class="fa-solid fa-star" aria-hidden="true"></i><span>チームやシフトをまたいでインシデント対応が一貫し信頼できる。</span></li></ul>
+                </div>
+                <div class="speech-bubble variant-1">
+                    <span class="handwritten"><i class="fa-solid fa-lightbulb fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 取り組むと得られること</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-shoe-prints fa-5x fa-flip" aria-hidden="true"></i>
+                    <h2>実装ステップ</h2><p class="card-sub">Implementation steps</p>
+                </div>
+                <div class="card-content">
+                    <ol class="step-flow"><li>ユーザーが体感する目標でアラートを出す</li><li>アラームに通常の状態を学習させる</li><li>複合アラームでノイズを減らす</li><li>AWS Healthでプロバイダー側のイベントを追跡する</li><li>アラームから作業項目を自動作成する</li><li>EventBridgeでイベントから作業項目を作成する</li><li>組織がすでに使っているツールにアラートをルーティングする</li><li>最初の数分をアシスタントに任せる</li><li>新しいインシデントの全経路を組み立てる</li><li>アラートの種類ごとに対応計画を文書化する</li><li>対応に自動化ランブックを付ける</li></ol><p style="margin-top:14px;"><i class="fa-brands fa-aws fa-lg" style="color: var(--ui-color-2);" aria-hidden="true"></i> 公式ページ本文で参照されているAWSサービス・ドキュメント:</p><p><span class="keyword-tag">AWS DevOps Agent</span><span class="keyword-tag">AWS Health</span></p>
+                </div>
+                <div class="speech-bubble top">
+                    <span class="handwritten"><i class="fa-solid fa-person-walking fa-lg" style="color: var(--ui-color-1);" aria-hidden="true"></i> 詳しい手順は公式ドキュメントの「Implementation steps」へ</span>
+                </div>
+            </section>
+            <section class="section-card reveal span-all">
+                <div class="mega-icon-container">
+                    <i class="fa-solid fa-book fa-5x " aria-hidden="true"></i>
+                    <h2>関連リソース</h2><p class="card-sub">Resources (公式ドキュメント掲載のリンク / 英語)</p>
+                </div>
+                <div class="card-content">
+                    <ul class="resource-list"><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html" target="_blank" rel="noopener">Using Amazon CloudWatch alarms</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/systems-manager/latest/userguide/OpsCenter.html" target="_blank" rel="noopener">AWS Systems Manager OpsCenter</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-ServiceLevelObjectives.html" target="_blank" rel="noopener">Service level objectives (SLOs)</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Create_Anomaly_Detection_Alarm.html" target="_blank" rel="noopener">Create a CloudWatch alarm based on anomaly detection</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-alerts.html" target="_blank" rel="noopener">CloudWatch Omni alerts</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations-configure-alarms.html" target="_blank" rel="noopener">Configure alarms to create investigations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html" target="_blank" rel="noopener">CloudWatch investigations</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://docs.aws.amazon.com/devopsagent/latest/userguide/" target="_blank" rel="noopener">AWS DevOps Agent User Guide</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=PcbOQAtT13I" target="_blank" rel="noopener">Incident Investigation with AWS DevOps Agent - AWS Tech Tales</a></li><li><i class="fa-solid fa-book-open" aria-hidden="true"></i><a href="https://www.youtube.com/watch?v=lt7wcPDgZhk" target="_blank" rel="noopener">AWS re:Invent 2025 - Version lifecycle management at scale with AWS Health (SPS326)</a></li></ul>
+                </div>
+            </section>
+        </div>
+
+        <nav class="pager" aria-label="ベストプラクティス間の移動">
+            <span></span>
+            <a class="up" href="OPS06.html"><i class="fa-solid fa-list" aria-hidden="true"></i><span>OPS06 一覧へ</span></a>
+            <a class="next" href="OPS06-BP02.html"><span><small>次へ</small>OPS06-BP02 イベントへの対応を自動化する</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>準拠: AWS Well-Architected Framework 2026年11月16日 更新版 ／ 本文は英語の公式ドキュメントを日本語に要約翻訳したものです。正確な内容は公式ドキュメントを参照してください。</p>
+        <p>これらのグラフィックレコードは教育目的で作成されたものであり、AWS公式ドキュメントではありません。</p>
+        <p>作成者: <a href="https://ishiharatma.github.io/" target="_blank" rel="noopener">issy</a></p>
+    </footer>
+    <button id="scroll-to-top" type="button" aria-label="ページの先頭へ戻る"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="../../js/main.js"></script>
+</body>
+</html>

@@ -6,6 +6,8 @@ A visual guide to the AWS Well-Architected Framework through graphic recordings.
 
 Visit our GitHub Pages site: [https://ishiharatma.github.io/aws-well-architected-graphic-records](https://ishiharatma.github.io/aws-well-architected-graphic-records)
 
+> **Note for English readers:** The site is written in Japanese only. Please use your browser's built-in translation feature (for example, in Chrome, Edge or Safari) to read it in English.
+
 *[日本語版 README はこちら](README.ja.md)*
 
 ## 📋 About
